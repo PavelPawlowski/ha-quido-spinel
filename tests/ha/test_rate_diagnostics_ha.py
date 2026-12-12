@@ -241,3 +241,56 @@ async def test_rebootstrap_without_overflow_is_unaffected_and_shows_the_rate_aft
             assert rt.state.counters[ch].rate_info[2:] == (0, False)
     finally:
         await sim.stop()
+
+
+@pytest.mark.parametrize("failures", [1, 2])
+async def test_failed_counter_mode_read_during_rebootstrap_never_drops_the_overflow_locks(hass, clock, failures):
+    from custom_components.quido_spinel.protocol import messages as msg
+    from tests.ha.harness import wait_for
+
+    st = make_state()
+    sim = await QuidoSim(st).start()
+    try:
+        entry = await _two_channel_entry(hass, sim)
+        rt = entry.runtime_data.runtime
+        for _ in range(27):
+            await _read(rt, clock, st, 0.5, True)
+        assert all(rt.state.counters[ch].rate_info[3] for ch in (3, 4))
+        total = rt.state.counters[3].total_pulses
+
+        original, left = rt._read, {"n": failures}
+
+        async def flaky(req, priority=7):
+            if req.inst == msg.INST_COUNTER_MODE_READ and left["n"] > 0:
+                left["n"] -= 1
+                raise rtmod.RequestTimeout("injected counter mode read failure")
+            return await original(req, priority)
+
+        rt._read = flaky
+        await _registry_disable_enable(hass, entry, rt, 3)  # first rebootstrap hits the failed mode read
+        for _ in range(failures - 1):  # repeated failed bootstraps
+            boots = rt.stats.bootstraps
+            rt._trigger_rebootstrap()
+            await wait_for(lambda: rt.stats.bootstraps > boots and rt.state.ready, timeout=5)
+        assert left["n"] == 0 and not rt._trackers  # no estimator at all while the mode read failed: nothing published
+        boots = rt.stats.bootstraps
+        rt._trigger_rebootstrap()  # the successful one
+        await wait_for(lambda: rt.stats.bootstraps > boots and rt.state.ready and {3, 4} <= set(rt._trackers), timeout=5)
+
+        await _read(rt, clock, st, 5.0, True)  # a pulse right after the fresh baseline
+        d = await async_get_config_entry_diagnostics(hass, entry)
+        for ch in (3, 4):
+            assert rt.state.counters[ch].rate_pps is None, ch
+            assert d["counters"][str(ch)]["rate"] == {"window_s": 60, "phase": "recovering", "overflows": 1, "recovering": True}
+        for _ in range(10):  # 55 s after the baseline: not yet clean
+            await _read(rt, clock, st, 5.0)
+        assert all(rt.state.counters[ch].rate_pps is None and rt.state.counters[ch].rate_info[3] for ch in (3, 4))
+        await _read(rt, clock, st, 5.0)  # exactly one clean W after the baseline
+        d = await async_get_config_entry_diagnostics(hass, entry)
+        for ch in (3, 4):
+            assert d["counters"][str(ch)]["rate"] == {"window_s": 60, "phase": "ok", "overflows": 1, "recovering": False}
+            assert rt.state.counters[ch].rate_pps == pytest.approx(1 / 60)
+        assert rt.state.counters[3].total_pulses == total + 1
+        assert sim.writes == [] and sim.counter_writes == []
+    finally:
+        await sim.stop()

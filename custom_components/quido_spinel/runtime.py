@@ -451,6 +451,7 @@ class DeviceRuntime:
         self._changed_seq: dict[int, int] = {}
         self._engines: dict[int, GestureEngine] = {}
         self._trackers: dict[int, MeterTracker] = {}
+        self._rate_carry: dict[int, MeterTracker] = {}  # last tracker per channel: only its overflow lock survives a rebootstrap
         self._temp_unit: str | None = None
         self._last_runtime: int | None = None
         self._supervisor: asyncio.Task | None = None
@@ -1023,7 +1024,10 @@ class DeviceRuntime:
     # ------------------------------------------------------------ counters
 
     async def _setup_counters(self) -> None:
-        previous = self._trackers  # an internal rebootstrap keeps each channel's overflow lock (a new runtime starts clear)
+        # an internal rebootstrap keeps each channel's overflow lock, also across a bootstrap that fails before it
+        # builds trackers (the carry is only replaced by a newer tracker); a new runtime starts clear
+        self._rate_carry.update(self._trackers)
+        previous = self._rate_carry
         self._trackers = {}
         self._counters = {}
         chans = {ch: c for ch, c in self.cfg.inputs.items() if c.profile == "counter" and ch <= (self._ident.inputs)}
