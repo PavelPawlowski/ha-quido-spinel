@@ -1067,7 +1067,7 @@ class DeviceRuntime:
             elif ledger.profile_generation != cc.generation:
                 ledger = replace(ledger, profile_generation=cc.generation)
             # the estimator window is per input; a poll hole longer than the watchdog limit is never bridged
-            tracker = MeterTracker(ledger, cc.max_rate_hz, cc.rate_window_s, self._counter_max_gap())
+            tracker = MeterTracker(ledger, cc.max_rate_hz, cc.rate_window_s, self._counter_max_gap(), self.cfg.counter_poll_interval)
             if (cc.unit_kind, cc.coefficient) != (ledger.unit_kind, ledger.coefficient):
                 try:
                     if ledger.raw_checkpoint is None and ledger.unit_kind is None:

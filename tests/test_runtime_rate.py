@@ -119,15 +119,16 @@ async def test_estimate_from_increments_with_aggregation_hold_and_timeout(clock)
         await read(r, clock)
         assert view(r).rate_pps == pytest.approx(7 / 5)
         assert view(r).total_pulses == 7
-        await run(r, clock, 50)  # polling alone never moves the anchor and never changes the held estimate
-        assert view(r).rate_pps == pytest.approx(7 / 5)
-        await run(r, clock, 5)  # 55 s after the detected increase
-        await read(r, clock)  # 60 s: timeout
+        await run(r, clock, 50)  # warm-up: the held count decays as counts / elapsed (t=55)
+        assert view(r).rate_pps == pytest.approx(7 / 55)
+        await run(r, clock, 5)  # t=60: the window is covered, the count detected at t=5 is still inside
+        assert view(r).rate_pps == pytest.approx(7 / 60)
+        await read(r, clock)  # t=65: 60 s after the detecting read -> timeout
         assert view(r).rate_pps == 0.0
         assert view(r).total_pulses == 7
-        st.counters[2] += 1  # first change after the zero: measured from the zero-time read
+        st.counters[2] += 1  # first change after the zero: window is full, so 1 / W
         await read(r, clock)
-        assert view(r).rate_pps == pytest.approx(1 / 5)
+        assert view(r).rate_pps == pytest.approx(1 / 60)
     finally:
         await r.stop()
 
@@ -209,7 +210,7 @@ async def test_a_single_lost_response_that_the_built_in_retry_recovers_is_an_ord
         r.sim.drop_next = 1  # one lost frame, answered on the retry: no hole in the evidence, nothing unavailable
         await read(r, clock)
         assert r.rt.state.groups["counters"].available is True
-        assert view(r).rate_pps == pytest.approx(1.0)
+        assert view(r).rate_pps == pytest.approx(5 / 10)  # no hole: still counts / elapsed since the baseline
     finally:
         await r.stop()
 

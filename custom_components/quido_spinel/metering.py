@@ -173,50 +173,99 @@ class MeterLedger:
 
 @dataclass(frozen=True)
 class RateState:
-    """RAM-only timing of the rate estimator (never persisted).
+    """RAM-only state of the rolling rate estimator (never persisted).
 
-    ``anchor``: monotonic time of the fresh baseline, of the last detected increase or of the last timeout zero.
+    ``anchor``: monotonic time of the baseline read (start of the continuous segment).
     ``last``: monotonic time of the last accepted sample (continuity / clock checks).
+    ``events``: ``(read time, increment)`` of every read with a detected increase still inside the window (bounded).
+    ``total``: sum of ``events``; ``last_inc``: time of the newest detected increase.
+    ``recovering``: a bounded-memory overflow happened; unknown until a complete clean window after the latest baseline.
+    ``overflows`` / ``last_overflow``: diagnostics, kept across holes.
     ``value``: published estimate in counts/s (None = unknown, 0.0 = timeout zero)."""
 
     anchor: float | None = None
     last: float | None = None
     value: float | None = None
+    events: tuple = ()
+    total: int = 0
+    last_inc: float | None = None
+    recovering: bool = False
+    overflows: int = 0
+    last_overflow: float | None = None
 
 
 def _finite(v: Any) -> bool:
     return _is_num(v) and math.isfinite(v)
 
 
-def advance_rate(
-    state: RateState, *, quality: str, increment: int | None, mono: float, window_s: float, max_gap_s: float | None
-) -> RateState:
-    """Pure transition of the estimator for ONE accepted observation (called from ``observe``, applied by ``commit``).
+def rate_event_cap(window_s: float, poll_s: float) -> int:
+    """Hard bound of stored increase-reads per window (a read with no increase stores nothing)."""
+    return 2 * math.ceil(window_s / poll_s) + 2
 
-    * baseline, gap (reset/wrap ambiguity/mode/coefficient/...), the first sample after ``reset_rate`` and any
-      sample after a continuity hole or an unusable clock only (re)start the timing: no value, the counted delta is
-      never turned into a rate;
-    * an increase gives ``increment / (mono - anchor)`` (several increments between reads are aggregated) and moves
-      the anchor to this sample;
-    * no increase keeps the held value; once ``mono - anchor >= window`` the value becomes exactly 0 and the anchor
-      moves to this sample, so stale timing never survives a timeout."""
+
+def advance_rate(
+    state: RateState,
+    *,
+    quality: str,
+    increment: int | None,
+    mono: float,
+    window_s: float,
+    max_gap_s: float | None,
+    cap: int = 7202,
+) -> RateState:
+    """Pure transition of the rolling estimator for ONE accepted observation (called from ``observe``, applied by ``commit``).
+
+    Baseline = first successful read after start/reconnect/failed read/gap/hole. ``elapsed = mono - anchor``.
+    * ``elapsed < window``: unknown until an increase is detected, then ``detected counts / elapsed``;
+    * ``elapsed >= window``: counts detected by reads with ``mono - read_time < window``, divided by ``window``;
+      none left = exactly 0.
+    All expiry/coverage/zero tests use the same ``difference >= window`` comparison (no ``t - window`` form).
+    Detected counts are attributed to the read that saw them (sample-aligned estimate, not a physical measurement).
+    * gaps, holes (``max_gap_s``), non-advancing or backwards time and non-finite values restart the baseline;
+    * more than ``cap`` stored increase-reads: the increment is never dropped silently, the estimator re-baselines and
+      stays unknown until a complete clean window (the lock survives holes)."""
     if not _finite(mono):
-        return RateState()
-    fresh = RateState(anchor=mono, last=mono, value=None)
+        return replace(RateState(), recovering=state.recovering, overflows=state.overflows, last_overflow=state.last_overflow)
+
+    def fresh(**kw: Any) -> RateState:
+        return RateState(
+            anchor=mono, last=mono, last_inc=mono, recovering=state.recovering, overflows=state.overflows,
+            last_overflow=state.last_overflow, **kw,
+        )
+
     if quality != "ok" or increment is None or state.anchor is None or state.last is None:
-        return fresh
+        return fresh()
     if mono < state.last or (max_gap_s is not None and mono - state.last > max_gap_s):
-        return fresh
+        return fresh()
     if mono == state.last:
-        return state if increment == 0 else fresh
+        return state if increment == 0 else fresh()
+    events = list(state.events)
+    total = state.total
+    while events and mono - events[0][0] >= window_s:
+        total -= events.pop(0)[1]
+    last_inc = state.last_inc
     if increment > 0:
-        rate = increment / (mono - state.anchor)
-        if not math.isfinite(rate) or rate <= 0:
-            return fresh
-        return RateState(anchor=mono, last=mono, value=rate)
-    if mono - state.anchor >= window_s:
-        return RateState(anchor=mono, last=mono, value=0.0)
-    return RateState(anchor=state.anchor, last=mono, value=state.value)
+        if len(events) >= cap:
+            return replace(fresh(), recovering=True, overflows=state.overflows + 1, last_overflow=mono)
+        events.append((mono, increment))
+        total += increment
+        last_inc = mono
+    covered = mono - state.anchor >= window_s
+    recovering = state.recovering and not covered
+    if recovering:
+        value = None
+    elif covered:
+        value = total / window_s
+    elif total > 0:
+        value = total / (mono - state.anchor)
+        if not math.isfinite(value):
+            return fresh()
+    else:
+        value = None
+    return RateState(
+        anchor=state.anchor, last=mono, value=value, events=tuple(events), total=total, last_inc=last_inc,
+        recovering=recovering, overflows=state.overflows, last_overflow=state.last_overflow,
+    )
 
 
 @dataclass(frozen=True)
@@ -245,6 +294,7 @@ class MeterTracker:
         max_rate_hz: float = DEFAULT_MAX_RATE_HZ,
         rate_window_s: float = DEFAULT_RATE_WINDOW_S,
         max_gap_s: float | None = None,
+        poll_s: float = 1.0,
     ) -> None:
         if isinstance(max_rate_hz, bool) or not isinstance(max_rate_hz, (int, float)):
             raise ValueError("max_rate_hz must be a number")
@@ -261,6 +311,9 @@ class MeterTracker:
         self.ledger = ledger
         self.max_rate_hz = float(max_rate_hz)
         self.rate_window_s = float(rate_window_s)
+        if isinstance(poll_s, bool) or not isinstance(poll_s, (int, float)) or not math.isfinite(poll_s) or poll_s <= 0:
+            raise ValueError("poll_s must be positive and finite")
+        self.rate_cap = rate_event_cap(self.rate_window_s, float(poll_s))  # default poll 1 s = the largest (safe) bound
         self.max_gap_s = None if max_gap_s is None else float(max_gap_s)
         self._prev: Sample | None = None  # in-memory only: the per-read period needs a continuous interval
         self._rate = RateState()  # in-memory only: estimator timing is never stored
@@ -337,6 +390,7 @@ class MeterTracker:
             mono=s.mono,
             window_s=self.rate_window_s,
             max_gap_s=self.max_gap_s,
+            cap=self.rate_cap,
         )
         new = replace(
             led,
@@ -369,8 +423,16 @@ class MeterTracker:
 
     def reset_rate(self) -> None:
         """Drop the estimator timing (outage, failed read, unsafe boundary): unknown until a fresh baseline and a
-        later detected increase; the ledger and its totals are not touched."""
-        self._rate = RateState()
+        later detected increase; the ledger and its totals are not touched. An overflow lock and the overflow
+        diagnostics survive (only a new tracker, i.e. restart/reload, clears them)."""
+        r = self._rate
+        self._rate = RateState(recovering=r.recovering, overflows=r.overflows, last_overflow=r.last_overflow)
+
+    @property
+    def rate_overflows(self) -> tuple[int, float | None, bool]:
+        """(overflow count, monotonic time of the last overflow, recovery lock active)."""
+        r = self._rate
+        return r.overflows, r.last_overflow, r.recovering
 
     def reset_continuity(self) -> None:
         """Forget the in-memory previous sample: periods and the rate stay unknown until new valid samples."""
