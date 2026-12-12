@@ -217,6 +217,7 @@ class CounterView:
     edge_error: str | None = None
     pending: bool = False
     replacement_pending: bool = False  # device replaced: waiting for the first fresh baseline read (a data gap follows)
+    rate_info: tuple = ()  # (window_s, phase, overflows, recovering) of the rate estimator, for diagnostics only
 
 
 @dataclass(frozen=True)
@@ -776,7 +777,7 @@ class DeviceRuntime:
             for ch, tracker in self._trackers.items():
                 tracker.reset_rate()
                 if ch in self._counters:  # the already published view must not keep the dropped estimate
-                    self._counters[ch] = replace(self._counters[ch], rate_pps=None)
+                    self._counters[ch] = replace(self._counters[ch], rate_pps=None, rate_info=tuple(tracker.rate_diagnostics.values()))
         g = self._groups[name]
         self._groups[name] = GroupState(False, g.last_good, g.failures + 1)
 
@@ -1251,6 +1252,7 @@ class DeviceRuntime:
             unit_total=led.unit_total,
             last_increment=obs.increment if obs else None,
             period_s=obs.period_s if obs else None,
+            rate_info=tuple(tracker.rate_diagnostics.values()),
             rate_pps=tracker.rate_pps,  # estimator value of the last COMMITTED observation (None = unknown)
             gaps=led.gaps,
             reason=led.last_reason,

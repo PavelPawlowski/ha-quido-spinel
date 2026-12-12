@@ -54,7 +54,14 @@ async def async_get_config_entry_diagnostics(hass: HomeAssistant, entry) -> dict
             "stale_frames": rt._conn.stats.stale_frames,
         },
         "counters": {
-            str(ch): {"managed": v.managed, "edge": v.edge, "error": v.edge_error, "pending": v.pending}
+            str(ch): {
+                "managed": v.managed,
+                "edge": v.edge,
+                "error": v.edge_error,
+                "pending": v.pending,
+                # rolling-rate estimator state (phase none|warmup|ok|recovering, lifetime overflow count, lock)
+                "rate": dict(zip(("window_s", "phase", "overflows", "recovering"), v.rate_info)) or None,
+            }
             for ch, v in st.counters.items()
         },
         "profile_boundary_unsaved": sorted(data.runtime._boundary_unsaved),

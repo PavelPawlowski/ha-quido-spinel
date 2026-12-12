@@ -214,3 +214,20 @@ def test_rate_unit_conversion_uses_the_same_estimator_for_power_and_flow():
     feed(t, 6, 65)  # 6 counts / 60 s = 0.1 pps
     assert derived_power_w(t.rate_pps, 2000) == pytest.approx(180.0)
     assert derived_flow_m3h(t.rate_pps, 100) == pytest.approx(3.6)
+
+
+def test_rate_diagnostics_phases_are_json_safe_and_keep_the_overflow_count_across_a_hole():
+    import json
+
+    t = tracker(window=60.0, poll=5.0)
+    assert t.rate_diagnostics == {"window_s": 60, "phase": "none", "overflows": 0, "recovering": False}
+    feed(t, 0, 0.0)
+    assert t.rate_diagnostics["phase"] == "warmup"
+    raw = 0
+    for k in range(1, 28):
+        raw += 1
+        feed(t, raw, k * 0.5)
+    assert t.rate_diagnostics == {"window_s": 60, "phase": "recovering", "overflows": 1, "recovering": True}
+    t.reset_rate()
+    assert t.rate_diagnostics == {"window_s": 60, "phase": "recovering", "overflows": 1, "recovering": True}
+    json.dumps(t.rate_diagnostics)

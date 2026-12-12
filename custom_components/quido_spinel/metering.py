@@ -429,6 +429,18 @@ class MeterTracker:
         self._rate = RateState(recovering=r.recovering, overflows=r.overflows, last_overflow=r.last_overflow)
 
     @property
+    def rate_diagnostics(self) -> dict[str, Any]:
+        """JSON-safe state of the estimator for diagnostics (no timestamps, addresses or raw values)."""
+        r = self._rate
+        if r.last is None or r.anchor is None:
+            phase = "recovering" if r.recovering else "none"
+        elif r.recovering:
+            phase = "recovering"
+        else:
+            phase = "ok" if r.last - r.anchor >= self.rate_window_s else "warmup"
+        return {"window_s": int(self.rate_window_s), "phase": phase, "overflows": r.overflows, "recovering": r.recovering}
+
+    @property
     def rate_overflows(self) -> tuple[int, float | None, bool]:
         """(overflow count, monotonic time of the last overflow, recovery lock active)."""
         r = self._rate
