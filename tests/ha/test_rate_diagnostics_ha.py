@@ -160,3 +160,84 @@ async def test_disable_keeps_the_overflow_lock_visible_and_reload_clears_it_keep
         assert sim.counter_writes == []
     finally:
         await sim.stop()
+
+
+async def _two_channel_entry(hass, sim):
+    opts = {"inputs": {str(ch): {**OPTS["inputs"]["3"], "rate_window_s": 60} for ch in (3, 4)}}
+    entry = make_entry(FP, "127.0.0.1", sim.port, (8, 8, 0), opts)
+    assert await setup_entry(hass, entry)
+    return entry
+
+
+async def _registry_disable_enable(hass, entry, rt, ch):
+    from homeassistant.helpers import device_registry as dr
+
+    from tests.ha.harness import wait_for
+    from tests.ha.test_entities import child
+
+    device, registry = child(hass, entry, "input", ch), dr.async_get(hass)
+    registry.async_update_child_device(device.id, disabled_by=dr.DeviceEntryDisabler.USER)
+    await wait_for(lambda: ch in rt._disabled_inputs)
+    boots = rt.stats.bootstraps
+    registry.async_update_child_device(device.id, disabled_by=None)  # the re-enable triggers a rebootstrap
+    await wait_for(lambda: rt.stats.bootstraps > boots and rt.state.ready, timeout=5)
+
+
+async def _read(rt, clock, st, dt, count=False):
+    clock.now += dt
+    if count:
+        st.counters[2] += 1
+        st.counters[3] += 1
+    await rt._read_counters()
+
+
+async def test_rebootstrap_after_registry_reenable_keeps_every_overflow_lock_until_a_clean_window(hass, clock):
+    st = make_state()
+    sim = await QuidoSim(st).start()
+    try:
+        entry = await _two_channel_entry(hass, sim)
+        rt = entry.runtime_data.runtime
+        for _ in range(27):
+            await _read(rt, clock, st, 0.5, True)
+        assert all(rt.state.counters[ch].rate_info[3] for ch in (3, 4))
+        await _registry_disable_enable(hass, entry, rt, 3)
+        await _read(rt, clock, st, 5.0, True)  # a pulse after the rebootstrap baseline
+        d = await async_get_config_entry_diagnostics(hass, entry)
+        for ch in (3, 4):  # the lock of the re-enabled AND of the unrelated channel survive
+            assert rt.state.counters[ch].rate_pps is None, ch
+            assert d["counters"][str(ch)]["rate"] == {"window_s": 60, "phase": "recovering", "overflows": 1, "recovering": True}
+        total = rt.state.counters[3].total_pulses
+
+        for _ in range(5):
+            await _read(rt, clock, st, 5.0)
+        sim.drop_next = rtmod.READ_RETRIES + 1  # repeated failure: still locked, a new clean window is needed
+        await _read(rt, clock, st, 5.0)
+        for _ in range(12):  # the first read after the failure is the baseline; 55 s later: not clean yet
+            await _read(rt, clock, st, 5.0)
+        assert all(rt.state.counters[ch].rate_pps is None and rt.state.counters[ch].rate_info[3] for ch in (3, 4))
+        await _read(rt, clock, st, 5.0)  # a complete clean W (60 s) after that baseline: released
+        d = await async_get_config_entry_diagnostics(hass, entry)
+        for ch in (3, 4):
+            assert d["counters"][str(ch)]["rate"] == {"window_s": 60, "phase": "ok", "overflows": 1, "recovering": False}
+            assert rt.state.counters[ch].rate_pps == 0.0
+        assert rt.state.counters[3].total_pulses == total
+        assert sim.counter_writes == [] and sim.writes == []
+    finally:
+        await sim.stop()
+
+
+async def test_rebootstrap_without_overflow_is_unaffected_and_shows_the_rate_after_a_pulse(hass, clock):
+    st = make_state()
+    sim = await QuidoSim(st).start()
+    try:
+        entry = await _two_channel_entry(hass, sim)
+        rt = entry.runtime_data.runtime
+        for _ in range(3):
+            await _read(rt, clock, st, 5.0)
+        await _registry_disable_enable(hass, entry, rt, 3)
+        await _read(rt, clock, st, 5.0, True)
+        for ch in (3, 4):
+            assert rt.state.counters[ch].rate_pps == pytest.approx(1 / 5), ch
+            assert rt.state.counters[ch].rate_info[2:] == (0, False)
+    finally:
+        await sim.stop()

@@ -1023,6 +1023,7 @@ class DeviceRuntime:
     # ------------------------------------------------------------ counters
 
     async def _setup_counters(self) -> None:
+        previous = self._trackers  # an internal rebootstrap keeps each channel's overflow lock (a new runtime starts clear)
         self._trackers = {}
         self._counters = {}
         chans = {ch: c for ch, c in self.cfg.inputs.items() if c.profile == "counter" and ch <= (self._ident.inputs)}
@@ -1088,6 +1089,8 @@ class DeviceRuntime:
                         tracker.ledger = tracker.reconfigure(cc.unit_kind, cc.coefficient)
                 except ValueError:
                     pass
+            if ch in previous and previous[ch].rate_window_s == tracker.rate_window_s:
+                tracker.inherit_rate_lock(previous[ch])
             self._trackers[ch] = tracker
             self._counters[ch] = self._counter_view(tracker, None, False)
         self._modes = modes

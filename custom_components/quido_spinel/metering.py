@@ -428,6 +428,13 @@ class MeterTracker:
         r = self._rate
         self._rate = RateState(recovering=r.recovering, overflows=r.overflows, last_overflow=r.last_overflow)
 
+    def inherit_rate_lock(self, previous: MeterTracker) -> None:
+        """Carry ONLY the overflow lock and its diagnostics over from the tracker this one replaces (an internal
+        rebootstrap in the same runtime). The estimate itself stays a fresh baseline; a new runtime (reload/restart)
+        never calls this, so it starts clear."""
+        p = previous._rate
+        self._rate = RateState(recovering=p.recovering, overflows=p.overflows, last_overflow=p.last_overflow)
+
     @property
     def rate_diagnostics(self) -> dict[str, Any]:
         """JSON-safe state of the estimator for diagnostics (no timestamps, addresses or raw values)."""
