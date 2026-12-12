@@ -701,6 +701,8 @@ class DeviceRuntime:
         tracker = self._trackers.get(channel)
         if tracker is not None:
             tracker.reset_rate()  # lifecycle change of the child: the estimate restarts from a fresh baseline
+            if self._refresh_rate_view(channel, tracker):
+                self._publish()
         if enabled:
             self._disabled_inputs.discard(channel)
         else:
@@ -708,6 +710,15 @@ class DeviceRuntime:
             eng = self._engines.get(channel)
             if eng:
                 eng.cancel()
+
+    def _refresh_rate_view(self, ch: int, tracker: MeterTracker) -> bool:
+        """After the estimator was reset: bring ONLY the rate fields of the already published view in line with the
+        tracker (all other fields, e.g. totals, are untouched). Synchronous, so nothing can interleave."""
+        view = self._counters.get(ch)
+        if view is None:
+            return False
+        self._counters[ch] = replace(view, rate_pps=tracker.rate_pps, rate_info=tuple(tracker.rate_diagnostics.values()))
+        return True
 
     def _trigger_rebootstrap(self) -> None:
         self._rebootstrap = True
@@ -776,8 +787,7 @@ class DeviceRuntime:
         if name == "counters":  # a failed read is a hole in the evidence: no zero may be asserted across it
             for ch, tracker in self._trackers.items():
                 tracker.reset_rate()
-                if ch in self._counters:  # the already published view must not keep the dropped estimate
-                    self._counters[ch] = replace(self._counters[ch], rate_pps=None, rate_info=tuple(tracker.rate_diagnostics.values()))
+                self._refresh_rate_view(ch, tracker)  # the already published view must not keep the dropped estimate
         g = self._groups[name]
         self._groups[name] = GroupState(False, g.last_good, g.failures + 1)
 

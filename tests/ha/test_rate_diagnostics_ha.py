@@ -85,3 +85,78 @@ async def test_overflow_failed_read_and_recovery_are_visible_in_redacted_diagnos
         assert sim.writes == [] and sim.counter_writes == []
     finally:
         await sim.stop()
+
+
+OPTS2 = {
+    "inputs": {
+        "3": {**OPTS["inputs"]["3"], "rate_window_s": 60},
+        "4": {**OPTS["inputs"]["3"], "rate_window_s": 120},
+    }
+}
+
+
+def phases(diag):
+    return {ch: (diag["counters"][ch]["rate"]["phase"], diag["counters"][ch]["rate"]["overflows"]) for ch in ("3", "4")}
+
+
+async def test_child_disable_enable_refreshes_the_live_view_per_channel_without_touching_the_other(hass, clock):
+    st = make_state()
+    sim = await QuidoSim(st).start()
+    try:
+        entry = make_entry(FP, "127.0.0.1", sim.port, (8, 8, 0), OPTS2)
+        assert await setup_entry(hass, entry)
+        rt = entry.runtime_data.runtime
+        for _ in range(13):  # 65 s of reads, one count in the first: channel 3 covered, channel 4 still warming up
+            clock.now += 5.0
+            if _ == 0:
+                st.counters[2] += 1
+            await rt._read_counters()
+        d = await async_get_config_entry_diagnostics(hass, entry)
+        assert phases(d) == {"3": ("ok", 0), "4": ("warmup", 0)}
+        total, unit_total = rt.state.counters[3].total_pulses, rt.state.counters[3].unit_total
+        pps4 = rt.state.counters[4].rate_pps
+
+        rt.set_input_enabled(3, False)  # what the device-registry lifecycle handler calls
+        d = await async_get_config_entry_diagnostics(hass, entry)
+        assert phases(d) == {"3": ("none", 0), "4": ("warmup", 0)}
+        assert rt.state.counters[3].rate_pps is None and rt.state.counters[4].rate_pps == pps4
+        assert (rt.state.counters[3].total_pulses, rt.state.counters[3].unit_total) == (total, unit_total)
+        assert d["counters"]["3"]["rate"] == {"window_s": 60, "phase": "none", "overflows": 0, "recovering": False}
+
+        rt.set_input_enabled(3, True)
+        d = await async_get_config_entry_diagnostics(hass, entry)
+        assert phases(d)["3"] == ("none", 0)  # a fresh baseline is needed
+        clock.now += 5.0
+        await rt._read_counters()
+        d = await async_get_config_entry_diagnostics(hass, entry)
+        assert phases(d)["3"] == ("warmup", 0)
+        json.dumps(d, allow_nan=False)
+        assert sim.writes == [] and sim.counter_writes == []
+    finally:
+        await sim.stop()
+
+
+async def test_disable_keeps_the_overflow_lock_visible_and_reload_clears_it_keeping_totals(hass, clock):
+    st = make_state()
+    sim = await QuidoSim(st).start()
+    try:
+        entry = make_entry(FP, "127.0.0.1", sim.port, (8, 8, 0), OPTS2)
+        assert await setup_entry(hass, entry)
+        rt = entry.runtime_data.runtime
+        for _ in range(28):
+            clock.now += 0.5
+            st.counters[2] += 1
+            await rt._read_counters()
+        assert phases(await async_get_config_entry_diagnostics(hass, entry))["3"] == ("recovering", 1)
+        rt.set_input_enabled(3, False)
+        d = await async_get_config_entry_diagnostics(hass, entry)
+        assert d["counters"]["3"]["rate"] == {"window_s": 60, "phase": "recovering", "overflows": 1, "recovering": True}
+        total = rt.state.counters[3].total_pulses
+        assert await hass.config_entries.async_reload(entry.entry_id)  # restart clears the estimator, not the ledger
+        await hass.async_block_till_done(wait_background_tasks=True)
+        rt2 = entry.runtime_data.runtime
+        d = await async_get_config_entry_diagnostics(hass, entry)
+        assert phases(d)["3"] == ("warmup", 0) and rt2.state.counters[3].total_pulses == total
+        assert sim.counter_writes == []
+    finally:
+        await sim.stop()
