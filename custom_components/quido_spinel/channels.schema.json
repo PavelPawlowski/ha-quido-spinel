@@ -1,0 +1,1024 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/PavelPawlowski/ha-quido-spinel/main/custom_components/quido_spinel/channels.schema.json",
+  "title": "Quido Spinel channel configuration",
+  "description": "Integration settings of Quido inputs/outputs for the Home Assistant integration quido_spinel. A listed channel REPLACES the whole integration setting of that channel; channels not listed are left unchanged. Rules that need the live system (area exists, channel exists on the target model, duplicate channel keys, YAML tags and aliases) are checked only by the importer.",
+  "type": "object",
+  "required": [
+    "format_version"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "format_version": {
+      "const": 1
+    },
+    "inputs": {
+      "type": "object",
+      "description": "Keys are channel_NNN with exactly three digits: channel_001 .. channel_255. Each key may appear only once (checked by the importer, not by this schema).",
+      "propertyNames": {
+        "pattern": "^channel_(00[1-9]|0[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])(?![\\s\\S])"
+      },
+      "patternProperties": {
+        "^channel_(00[1-9]|0[1-5][0-9]|060)(?![\\s\\S])": {
+          "type": "object",
+          "required": [
+            "name",
+            "area",
+            "profile"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "maxLength": 255,
+              "pattern": "^(?:[^\\s\\x00-\\x1f\\x7f](?:[^\\x00-\\x1f\\x7f]*[^\\s\\x00-\\x1f\\x7f])?)?(?![\\s\\S])",
+              "description": "User name of the channel device. Empty string = no user name (the hardware/default name is shown)."
+            },
+            "area": {
+              "type": "string",
+              "maxLength": 255,
+              "pattern": "^(?:[^\\s\\x00-\\x1f\\x7f](?:[^\\x00-\\x1f\\x7f]*[^\\s\\x00-\\x1f\\x7f])?)?(?![\\s\\S])",
+              "description": "Exact name of an EXISTING Home Assistant area. Empty string = remove the area from the device."
+            },
+            "profile": {
+              "enum": [
+                "binary",
+                "counter",
+                "gestures"
+              ],
+              "description": "Dictates the required same-named section; the other sections are not allowed."
+            },
+            "invert": {
+              "type": "boolean",
+              "default": false,
+              "description": "Invert the input (all profiles)."
+            },
+            "binary": {
+              "type": "object",
+              "properties": {
+                "device_class": {
+                  "enum": [
+                    "none",
+                    "battery",
+                    "battery_charging",
+                    "carbon_monoxide",
+                    "cold",
+                    "connectivity",
+                    "door",
+                    "garage_door",
+                    "gas",
+                    "glass_break",
+                    "heat",
+                    "light",
+                    "lock",
+                    "moisture",
+                    "motion",
+                    "moving",
+                    "occupancy",
+                    "opening",
+                    "plug",
+                    "power",
+                    "presence",
+                    "problem",
+                    "running",
+                    "safety",
+                    "smoke",
+                    "sound",
+                    "tamper",
+                    "update",
+                    "vibration",
+                    "window"
+                  ],
+                  "default": "none"
+                },
+                "binary_delay_ms": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10000,
+                  "multipleOf": 50,
+                  "default": 0,
+                  "description": "Publication delay of the binary sensor (ms)."
+                },
+                "binary_delay_mode": {
+                  "enum": [
+                    "fixed",
+                    "restart"
+                  ],
+                  "default": "fixed"
+                }
+              },
+              "additionalProperties": false,
+              "description": "Options of the binary profile (all optional, documented defaults). Required when profile is binary."
+            },
+            "gestures": {
+              "type": "object",
+              "properties": {
+                "max_clicks": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 10,
+                  "default": 4
+                },
+                "hold_ms": {
+                  "type": "integer",
+                  "minimum": 50,
+                  "maximum": 10000,
+                  "multipleOf": 10,
+                  "default": 250
+                },
+                "gap_ms": {
+                  "type": "integer",
+                  "minimum": 50,
+                  "maximum": 1000,
+                  "multipleOf": 10,
+                  "default": 200
+                },
+                "gesture_format": {
+                  "enum": [
+                    "quido",
+                    "home_assistant"
+                  ],
+                  "default": "quido"
+                }
+              },
+              "additionalProperties": false,
+              "description": "Options of the gestures profile (all optional, documented defaults). Required when profile is gestures."
+            },
+            "counter": {
+              "type": "object",
+              "properties": {
+                "sensors": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "items": {
+                    "enum": [
+                      "raw",
+                      "total",
+                      "period",
+                      "rate",
+                      "converted",
+                      "derived"
+                    ]
+                  },
+                  "default": [
+                    "total"
+                  ]
+                },
+                "unit_kind": {
+                  "enum": [
+                    "none",
+                    "energy",
+                    "volume"
+                  ],
+                  "default": "none"
+                },
+                "coefficient": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "description": "Required with unit_kind energy/volume, forbidden with none."
+                },
+                "max_rate_hz": {
+                  "type": "number",
+                  "minimum": 0.001,
+                  "maximum": 10000.0,
+                  "default": 50.0
+                },
+                "rate_window_s": {
+                  "type": "integer",
+                  "minimum": 10,
+                  "maximum": 3600,
+                  "default": 60
+                },
+                "counter_management": {
+                  "enum": [
+                    "preserve",
+                    "managed"
+                  ],
+                  "default": "preserve",
+                  "description": "managed may write the counter edge to the hardware after an explicit extra confirmation."
+                },
+                "counter_edge": {
+                  "enum": [
+                    "rising",
+                    "falling",
+                    "both"
+                  ],
+                  "description": "Required with counter_management managed, forbidden otherwise."
+                }
+              },
+              "additionalProperties": false,
+              "description": "Options of the counter profile (all optional, documented defaults). Required when profile is counter; inputs 001-060 only.",
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "unit_kind": {
+                        "enum": [
+                          "energy",
+                          "volume"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "unit_kind"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "coefficient"
+                    ]
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "unit_kind": {
+                        "const": "none"
+                      }
+                    },
+                    "required": [
+                      "unit_kind"
+                    ]
+                  },
+                  "then": {
+                    "not": {
+                      "required": [
+                        "coefficient"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "counter_management": {
+                        "const": "managed"
+                      }
+                    },
+                    "required": [
+                      "counter_management"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "counter_edge"
+                    ]
+                  }
+                },
+                {
+                  "if": {
+                    "required": [
+                      "counter_edge"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "counter_management"
+                    ],
+                    "properties": {
+                      "counter_management": {
+                        "const": "managed"
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "required": [
+                      "coefficient"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "unit_kind"
+                    ],
+                    "properties": {
+                      "unit_kind": {
+                        "enum": [
+                          "energy",
+                          "volume"
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "profile": {
+                    "const": "binary"
+                  }
+                },
+                "required": [
+                  "profile"
+                ]
+              },
+              "then": {
+                "required": [
+                  "binary"
+                ],
+                "properties": {
+                  "counter": false,
+                  "gestures": false
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "profile": {
+                    "const": "counter"
+                  }
+                },
+                "required": [
+                  "profile"
+                ]
+              },
+              "then": {
+                "required": [
+                  "counter"
+                ],
+                "properties": {
+                  "binary": false,
+                  "gestures": false
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "profile": {
+                    "const": "gestures"
+                  }
+                },
+                "required": [
+                  "profile"
+                ]
+              },
+              "then": {
+                "required": [
+                  "gestures"
+                ],
+                "properties": {
+                  "binary": false,
+                  "counter": false
+                }
+              }
+            }
+          ]
+        },
+        "^channel_(06[1-9]|0[7-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])(?![\\s\\S])": {
+          "allOf": [
+            {
+              "type": "object",
+              "required": [
+                "name",
+                "area",
+                "profile"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "maxLength": 255,
+                  "pattern": "^(?:[^\\s\\x00-\\x1f\\x7f](?:[^\\x00-\\x1f\\x7f]*[^\\s\\x00-\\x1f\\x7f])?)?(?![\\s\\S])",
+                  "description": "User name of the channel device. Empty string = no user name (the hardware/default name is shown)."
+                },
+                "area": {
+                  "type": "string",
+                  "maxLength": 255,
+                  "pattern": "^(?:[^\\s\\x00-\\x1f\\x7f](?:[^\\x00-\\x1f\\x7f]*[^\\s\\x00-\\x1f\\x7f])?)?(?![\\s\\S])",
+                  "description": "Exact name of an EXISTING Home Assistant area. Empty string = remove the area from the device."
+                },
+                "profile": {
+                  "enum": [
+                    "binary",
+                    "counter",
+                    "gestures"
+                  ],
+                  "description": "Dictates the required same-named section; the other sections are not allowed."
+                },
+                "invert": {
+                  "type": "boolean",
+                  "default": false,
+                  "description": "Invert the input (all profiles)."
+                },
+                "binary": {
+                  "type": "object",
+                  "properties": {
+                    "device_class": {
+                      "enum": [
+                        "none",
+                        "battery",
+                        "battery_charging",
+                        "carbon_monoxide",
+                        "cold",
+                        "connectivity",
+                        "door",
+                        "garage_door",
+                        "gas",
+                        "glass_break",
+                        "heat",
+                        "light",
+                        "lock",
+                        "moisture",
+                        "motion",
+                        "moving",
+                        "occupancy",
+                        "opening",
+                        "plug",
+                        "power",
+                        "presence",
+                        "problem",
+                        "running",
+                        "safety",
+                        "smoke",
+                        "sound",
+                        "tamper",
+                        "update",
+                        "vibration",
+                        "window"
+                      ],
+                      "default": "none"
+                    },
+                    "binary_delay_ms": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 10000,
+                      "multipleOf": 50,
+                      "default": 0,
+                      "description": "Publication delay of the binary sensor (ms)."
+                    },
+                    "binary_delay_mode": {
+                      "enum": [
+                        "fixed",
+                        "restart"
+                      ],
+                      "default": "fixed"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Options of the binary profile (all optional, documented defaults). Required when profile is binary."
+                },
+                "gestures": {
+                  "type": "object",
+                  "properties": {
+                    "max_clicks": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 10,
+                      "default": 4
+                    },
+                    "hold_ms": {
+                      "type": "integer",
+                      "minimum": 50,
+                      "maximum": 10000,
+                      "multipleOf": 10,
+                      "default": 250
+                    },
+                    "gap_ms": {
+                      "type": "integer",
+                      "minimum": 50,
+                      "maximum": 1000,
+                      "multipleOf": 10,
+                      "default": 200
+                    },
+                    "gesture_format": {
+                      "enum": [
+                        "quido",
+                        "home_assistant"
+                      ],
+                      "default": "quido"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Options of the gestures profile (all optional, documented defaults). Required when profile is gestures."
+                },
+                "counter": {
+                  "type": "object",
+                  "properties": {
+                    "sensors": {
+                      "type": "array",
+                      "uniqueItems": true,
+                      "items": {
+                        "enum": [
+                          "raw",
+                          "total",
+                          "period",
+                          "rate",
+                          "converted",
+                          "derived"
+                        ]
+                      },
+                      "default": [
+                        "total"
+                      ]
+                    },
+                    "unit_kind": {
+                      "enum": [
+                        "none",
+                        "energy",
+                        "volume"
+                      ],
+                      "default": "none"
+                    },
+                    "coefficient": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "description": "Required with unit_kind energy/volume, forbidden with none."
+                    },
+                    "max_rate_hz": {
+                      "type": "number",
+                      "minimum": 0.001,
+                      "maximum": 10000.0,
+                      "default": 50.0
+                    },
+                    "rate_window_s": {
+                      "type": "integer",
+                      "minimum": 10,
+                      "maximum": 3600,
+                      "default": 60
+                    },
+                    "counter_management": {
+                      "enum": [
+                        "preserve",
+                        "managed"
+                      ],
+                      "default": "preserve",
+                      "description": "managed may write the counter edge to the hardware after an explicit extra confirmation."
+                    },
+                    "counter_edge": {
+                      "enum": [
+                        "rising",
+                        "falling",
+                        "both"
+                      ],
+                      "description": "Required with counter_management managed, forbidden otherwise."
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Options of the counter profile (all optional, documented defaults). Required when profile is counter; inputs 001-060 only.",
+                  "allOf": [
+                    {
+                      "if": {
+                        "properties": {
+                          "unit_kind": {
+                            "enum": [
+                              "energy",
+                              "volume"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "unit_kind"
+                        ]
+                      },
+                      "then": {
+                        "required": [
+                          "coefficient"
+                        ]
+                      }
+                    },
+                    {
+                      "if": {
+                        "properties": {
+                          "unit_kind": {
+                            "const": "none"
+                          }
+                        },
+                        "required": [
+                          "unit_kind"
+                        ]
+                      },
+                      "then": {
+                        "not": {
+                          "required": [
+                            "coefficient"
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "if": {
+                        "properties": {
+                          "counter_management": {
+                            "const": "managed"
+                          }
+                        },
+                        "required": [
+                          "counter_management"
+                        ]
+                      },
+                      "then": {
+                        "required": [
+                          "counter_edge"
+                        ]
+                      }
+                    },
+                    {
+                      "if": {
+                        "required": [
+                          "counter_edge"
+                        ]
+                      },
+                      "then": {
+                        "required": [
+                          "counter_management"
+                        ],
+                        "properties": {
+                          "counter_management": {
+                            "const": "managed"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "if": {
+                        "required": [
+                          "coefficient"
+                        ]
+                      },
+                      "then": {
+                        "required": [
+                          "unit_kind"
+                        ],
+                        "properties": {
+                          "unit_kind": {
+                            "enum": [
+                              "energy",
+                              "volume"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "profile": {
+                        "const": "binary"
+                      }
+                    },
+                    "required": [
+                      "profile"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "binary"
+                    ],
+                    "properties": {
+                      "counter": false,
+                      "gestures": false
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "profile": {
+                        "const": "counter"
+                      }
+                    },
+                    "required": [
+                      "profile"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "counter"
+                    ],
+                    "properties": {
+                      "binary": false,
+                      "gestures": false
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "profile": {
+                        "const": "gestures"
+                      }
+                    },
+                    "required": [
+                      "profile"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "gestures"
+                    ],
+                    "properties": {
+                      "binary": false,
+                      "counter": false
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "profile": {
+              "enum": [
+                "binary",
+                "gestures"
+              ],
+              "description": "The counter profile exists only on inputs 001-060."
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "outputs": {
+      "type": "object",
+      "description": "Keys are channel_NNN with exactly three digits: channel_001 .. channel_127. Each key may appear only once (checked by the importer, not by this schema).",
+      "propertyNames": {
+        "pattern": "^channel_(00[1-9]|0[1-9][0-9]|1[01][0-9]|12[0-7])(?![\\s\\S])"
+      },
+      "patternProperties": {
+        "^channel_(00[1-9]|0[1-9][0-9]|1[01][0-9]|12[0-7])(?![\\s\\S])": {
+          "type": "object",
+          "required": [
+            "name",
+            "area",
+            "type"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "maxLength": 255,
+              "pattern": "^(?:[^\\s\\x00-\\x1f\\x7f](?:[^\\x00-\\x1f\\x7f]*[^\\s\\x00-\\x1f\\x7f])?)?(?![\\s\\S])",
+              "description": "User name of the channel device. Empty string = no user name (the hardware/default name is shown)."
+            },
+            "area": {
+              "type": "string",
+              "maxLength": 255,
+              "pattern": "^(?:[^\\s\\x00-\\x1f\\x7f](?:[^\\x00-\\x1f\\x7f]*[^\\s\\x00-\\x1f\\x7f])?)?(?![\\s\\S])",
+              "description": "Exact name of an EXISTING Home Assistant area. Empty string = remove the area from the device."
+            },
+            "type": {
+              "enum": [
+                "switch",
+                "light",
+                "fan",
+                "siren",
+                "valve",
+                "button"
+              ],
+              "description": "Dictates the required same-named section; the other sections are not allowed."
+            },
+            "switch": {
+              "type": "object",
+              "properties": {
+                "authority": {
+                  "enum": [
+                    "ha",
+                    "device"
+                  ],
+                  "default": "ha"
+                }
+              },
+              "additionalProperties": false,
+              "description": "Options of type switch (optional). Required when type is switch."
+            },
+            "light": {
+              "type": "object",
+              "properties": {
+                "authority": {
+                  "enum": [
+                    "ha",
+                    "device"
+                  ],
+                  "default": "ha"
+                }
+              },
+              "additionalProperties": false,
+              "description": "Options of type light (optional). Required when type is light."
+            },
+            "fan": {
+              "type": "object",
+              "properties": {
+                "authority": {
+                  "enum": [
+                    "ha",
+                    "device"
+                  ],
+                  "default": "ha"
+                }
+              },
+              "additionalProperties": false,
+              "description": "Options of type fan (optional). Required when type is fan."
+            },
+            "siren": {
+              "type": "object",
+              "properties": {
+                "authority": {
+                  "enum": [
+                    "ha",
+                    "device"
+                  ],
+                  "default": "ha"
+                }
+              },
+              "additionalProperties": false,
+              "description": "Options of type siren (optional). Required when type is siren."
+            },
+            "valve": {
+              "type": "object",
+              "properties": {
+                "authority": {
+                  "enum": [
+                    "ha",
+                    "device"
+                  ],
+                  "default": "ha"
+                }
+              },
+              "additionalProperties": false,
+              "description": "Options of type valve (optional). Required when type is valve."
+            },
+            "button": {
+              "type": "object",
+              "properties": {
+                "pulse_s": {
+                  "type": "number",
+                  "minimum": 0.5,
+                  "maximum": 127.5,
+                  "multipleOf": 0.5,
+                  "default": 0.5
+                },
+                "pulse_mode": {
+                  "enum": [
+                    "wait",
+                    "restart"
+                  ],
+                  "default": "wait"
+                }
+              },
+              "additionalProperties": false,
+              "description": "Options of type button (one timed pulse; all optional). Required when type is button."
+            }
+          },
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "type": {
+                    "const": "switch"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              },
+              "then": {
+                "required": [
+                  "switch"
+                ],
+                "properties": {
+                  "light": false,
+                  "fan": false,
+                  "siren": false,
+                  "valve": false,
+                  "button": false
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "type": {
+                    "const": "light"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              },
+              "then": {
+                "required": [
+                  "light"
+                ],
+                "properties": {
+                  "switch": false,
+                  "fan": false,
+                  "siren": false,
+                  "valve": false,
+                  "button": false
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "type": {
+                    "const": "fan"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              },
+              "then": {
+                "required": [
+                  "fan"
+                ],
+                "properties": {
+                  "switch": false,
+                  "light": false,
+                  "siren": false,
+                  "valve": false,
+                  "button": false
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "type": {
+                    "const": "siren"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              },
+              "then": {
+                "required": [
+                  "siren"
+                ],
+                "properties": {
+                  "switch": false,
+                  "light": false,
+                  "fan": false,
+                  "valve": false,
+                  "button": false
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "type": {
+                    "const": "valve"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              },
+              "then": {
+                "required": [
+                  "valve"
+                ],
+                "properties": {
+                  "switch": false,
+                  "light": false,
+                  "fan": false,
+                  "siren": false,
+                  "button": false
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "type": {
+                    "const": "button"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              },
+              "then": {
+                "required": [
+                  "button"
+                ],
+                "properties": {
+                  "switch": false,
+                  "light": false,
+                  "fan": false,
+                  "siren": false,
+                  "valve": false
+                }
+              }
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

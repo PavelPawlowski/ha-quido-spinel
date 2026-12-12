@@ -1,0 +1,1062 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add Quido ETH",
+        "description": "Only Quido ETH (Spinel over TCP) is supported. The Quido ETH must be set to TCP server mode. Enter its address and the local data TCP port (not the web or Modbus port). Submitting only connects to this address, reads the manufacturing data, the input/output counts and the name/version, and closes; it writes nothing. Options you choose in later steps apply after the entry is created and running.",
+        "data": {
+          "host": "Host or IP address",
+          "port": "TCP data port"
+        }
+      },
+      "confirm": {
+        "title": "Confirm device",
+        "description": "Found {model}: {inputs} inputs, {outputs} outputs, {thermometers} thermometers. This check did not read or change notification or counter settings. By default they stay as configured on the device; your choice below and the per-input counter options take effect once the entry is running. Without notifications the integration polls every {poll} s and button gestures are not available.",
+        "data": {
+          "notification_management": "Input notifications"
+        },
+        "data_description": {
+          "notification_management": "Keep (default): the integration only reads the notification settings of the Quido and writes no notification settings (gestures and instant inputs need notifications enabled on the device). Automatic: the running integration may enable, disable and reconcile the input-change notification mode and mask of the Quido for all inputs, device-wide. This can affect other clients of the same Quido and may briefly interrupt input events. Settings are read back and verified; a configuration readback is not proof that notifications reach Home Assistant, and a failed or uncertain result is reported, not blindly retried or rolled back. This option does not by itself change filters, network settings or names and is separate from output control and counter-edge management. Switching back to Keep does not restore the previous device configuration."
+        }
+      },
+      "reconfigure": {
+        "title": "Change connection",
+        "description": "Change the address or port of this Quido. It must be the same physical unit.",
+        "data": {
+          "host": "Host or IP address",
+          "port": "TCP data port"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot connect. Check that the Quido is in TCP server mode and the port is the data port.",
+      "unsupported_device": "The device did not identify as a supported Quido ETH (inconsistent identification).",
+      "unsupported_model": "This integration supports only Quido ETH (Spinel over TCP). The device reports a different model or family (for example USB, RS or WIFI, or a non-Quido device) and was not added.",
+      "identity_text_unavailable": "The device did not return a usable name/version text (instruction 0xF3), so it cannot be confirmed as a Quido and was not added. Some older Quido firmware may not provide it. If your older Quido is rejected, please report the model and firmware version in the project issue tracker (do not post serial numbers, MAC addresses or captures).",
+      "invalid_input": "Enter a host and a port between 1 and 65535.",
+      "different_device": "This is a different physical Quido than the configured one."
+    },
+    "abort": {
+      "already_configured": "This Quido is already configured (connection details were updated).",
+      "reconfigure_successful": "Connection updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Quido options",
+        "menu_options": {
+          "general": "General (intervals and notifications)",
+          "input_pick": "Edit an input",
+          "output_pick": "Edit an output",
+          "counter_action_pick": "Counter: offset / adjustment / reset",
+          "export_yaml": "Export channel configuration (YAML)",
+          "import_yaml": "Import channel configuration (YAML)",
+          "replace_device": "Replace the Quido device (new unit, same Home Assistant devices)"
+        }
+      },
+      "general": {
+        "title": "General",
+        "data": {
+          "poll_interval": "Poll interval (s)",
+          "counter_poll_interval": "Hardware counter interval (s)",
+          "notification_management": "Input notifications"
+        },
+        "data_description": {
+          "poll_interval": "General interval: a full read of inputs, outputs and temperature runs this often (counters have their own interval below). Whole seconds, 5 to 300.",
+          "counter_poll_interval": "Whole seconds, 1 to 60 (default 5). How often only the hardware counters of the configured counter inputs are read; with no counter input nothing is polled. Counter reads are independent of the general interval. A shorter interval loads the Quido and Home Assistant more; 30 s general / 5 s counter is a starting proposal, not a certified setting.",
+          "notification_management": "Keep (default): the integration only reads the notification settings of the Quido and writes no notification settings (gestures and instant inputs need notifications enabled on the device). Automatic: the running integration may enable, disable and reconcile the input-change notification mode and mask of the Quido for all inputs, device-wide. This can affect other clients of the same Quido and may briefly interrupt input events. Settings are read back and verified; a configuration readback is not proof that notifications reach Home Assistant, and a failed or uncertain result is reported, not blindly retried or rolled back. This option does not by itself change filters, network settings or names and is separate from output control and counter-edge management. Switching back to Keep does not restore the previous device configuration."
+        }
+      },
+      "input_pick": {
+        "title": "Select input",
+        "data": {
+          "channel": "Input"
+        }
+      },
+      "input_profile": {
+        "title": "Input {channel}: profile",
+        "data": {
+          "profile": "Profile",
+          "invert": "Invert"
+        },
+        "data_description": {
+          "invert": "Swap on/off meaning in Home Assistant only; it does not change the hardware or what a counter counts."
+        }
+      },
+      "input_binary": {
+        "title": "Input {channel}: binary sensor",
+        "data": {
+          "device_class": "Device class",
+          "binary_delay_ms": "Publication delay (ms)",
+          "binary_delay_mode": "Delay mode"
+        },
+        "data_description": {
+          "device_class": "A class chosen later via Settings > Entities > Show as takes priority and is never overwritten.",
+          "binary_delay_ms": "Whole milliseconds 0 to 10000 in steps of 50, default 0 (no delay). A changed input level is shown only when the wait ends; the mode below decides when the wait starts and whether later changes extend it. This stabilises a contact that bounces (for example a gate end switch). A longer delay also slows real changes and can hide short pulses, so do not use it where every edge matters. Counters and button gestures are not delayed. Nothing is written to the Quido. After a lost connection the sensor becomes unavailable at once and the fresh level is shown without delay. Saving the settings reloads the integration, which cancels a running wait.",
+          "binary_delay_mode": "Fixed window: the first change starts the wait, later changes do not extend it, and the newest level is shown when that wait ends (so the last change can be shown sooner than the full delay after it). Restart on change (debounce): every further change starts the full wait again, so the last level is shown only after the full delay without any change."
+        }
+      },
+      "input_gestures": {
+        "title": "Input {channel}: button gestures",
+        "description": "Gestures are recognised by this integration from the live input notifications of the Quido (the module itself does not report clicks or holds). A single click is reported only after the gap has passed without another press, so it is delayed by the gap. The output format only changes the vocabulary of the input's event entity; the device triggers (press, release, click_1…N, hold_1…N) work in both formats.",
+        "data": {
+          "max_clicks": "Number of levels",
+          "hold_ms": "Hold step T (ms)",
+          "gap_ms": "Multiclick gap (ms)",
+          "gesture_format": "Event format"
+        },
+        "data_description": {
+          "max_clicks": "Whole number 1 to 10. One shared setting: clicks are reported as 1 to N, and holding reports progressive hold levels 1 to N at T, 2T, … N×T. After the N-th short press the click result is reported immediately.",
+          "hold_ms": "Whole milliseconds 100 to 10000 in steps of 10. Hold level k fires at k×T.",
+          "gap_ms": "Whole milliseconds 100 to 1000 in steps of 10: time from release to the next press that still continues the series.",
+          "gesture_format": "Quido: press, release, click_1…N, hold_1…N (every hold level). Home Assistant: the standard button events (press_start, press_end, single_press, multi_press with press_count, long_press_start, long_press_end), so native Home Assistant button triggers work; hold levels above 1 are then not shown on the entity (they stay available as device triggers)."
+        }
+      },
+      "input_counter": {
+        "title": "Input {channel}: pulse counter",
+        "description": "Choosing the counter profile does not change the device. By default the hardware counter is only read, never reset, and counter mode and input filter are set on the device. Only if you separately choose Manage for an input and confirm it may the integration set that input's counted edge, which can reset the hardware count.",
+        "data": {
+          "sensors": "Sensors",
+          "unit_kind": "Converted quantity",
+          "coefficient": "Pulses per kWh / per m³",
+          "max_rate_hz": "Maximum edge rate (1/s)",
+          "rate_window_s": "Rate calculation window / timeout (s)",
+          "confirm_metrology_change": "Confirm change of coefficient / unit",
+          "counter_management": "Counter edge mode",
+          "counter_edge": "Counted edge"
+        },
+        "data_description": {
+          "coefficient": "A change applies only to future pulses; history is not recalculated.",
+          "max_rate_hz": "Upper bound used to prove that a counter did not wrap more than once between reads.",
+          "rate_window_s": "Whole seconds 10 to 3600, default 60 (120 = 2 minutes). Pulse rate, power and flow are an estimate from the counts and the observed time between detected increases (not a classic moving average). If no pulse is detected for this whole time, the next successful counter read publishes exactly 0; that is a timeout estimate, not proof that the power or flow is really zero (very slow pulses, for example 12 W on 2000 pulses/kWh = one pulse per 150 s, need a longer window). Changing it restarts the estimate of this input (unknown until a new baseline); it does not change the counter, totals or the reading interval.",
+          "counter_management": "Keep (default): the mode on the Quido is only read. Manage: after your confirmation (asked next) the integration may set the counted edge of this one input when it differs from what the device reports. The counter profile alone is not consent."
+        }
+      },
+      "output_pick": {
+        "title": "Select output",
+        "data": {
+          "channel": "Output"
+        }
+      },
+      "output_edit": {
+        "title": "Output {channel}",
+        "data": {
+          "type": "Type",
+          "authority": "Authority",
+          "pulse_s": "Pulse length (s)",
+          "pulse_mode": "Pulse mode"
+        },
+        "data_description": {
+          "type": "Changing the type does not itself switch the relay; a saved Home Assistant-authority target may later be restored after a reconnect or reload. Between pulse button and the others the stored target is discarded.",
+          "authority": "Home Assistant: the requested state is stored and restored after a restart. Device: the device state always wins and nothing is restored.",
+          "pulse_s": "Only for the pulse button: 0.5 to 127.5 s in steps of 0.5.",
+          "pulse_mode": "Only for the pulse button. Wait (default): a new press is refused while a pulse runs or its end is unverified. Restart: an explicit press may overwrite a running or unverified pulse, even while the output is on; a shorter new pulse can shorten the older one. Nothing is retried, queued or switched off automatically, and a press while the device is unavailable is refused. Pulse state is kept in memory only: a Home Assistant restart or reload forgets it and the history of earlier pulses is lost; neither the actual hardware timer nor the physical state of the load is proven."
+        }
+      },
+      "counter_action_pick": {
+        "title": "Select counter input",
+        "data": {
+          "channel": "Input"
+        }
+      },
+      "counter_action": {
+        "title": "Input {channel}: counter action",
+        "description": "Changes only the total kept by Home Assistant. This action writes nothing to the device. Initial offset (once only) adds your meter's starting reading to the converted total. Adjustment sets the converted total to a reading you enter. Reset sets the pulse total and the converted total to zero. Home Assistant statistics see a lowered total as a new cycle, so history before it is not mixed with the new values.",
+        "data": {
+          "action": "Action",
+          "value": "Reading in kWh or m³",
+          "confirm": "I confirm this change"
+        },
+        "data_description": {
+          "value": "Not needed for reset. Finite, zero or more."
+        }
+      },
+      "counter_edge_confirm": {
+        "title": "Confirm counter edge for input {channel}",
+        "description": "Input {channel}: the device currently counts {current}; you request {requested}. Applying a counter mode may reset the hardware count to zero and the continuity of the count is lost for that moment (Home Assistant keeps its totals and starts a fresh baseline). Pulses in the uncertain window cannot be recovered and rates stay unknown until continuous samples exist. It also affects any other consumer of this counter. Only this one input is written; the result is read back, and a lost reply does not mean nothing happened. Leaving management later keeps the device as it is; there is no automatic undo.",
+        "data": {
+          "confirm": "I confirm this change"
+        }
+      },
+      "export_yaml": {
+        "title": "Export channel configuration",
+        "description": "The integration settings of ALL inputs and outputs (profile/type, options, the device name you set and the area name) as YAML. It contains no address, no entity IDs, no live states and no counter values, and it is not the configuration stored in the Quido. Home Assistant options flows cannot offer a file download: select the whole text, copy it and save it in your editor. Submitting only closes this dialog.",
+        "data": {
+          "yaml": "Channel configuration (YAML)"
+        }
+      },
+      "import_yaml": {
+        "title": "Import channel configuration",
+        "description": "Paste YAML or upload a .yaml file (exactly one of the two). Every channel listed REPLACES that channel's whole integration setting; channels not listed stay unchanged. Nothing is written until you confirm the preview on the next page. Format and examples: docs/import-export.md.\n\nProblems found:\n{problems}",
+        "data": {
+          "yaml_text": "YAML text",
+          "file": "YAML file"
+        }
+      },
+      "import_preview": {
+        "title": "Preview of the import",
+        "description": "{preview}\n\nNothing has been written yet. Home Assistant stores options and device settings separately, so this is not one atomic transaction; if something fails you will be told exactly what was saved. Keep an export of the current configuration so you can restore it by importing it again.",
+        "data": {
+          "confirm": "I have read the preview and want to apply it",
+          "confirm_hardware": "I confirm the possible hardware write(s) listed above"
+        }
+      },
+      "replace_device": {
+        "title": "Replace the Quido device",
+        "description": "Use this when the physical Quido is replaced by another unit (broken, upgraded, same or different model). This is NOT the address change (use Reconfigure for the same unit with a new IP/port). Enter where the REPLACEMENT is reachable. Submitting only connects, reads the identity and capabilities and disconnects; nothing is written to any Quido and nothing is changed in Home Assistant. A device that is currently connected to this entry is left untouched: power the old one off or give the new one another address if both must be online. The old device may be unreachable.",
+        "data": {
+          "host": "Host or IP address of the replacement",
+          "port": "TCP data port"
+        }
+      },
+      "replace_preview": {
+        "title": "Preview of the replacement",
+        "description": "{preview}\n\nNothing has been changed or written yet. After you confirm, this entry points at the new unit and reloads once. The reload uses the existing reconnect rules for the NEW device, as if the configuration were re-applied (see the physical effects above). Home Assistant stores the entry and the integration data separately, so this is not one atomic transaction; if a step fails you will be told exactly which steps were done. Disk write errors that Home Assistant itself only logs cannot be detected.",
+        "data": {
+          "confirm": "I have read the preview and want to replace the device"
+        }
+      }
+    },
+    "error": {
+      "invalid_poll_interval": "Enter whole seconds from 5 to 300.",
+      "invalid_max_clicks": "Whole number from 1 to 10 (number of levels).",
+      "invalid_hold_ms": "Whole milliseconds from 100 to 10000, a multiple of 10.",
+      "invalid_gap_ms": "Whole milliseconds from 100 to 1000, a multiple of 10.",
+      "invalid_coefficient": "Enter a positive number.",
+      "invalid_max_rate": "Enter a number from 0.001 to 10000.",
+      "invalid_rate_window": "Enter whole seconds from 10 to 3600.",
+      "confirm_required": "Confirm the change of coefficient or unit.",
+      "invalid_pulse_s": "0.5 to 127.5 s in steps of 0.5.",
+      "output_change_guard": "A pulse is active or its outcome is unknown. Resolve it in Repairs first.",
+      "output_change_offline": "The Quido is offline; the change needs a live reading.",
+      "output_change_store": "Storage failed; nothing was changed.",
+      "output_change_closed": "The integration is shutting down.",
+      "output_change_identity": "Device identity is not verified.",
+      "output_change_suspended": "The output is suspended; resolve it in Repairs.",
+      "output_change_disabled": "The channel device is disabled.",
+      "output_change_mode": "Not possible in the current mode.",
+      "invalid_value": "Enter a finite number, zero or more.",
+      "offset_already_applied": "The initial offset was already applied; use Adjustment instead.",
+      "no_unit": "Set an energy or volume profile with a coefficient first.",
+      "store_failed": "Storage failed; nothing was changed. You can confirm again safely.",
+      "counter_unavailable": "The counter is not available right now.",
+      "unknown_action": "Unknown action.",
+      "output_change_needs_bootstrap": "The channel is waiting for a fresh identity check and hardware read (after it was re-enabled or a change was interrupted). Commands are refused until that completes at the next reconnect or when the integration is reloaded.",
+      "edge_required": "Choose rising, falling or both.",
+      "invalid_counter_poll_interval": "Enter whole seconds from 1 to 60.",
+      "invalid_binary_delay_ms": "Whole milliseconds from 0 to 10000, a multiple of 50.",
+      "invalid_binary_delay_mode": "Choose a delay mode.",
+      "import_one_source": "Provide either pasted YAML or an uploaded file, not both and not neither.",
+      "import_invalid": "The document is invalid (see the list). Nothing was changed.",
+      "import_unreadable": "The uploaded file could not be read as text.",
+      "import_blocked": "The import is blocked (see the list). Nothing was changed.",
+      "import_stale": "The configuration changed since the preview was shown. Review the new preview and confirm again.",
+      "replace_live_here": "A Quido that is connected to this entry answers at this address (it may also be the replacement that has just taken over the address of the old device). If the old device is gone, wait a few seconds and try again; otherwise enter the address of the replacement.",
+      "replace_same_device": "This is the same physical unit as the configured one. Use Reconfigure to change its address.",
+      "replace_target_owned": "This physical unit is already used by another Quido entry (or is being added). Nothing was changed.",
+      "replace_store_problem": "The integration storage of this entry has a problem; a replacement is not possible until it is resolved. Nothing was changed.",
+      "replace_target_gone": "The replacement no longer answers at this address. Nothing was changed.",
+      "replace_target_changed": "The replacement did not identify as a supported Quido ETH any more. Nothing was changed.",
+      "replace_stale": "The situation changed since the preview (the target, ownership or the configuration). Read the new preview and confirm again. Nothing was changed.",
+      "cannot_connect": "Cannot connect. Check that the Quido is in TCP server mode and the port is the data port.",
+      "unsupported_device": "The device did not identify as a supported Quido ETH (inconsistent identification).",
+      "unsupported_model": "This integration supports only Quido ETH (Spinel over TCP).",
+      "identity_text_unavailable": "The device did not return a usable name/version text (instruction 0xF3), so it cannot be confirmed as a Quido.",
+      "invalid_input": "Enter a host and a port between 1 and 65535."
+    },
+    "abort": {
+      "counter_unsupported_channel": "Hardware counters exist only on the first 60 inputs.",
+      "counter_action_done": "Done. The change was saved together with the counter checkpoint.",
+      "no_counter_inputs": "No input uses the pulse counter profile.",
+      "entry_not_loaded": "The integration is not loaded.",
+      "export_done": "Export closed.",
+      "import_done": "Import applied: the options and/or device names and areas were saved and the integration was reloaded once.\n\n{preview}",
+      "import_no_change": "Nothing to change: the file matches the current configuration for every channel that exists on this device.\n\n{preview}",
+      "import_failed": "The import failed at stage \"{stage}\" ({detail}); the options were NOT changed. Device names/areas still changed (read back from the registry): {registry} ({registry_channels}); could not be read back: {registry_unknown}. Output transitions left unfinished for channels: {transitions} (reload the integration: the start-up reconciles them without sending anything to the relays and may show a repair issue). Output channels without a requested-state baseline yet (blocked or left unset until a hardware read at the next reload/reconnect; nothing was written to the relays): {baselines}. Set the listed names/areas back by hand or import your earlier export, check the logs, fix the cause and import again.",
+      "import_saved_reload_failed": "The options and device settings WERE saved, but the integration did not restart ({stage}: {detail}). Check the Quido connection and reload the integration from Settings > Devices & services. To go back, import your earlier export.",
+      "import_done_unverified": "The options and device settings were saved and the integration was reloaded, but the output channel(s) {unverified} were NOT taken over cleanly: start-up suspended them (the stored transition does not match the saved options, for example because Home Assistant could not write its storage file). Check the Repairs page and the logs, then resolve the suspended output(s) there. Home Assistant's storage reports a failed disk write only in the log, so this check shows only a visible mismatch.\n\n{preview}",
+      "replace_done": "Replaced. This entry now belongs to the new unit; its Home Assistant devices, entities, names, areas and automations are unchanged, and the integration was reloaded once.\n\nSteps: {steps}",
+      "replace_blocked": "The replacement was refused ({detail}); nothing was changed.\n\nSteps: {steps}",
+      "replace_store_problem": "The integration storage has a problem ({detail}); nothing was changed.\n\nSteps: {steps}",
+      "replace_failed": "The replacement failed and the entry was NOT changed ({detail}). If the entry was running, its connection to the previous device was resumed (see runtime=resumed in the steps); otherwise it stayed as it was. Steps: {steps}",
+      "replace_saved_reload_failed": "The entry WAS switched to the new unit, but the integration did not restart ({detail}). Steps: {steps}. Reload the integration or restart Home Assistant; the stored data is adopted automatically on the next start.",
+      "replace_storage_unusable": "The entry WAS switched to the new unit and reloaded, but the integration's stored data is unusable for it ({detail}); Home Assistant probably did not persist the replacement marker (it only logs disk write errors). Output targets and counter totals of the previous unit are NOT available to this entry and the entry's storage is read-only (see Repairs). The replacement step itself wrote nothing to any Quido. The reload may have applied the existing opt-in notification policy of the new unit (only if notification management is 'automatic'); managed counter-edge writes and relay restore are NOT performed while the storage is unusable. Steps: {steps}. Recovery: restore the integration's storage file from a backup and reload, or remove and add the entry again (this resets targets and counters)."
+    }
+  },
+  "selector": {
+    "binary_device_class": {
+      "options": {
+        "none": "None (generic on/off)",
+        "battery": "Battery (low)",
+        "battery_charging": "Battery charging",
+        "carbon_monoxide": "Carbon monoxide",
+        "cold": "Cold",
+        "connectivity": "Connectivity",
+        "door": "Door",
+        "garage_door": "Garage door",
+        "gas": "Gas",
+        "glass_break": "Glass break",
+        "heat": "Heat",
+        "light": "Light",
+        "lock": "Lock (unlocked)",
+        "moisture": "Moisture",
+        "motion": "Motion",
+        "moving": "Moving",
+        "occupancy": "Occupancy",
+        "opening": "Opening",
+        "plug": "Plug",
+        "power": "Power",
+        "presence": "Presence",
+        "problem": "Problem",
+        "running": "Running",
+        "safety": "Safety",
+        "smoke": "Smoke",
+        "sound": "Sound",
+        "tamper": "Tamper",
+        "update": "Update available",
+        "vibration": "Vibration",
+        "window": "Window"
+      }
+    },
+    "input_profile": {
+      "options": {
+        "binary": "Binary input",
+        "counter": "Pulse counter",
+        "gestures": "Button gestures"
+      }
+    },
+    "counter_sensor": {
+      "options": {
+        "raw": "Raw hardware counter",
+        "total": "Total pulses",
+        "period": "Pulses since last read",
+        "rate": "Pulse rate",
+        "converted": "Energy / volume",
+        "derived": "Power / flow rate"
+      }
+    },
+    "unit_kind": {
+      "options": {
+        "none": "None",
+        "energy": "Energy (kWh)",
+        "volume": "Volume (m³)"
+      }
+    },
+    "output_type": {
+      "options": {
+        "switch": "Switch",
+        "light": "Light (on/off)",
+        "fan": "Fan (on/off)",
+        "siren": "Siren (on/off)",
+        "valve": "Valve (open/closed)",
+        "button": "Pulse button"
+      }
+    },
+    "output_authority": {
+      "options": {
+        "ha": "Home Assistant (restore after restart)",
+        "device": "Device (never restore)"
+      }
+    },
+    "counter_action": {
+      "options": {
+        "initial_offset": "Initial offset (once)",
+        "adjust": "Adjust total",
+        "reset_total": "Reset total"
+      }
+    },
+    "notification_management": {
+      "options": {
+        "preserve": "Keep Quido settings",
+        "automatic": "Manage notifications automatically"
+      }
+    },
+    "counter_management": {
+      "options": {
+        "preserve": "Keep the Quido counter mode",
+        "managed": "Manage the counter edge"
+      }
+    },
+    "counter_edge": {
+      "options": {
+        "rising": "Rising edge (0→1)",
+        "falling": "Falling edge (1→0)",
+        "both": "Both edges"
+      }
+    },
+    "pulse_mode": {
+      "options": {
+        "wait": "Wait (refuse a new press while a pulse is running or unverified)",
+        "restart": "Restart (an explicit press overwrites a running or unverified pulse)"
+      }
+    },
+    "gesture_format": {
+      "options": {
+        "quido": "Quido (press, release, click_N, hold_N)",
+        "home_assistant": "Home Assistant (standard button events)"
+      }
+    },
+    "binary_delay_mode": {
+      "options": {
+        "fixed": "Fixed window (no restart)",
+        "restart": "Restart on every change"
+      }
+    }
+  },
+  "device": {
+    "input": {
+      "name": "Input {index}"
+    },
+    "temperature": {
+      "name": "Temperature {index}"
+    },
+    "output_switch": {
+      "name": "Switch {index}"
+    },
+    "output_light": {
+      "name": "Light {index}"
+    },
+    "output_fan": {
+      "name": "Fan {index}"
+    },
+    "output_siren": {
+      "name": "Siren {index}"
+    },
+    "output_valve": {
+      "name": "Valve {index}"
+    },
+    "output_button": {
+      "name": "Pulse {index}"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "raw_input": {
+        "name": "Raw state"
+      },
+      "connection": {
+        "name": "Connection"
+      }
+    },
+    "event": {
+      "gestures": {
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "press": "Press",
+              "release": "Release",
+              "click_1": "1× click",
+              "click_2": "2× click",
+              "click_3": "3× click",
+              "click_4": "4× click",
+              "click_5": "5× click",
+              "click_6": "6× click",
+              "click_7": "7× click",
+              "click_8": "8× click",
+              "click_9": "9× click",
+              "click_10": "10× click",
+              "hold_1": "Hold level 1",
+              "hold_2": "Hold level 2",
+              "hold_3": "Hold level 3",
+              "hold_4": "Hold level 4",
+              "hold_5": "Hold level 5",
+              "hold_6": "Hold level 6",
+              "hold_7": "Hold level 7",
+              "hold_8": "Hold level 8",
+              "hold_9": "Hold level 9",
+              "hold_10": "Hold level 10"
+            }
+          }
+        }
+      },
+      "gestures_home_assistant": {
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "press_start": "Pressed",
+              "press_end": "Short release",
+              "single_press": "Single press",
+              "multi_press": "Multiple press",
+              "long_press_start": "Long press started",
+              "long_press_end": "Long press ended"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "counter_raw": {
+        "name": "Raw counter"
+      },
+      "counter_total": {
+        "name": "Total pulses"
+      },
+      "counter_period": {
+        "name": "Pulses since last read"
+      },
+      "counter_rate": {
+        "name": "Pulse rate"
+      },
+      "counter_energy": {
+        "name": "Energy"
+      },
+      "counter_volume": {
+        "name": "Volume"
+      },
+      "counter_power": {
+        "name": "Power"
+      },
+      "counter_flow": {
+        "name": "Flow rate"
+      },
+      "counter_energy_epoch": {
+        "name": "Energy (profile {epoch})"
+      },
+      "counter_volume_epoch": {
+        "name": "Volume (profile {epoch})"
+      },
+      "counter_power_epoch": {
+        "name": "Power (profile {epoch})"
+      },
+      "counter_flow_epoch": {
+        "name": "Flow rate (profile {epoch})"
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Cannot connect to the Quido."
+    },
+    "identity_mismatch": {
+      "message": "A different physical Quido answers on this address. Nothing was restored or changed."
+    },
+    "capabilities_changed": {
+      "message": "The device reports different input/output counts than configured."
+    },
+    "unsupported_device": {
+      "message": "The device is not a supported Quido ETH (only Quido ETH over Spinel TCP is supported)."
+    },
+    "command_offline": {
+      "message": "The Quido is offline; the command was not queued."
+    },
+    "command_identity": {
+      "message": "The device identity is not verified."
+    },
+    "command_store": {
+      "message": "The requested state could not be stored, so nothing was sent."
+    },
+    "command_suspended": {
+      "message": "This output is suspended; resolve it in Repairs."
+    },
+    "command_disabled": {
+      "message": "The channel device is disabled."
+    },
+    "command_closed": {
+      "message": "The integration is shutting down."
+    },
+    "command_mode": {
+      "message": "This output is not in a mode that accepts this action."
+    },
+    "command_conflict": {
+      "message": "Another controller keeps changing this output."
+    },
+    "command_unverified": {
+      "message": "The output state could not be verified."
+    },
+    "command_guard": {
+      "message": "A previous pulse is still active or its outcome is unknown; see Repairs."
+    },
+    "pulse_offline": {
+      "message": "The Quido is offline; the pulse was not sent."
+    },
+    "pulse_identity": {
+      "message": "The device identity is not verified."
+    },
+    "pulse_guard": {
+      "message": "A previous pulse is still active or its outcome is unknown; see Repairs."
+    },
+    "pulse_in_progress": {
+      "message": "A pulse is already running on this output. Wait until it ends; nothing was sent."
+    },
+    "pulse_output_on": {
+      "message": "The output is already on; the pulse was refused and nothing was switched."
+    },
+    "pulse_pulse_active": {
+      "message": "A hardware pulse is still running on this output."
+    },
+    "pulse_unverified": {
+      "message": "The output state could not be verified, so no pulse was sent."
+    },
+    "pulse_config": {
+      "message": "The configured pulse length is invalid (0.5 to 127.5 s in steps of 0.5)."
+    },
+    "pulse_disabled": {
+      "message": "The channel device is disabled."
+    },
+    "pulse_mode": {
+      "message": "This output is not a pulse button."
+    },
+    "pulse_closed": {
+      "message": "The integration is shutting down."
+    },
+    "pulse_suspended": {
+      "message": "This output is suspended; resolve it in Repairs."
+    },
+    "pulse_device_error": {
+      "message": "The device refused the pulse (ACK {ack}); nothing happened."
+    },
+    "pulse_unknown": {
+      "message": "The pulse was sent but the reply was lost: the outcome is unknown and it will NOT be repeated. Check the load, then confirm in Repairs."
+    },
+    "command_needs_bootstrap": {
+      "message": "The channel is waiting for a fresh identity check and hardware read (after it was re-enabled or a change was interrupted). Commands are refused until that completes at the next reconnect or when the integration is reloaded."
+    },
+    "pulse_needs_bootstrap": {
+      "message": "The channel is waiting for a fresh identity check and hardware read (after it was re-enabled or a change was interrupted). Commands are refused until that completes at the next reconnect or when the integration is reloaded."
+    },
+    "duplicate_device": {
+      "message": "Another entry already uses this physical Quido. Nothing was changed."
+    },
+    "text_import_issue_file_too_large": {
+      "message": "The file is larger than {limit} bytes."
+    },
+    "text_import_issue_yaml_syntax": {
+      "message": "Not valid YAML (line {line})."
+    },
+    "text_import_issue_empty_document": {
+      "message": "The document is empty."
+    },
+    "text_import_issue_duplicate_key": {
+      "message": "Duplicate key \"{key}\" (line {line})."
+    },
+    "text_import_issue_unsafe_tag": {
+      "message": "YAML tags are not allowed (line {line})."
+    },
+    "text_import_issue_unsafe_anchor": {
+      "message": "YAML anchors are not allowed (line {line})."
+    },
+    "text_import_issue_unsafe_alias": {
+      "message": "YAML aliases are not allowed (line {line})."
+    },
+    "text_import_issue_unsafe_complex_key": {
+      "message": "Only plain text keys are allowed (line {line})."
+    },
+    "text_import_issue_unsafe_bad_key": {
+      "message": "Only plain text keys are allowed, no merge keys (line {line})."
+    },
+    "text_import_issue_unsafe_too_complex": {
+      "message": "The document is too complex (line {line})."
+    },
+    "text_import_issue_not_mapping": {
+      "message": "{path}: a mapping (key: value) is expected."
+    },
+    "text_import_issue_missing_key": {
+      "message": "{path}: required key is missing."
+    },
+    "text_import_issue_unknown_key": {
+      "message": "{path}: unexpected key."
+    },
+    "text_import_issue_not_for_profile": {
+      "message": "{path}: this key or section does not belong to the chosen profile/type (options go into the section named like the profile/type)."
+    },
+    "text_import_issue_wrong_type": {
+      "message": "{path}: wrong type, {expected} expected (quote text such as no/yes/on/off)."
+    },
+    "text_import_issue_out_of_range": {
+      "message": "{path}: value out of range {lo}..{hi} (step {step})."
+    },
+    "text_import_issue_bad_value": {
+      "message": "{path}: not one of: {allowed}."
+    },
+    "text_import_issue_bad_text": {
+      "message": "{path}: text without leading/trailing spaces or control characters, at most {limit} characters."
+    },
+    "text_import_issue_unsupported_version": {
+      "message": "{path}: unsupported format version (supported: {supported})."
+    },
+    "text_import_issue_bad_channel_key": {
+      "message": "{path}: the key must be 'channel_' + three digits, {lo:03d}..{hi:03d} (for example channel_001)."
+    },
+    "text_import_issue_duplicate_item": {
+      "message": "{path}: duplicate item."
+    },
+    "text_import_issue_counter_channel": {
+      "message": "{path}: the counter profile exists only on inputs 1..{limit}."
+    },
+    "text_import_issue_coefficient": {
+      "message": "{path}: must be a positive finite number."
+    },
+    "text_import_issue_coefficient_without_unit": {
+      "message": "{path}: only allowed with unit_kind energy or volume."
+    },
+    "text_import_issue_edge_without_management": {
+      "message": "{path}: only allowed with counter_management managed."
+    },
+    "text_import_issue_area_missing": {
+      "message": "{path}: area \"{area}\" does not exist (areas are never created automatically)."
+    },
+    "text_import_issue_area_ambiguous": {
+      "message": "{path}: area name \"{area}\" is ambiguous."
+    },
+    "text_import_issue_device_missing": {
+      "message": "{path}: the channel device does not exist yet (is the integration loaded?)."
+    },
+    "text_import_issue_entry_not_loaded": {
+      "message": "The integration is not loaded: an output type/authority change needs the running integration."
+    },
+    "text_import_issue_store_problem": {
+      "message": "The integration storage has a problem; output changes are blocked."
+    },
+    "text_import_issue_pulse_running": {
+      "message": "{path}: a pulse is running or unresolved; wait or resolve it first."
+    },
+    "text_import_issue_device_offline": {
+      "message": "{path}: the Quido is offline; setting Home Assistant authority needs a current readback."
+    },
+    "text_import_issue_hw_notifications": {
+      "message": "Notification management is 'automatic' for this device: the reload may write the notification settings to the Quido when they differ."
+    },
+    "text_import_issue_hw_counter_edge": {
+      "message": "Managed counter edge on input(s) {channels}: the reload may write the counter edge to the Quido (a change of the edge can reset the hardware count)."
+    },
+    "text_import_issue_hw_output_reapply": {
+      "message": "Output(s) {channels}: the stored requested state differs from the hardware readback; the reload re-applies it (a relay write)."
+    },
+    "text_import_note_settings": {
+      "message": "setting replaced"
+    },
+    "text_import_note_profile": {
+      "message": "profile {old} → {new}"
+    },
+    "text_import_note_type": {
+      "message": "type {old} → {new}"
+    },
+    "text_import_note_domain": {
+      "message": "entity domain {old} → {new}: new entities, entity IDs may change"
+    },
+    "text_import_note_counter_kept": {
+      "message": "stored counter totals are kept"
+    },
+    "text_import_note_metrology": {
+      "message": "unit/coefficient change: derived values change"
+    },
+    "text_import_note_edge_write": {
+      "message": "managed counter edge \"{edge}\" (hardware write possible)"
+    },
+    "text_import_note_output_reset": {
+      "message": "requested-state baseline is renewed; no relay command is sent"
+    },
+    "text_import_note_name": {
+      "message": "name \"{old}\" → \"{new}\""
+    },
+    "text_import_note_area": {
+      "message": "area \"{old}\" → \"{new}\""
+    },
+    "text_import_label_input": {
+      "message": "Input"
+    },
+    "text_import_label_output": {
+      "message": "Output"
+    },
+    "text_import_label_none": {
+      "message": "(none)"
+    },
+    "text_import_applies": {
+      "message": "Applies {inputs} input(s) and {outputs} output(s) from the file ({unchanged} already identical). Channels not in the file are not touched."
+    },
+    "text_import_omitted": {
+      "message": "OMITTED – the channel does not exist on this device ({n_in} inputs / {n_out} outputs): inputs {omitted_inputs}; outputs {omitted_outputs}."
+    },
+    "text_import_line": {
+      "message": "• {kind} {channel}: {notes}"
+    },
+    "text_import_warning": {
+      "message": "⚠ {text}"
+    },
+    "text_import_more": {
+      "message": "• … +{count}"
+    },
+    "text_import_document": {
+      "message": "(document)"
+    },
+    "text_import_nothing": {
+      "message": "Nothing to change."
+    },
+    "text_import_reload": {
+      "message": "The integration will be reloaded once (connections, timers and entities restart)."
+    },
+    "text_replacement_head": {
+      "message": "Replace the Quido connected as \"{model_old}\" ({old_in}/{old_out}/{old_t} inputs/outputs/thermometers) by \"{model_new}\" at {host}:{port} ({new_in}/{new_out}/{new_t})."
+    },
+    "text_replacement_same": {
+      "message": "Same model and channel counts: every input, output and temperature channel keeps its Home Assistant device, entity ids, names, areas, disabled state and automation/device-trigger references."
+    },
+    "text_replacement_different": {
+      "message": "Different model or channel counts: channels are matched by direction and physical number. Common channels keep their devices, entities, names, areas and settings."
+    },
+    "text_replacement_common": {
+      "message": "{kind}: {n} common channel(s)."
+    },
+    "text_replacement_new": {
+      "message": "{kind}: new channel(s) {chs} are created as newly added devices with normal defaults."
+    },
+    "text_replacement_missing": {
+      "message": "{kind}: channel(s) {chs} do not exist on the new device. They are no longer provided (entities become unavailable), but NOTHING is deleted automatically: their devices, entities, names, areas and settings are kept and return if a later replacement has these channels again. You can delete them manually."
+    },
+    "text_replacement_kind_in": {
+      "message": "Inputs"
+    },
+    "text_replacement_kind_out": {
+      "message": "Outputs"
+    },
+    "text_replacement_kind_t": {
+      "message": "Thermometers"
+    },
+    "text_replacement_meters": {
+      "message": "Counters on input(s) {chs}: the totals are kept; the new device's raw counter starts a fresh baseline with the first read (no increment is counted from the old raw value) and one data gap is recorded. Until then the counter sensors show replacement_pending."
+    },
+    "text_replacement_meters_missing": {
+      "message": "Counter data of missing input(s) {chs} is kept; after they return they also need a fresh baseline."
+    },
+    "text_replacement_effects": {
+      "message": "Physical effects of the reload that follows your confirmation (existing behaviour, as when the configuration is re-applied):"
+    },
+    "text_replacement_restore": {
+      "message": "Output(s) {chs}: the stored requested state is re-applied on the NEW device if its readback differs (a relay write; ON for {on}, OFF for {off})."
+    },
+    "text_replacement_restore_none": {
+      "message": "No stored output state will be re-applied."
+    },
+    "text_replacement_notif": {
+      "message": "Notification management is 'automatic': the notification settings of the NEW device may be written."
+    },
+    "text_replacement_edge": {
+      "message": "Managed counter edge on input(s) {chs}: the counter edge of the NEW device may be written (this can reset its hardware count)."
+    },
+    "text_replacement_nothing": {
+      "message": "Nothing is written to any Quido during this preview."
+    },
+    "text_replacement_after": {
+      "message": "After confirmation the old device is no longer used by this entry. Home Assistant history and long-term statistics stay attached to the same entities."
+    },
+    "text_flow_yes": {
+      "message": "yes"
+    },
+    "text_flow_no": {
+      "message": "no"
+    },
+    "text_flow_none": {
+      "message": "-"
+    },
+    "text_import_stage_registry": {
+      "message": "registry"
+    },
+    "text_import_stage_concurrent": {
+      "message": "concurrent"
+    },
+    "text_import_stage_options": {
+      "message": "options"
+    },
+    "text_import_stage_outputs": {
+      "message": "outputs"
+    },
+    "text_import_stage_reload": {
+      "message": "reload"
+    },
+    "text_import_stage_store": {
+      "message": "store"
+    },
+    "text_import_stage_hardware_confirmation": {
+      "message": "hardware_confirmation"
+    },
+    "text_replacement_step_item": {
+      "message": "{name}={value}"
+    },
+    "text_replacement_step_claim": {
+      "message": "claim"
+    },
+    "text_replacement_step_store": {
+      "message": "store"
+    },
+    "text_replacement_step_runtime": {
+      "message": "runtime"
+    },
+    "text_replacement_step_store_marker": {
+      "message": "store_marker"
+    },
+    "text_replacement_step_entry": {
+      "message": "entry"
+    },
+    "text_replacement_step_reload": {
+      "message": "reload"
+    },
+    "text_replacement_step_storage": {
+      "message": "storage"
+    },
+    "text_replacement_stepval_taken": {
+      "message": "taken"
+    },
+    "text_replacement_stepval_paused": {
+      "message": "paused"
+    },
+    "text_replacement_stepval_not_running": {
+      "message": "not_running"
+    },
+    "text_replacement_stepval_failed": {
+      "message": "failed"
+    },
+    "text_replacement_stepval_saved": {
+      "message": "saved"
+    },
+    "text_replacement_stepval_updated": {
+      "message": "updated"
+    },
+    "text_replacement_stepval_ok": {
+      "message": "ok"
+    },
+    "text_replacement_stepval_resumed": {
+      "message": "resumed"
+    },
+    "text_replacement_stepvalarg_unusable": {
+      "message": "unusable:{arg}"
+    },
+    "text_replacement_stepvalarg_failed": {
+      "message": "failed:{arg}"
+    },
+    "text_replacement_stepvalarg_not_loaded": {
+      "message": "not_loaded:{arg}"
+    },
+    "text_replacement_status_done": {
+      "message": "done"
+    },
+    "text_replacement_status_saved_reload_failed": {
+      "message": "saved, reload FAILED"
+    },
+    "text_replacement_status_saved_storage_unusable": {
+      "message": "saved, storage UNUSABLE"
+    },
+    "text_replacement_status_blocked": {
+      "message": "blocked"
+    },
+    "text_replacement_status_store_problem": {
+      "message": "storage problem"
+    },
+    "text_replacement_status_store_failed": {
+      "message": "storage write FAILED"
+    },
+    "text_replacement_status_failed": {
+      "message": "FAILED"
+    },
+    "text_edge_rising": {
+      "message": "rising"
+    },
+    "text_edge_falling": {
+      "message": "falling"
+    },
+    "text_edge_both": {
+      "message": "both"
+    },
+    "text_edge_unknown": {
+      "message": "unknown"
+    },
+    "trigger_not_offered": {
+      "message": "Trigger {type} is not offered by this input"
+    },
+    "trigger_unavailable": {
+      "message": "Trigger no longer available for this input profile"
+    }
+  },
+  "issues": {
+    "poll_only": {
+      "title": "Quido notifications are not enabled",
+      "description": "No input has a verified notification path, so inputs refresh only by polling and button gestures are unavailable. Enable change notifications on the Quido, or choose automatic management in the options (it may affect other clients)."
+    },
+    "conflict": {
+      "title": "Output {channel} is being changed by something else",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Retry output {channel}",
+            "description": "Home Assistant stopped enforcing the stored state after repeated mismatches (a local automation or the device web page may be controlling it). Submit to start a new bounded attempt."
+          }
+        }
+      }
+    },
+    "pulse_guard": {
+      "title": "Pulse on output {channel} needs confirmation",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Confirm output {channel} is idle",
+            "description": "A pulse was sent and its end could not be verified automatically. Make sure the connected equipment is idle. Submitting only unblocks new pulses (the relay must read OFF); it sends nothing."
+          }
+        }
+      }
+    },
+    "suspended": {
+      "title": "Output {channel} is suspended ({reason})",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Resume output {channel}",
+            "description": "The stored state does not match the configured mode or authority. Submitting discards it and takes a fresh baseline from the device; no relay is switched."
+          }
+        }
+      }
+    },
+    "store_problem": {
+      "title": "Stored state is unusable ({problem})",
+      "description": "The persisted state is corrupt, from a newer version, or from another device. It was not overwritten; Home Assistant-controlled writes and restores are blocked until it is fixed."
+    },
+    "identity_mismatch": {
+      "title": "A different Quido answers at this address",
+      "description": "Nothing was restored or switched. Fix the address in Reconfigure, or remove this entry."
+    },
+    "capabilities_changed": {
+      "title": "The Quido reports different capabilities",
+      "description": "Input/output counts changed, so channels are not remapped. Remove and add the device again."
+    },
+    "unsupported_device": {
+      "title": "Unsupported device",
+      "description": "The device no longer identifies as a supported Quido ETH (this integration supports only Quido ETH, Spinel over TCP)."
+    },
+    "counter_off": {
+      "title": "Counter on input {channel} is switched off in the device",
+      "description": "Enable counting on the device (mode on the Quido). The integration changes it only if you have confirmed managed counter-edge for this input."
+    },
+    "counter_corrupt": {
+      "title": "Stored counter ledger of input {channel} is unusable",
+      "description": "The stored record is malformed, from a newer version or belongs to another device/channel. It was NOT overwritten and this counter is paused; digital I/O and other counters keep working. Restore the storage file from a backup, or remove and re-add the device (this resets targets and counters)."
+    },
+    "notification_config": {
+      "title": "Quido notifications could not be configured",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Retry notification setup",
+            "description": "The automatic notification setup failed or is unverified ({error}). Submitting reads the device first and only then, if you still chose automatic management, tries a bounded correction. Nothing is rolled back."
+          }
+        },
+        "error": {
+          "still_failing": "The device was read again but the notification state is still not verified ({error}). The issue stays open and nothing was reported as fixed. Check the connection and the device, then try again."
+        }
+      }
+    },
+    "counter_edge": {
+      "title": "Counter edge of input {channel} could not be set ({error})",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Retry the counter edge of input {channel}",
+            "description": "The device is read first; only if you still have confirmed management for this input, one bounded write is attempted. The write may reset the hardware count; totals are kept, but pulses in the uncertain window cannot be recovered. A lost reply may mean the write happened."
+          }
+        }
+      }
+    },
+    "event_adapter": {
+      "title": "Input {channel}: Home Assistant event format switched off",
+      "description": "This Home Assistant version ({ha_version}) does not behave the way the integration's Home Assistant event format expects (it was verified only on Home Assistant 2026.12.0). To avoid a falsely held or pressed button, the event entity of input {channel} stays unavailable and no gestures or device triggers are delivered for it. Other inputs and all outputs are unaffected. Choose the Quido event format for this input in the integration options, or update the integration; a reload re-checks."
+    }
+  }
+}

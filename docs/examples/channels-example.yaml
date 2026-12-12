@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=../../custom_components/quido_spinel/channels.schema.json
+# Example channel configuration for the quido_spinel integration (format_version 1).
+# Channels are keyed channel_NNN (exactly three digits; inputs 001-255, outputs 001-127; counter only 001-060).
+# A listed channel REPLACES that channel's whole integration setting; channels not listed are not touched.
+# profile / type dictates the required section named like it (binary, gestures, counter | switch, light, fan, siren, valve, button);
+# profile-specific options belong only in that section. Absent options in a section mean their documented defaults.
+# Area names must already exist in Home Assistant ("" removes the area). name "" = no user name.
+format_version: 1
+inputs:
+  channel_001:                       # binary sensor with a 250 ms publication delay
+    name: "Front door"
+    area: "Hall"
+    profile: binary
+    invert: false
+    binary:
+      device_class: door
+      binary_delay_ms: 250
+      binary_delay_mode: fixed
+  channel_002:                       # wall button: clicks and holds from live notifications
+    name: "Wall button"
+    area: ""
+    profile: gestures
+    invert: false
+    gestures:
+      max_clicks: 3
+      hold_ms: 400
+      gap_ms: 200
+      gesture_format: home_assistant
+  channel_003:                       # pulse counter, energy meter, preserve the hardware counter mode
+    name: "Electricity meter"
+    area: ""
+    profile: counter
+    invert: false
+    counter:
+      sensors: [total, rate, converted]
+      unit_kind: energy
+      coefficient: 1000
+      max_rate_hz: 50
+      rate_window_s: 60
+      counter_management: preserve
+  channel_004:                       # a section may be empty: every option then has its default
+    name: ""
+    area: ""
+    profile: binary
+    binary: {}
+outputs:
+  channel_001:
+    name: "Boiler"
+    area: ""
+    type: switch
+    switch:
+      authority: ha
+  channel_002:                       # one timed pulse (gate opener)
+    name: "Gate"
+    area: ""
+    type: button
+    button:
+      pulse_s: 1.5
+      pulse_mode: wait

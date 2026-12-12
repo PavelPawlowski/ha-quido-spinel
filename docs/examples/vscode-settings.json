@@ -1,0 +1,8 @@
+{
+  "yaml.schemas": {
+    "./custom_components/quido_spinel/channels.schema.json": [
+      "quido-channels*.yaml",
+      "docs/examples/channels-example.yaml"
+    ]
+  }
+}

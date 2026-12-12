@@ -1,0 +1,14 @@
+{
+  "domain": "quido_spinel",
+  "name": "Quido ETH (Spinel TCP)",
+  "after_dependencies": ["file_upload"],
+  "codeowners": ["@PavelPawlowski"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/PavelPawlowski/ha-quido-spinel",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/PavelPawlowski/ha-quido-spinel/issues",
+  "requirements": [],
+  "version": "0.1.10"
+}

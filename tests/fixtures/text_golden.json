@@ -1,0 +1,524 @@
+{
+ "flow": {
+  "cs": {
+   "imp_blocked_area": "• inputs.channel_001.area: oblast 'Garage' neexistuje (oblasti se nikdy nevytvářejí automaticky).",
+   "imp_invalid_braces_in_path": "• inputs.{x}: klíč musí být 'channel_' + tři číslice, 001..255 (například channel_001).\n• inputs.{x}.name: povinný klíč chybí.\n• inputs.{x}.area: povinný klíč chybí.\n• inputs.{x}.profile: povinný klíč chybí.\n• inputs.{0}: klíč musí být 'channel_' + tři číslice, 001..255 (například channel_001).\n• inputs.{0}.name: povinný klíč chybí.\n• inputs.{0}.area: povinný klíč chybí.\n• inputs.{0}.profile: povinný klíč chybí.\n• inputs.channel_001.name: povinný klíč chybí.\n• inputs.channel_001.area: povinný klíč chybí.\n• inputs.channel_001.profile: povinný klíč chybí.\n• inputs.channel_001.{path}: neočekávaný klíč.",
+   "imp_invalid_duplicate": "• Duplicitní klíč 'channel_001' (řádek 4).",
+   "imp_invalid_many": "• inputs.bad0: klíč musí být 'channel_' + tři číslice, 001..255 (například channel_001).\n• inputs.bad0.name: povinný klíč chybí.\n• inputs.bad0.area: povinný klíč chybí.\n• inputs.bad0.profile: povinný klíč chybí.\n• inputs.bad1: klíč musí být 'channel_' + tři číslice, 001..255 (například channel_001).\n• inputs.bad1.name: povinný klíč chybí.\n• inputs.bad1.area: povinný klíč chybí.\n• inputs.bad1.profile: povinný klíč chybí.\n• inputs.bad2: klíč musí být 'channel_' + tři číslice, 001..255 (například channel_001).\n• inputs.bad2.name: povinný klíč chybí.\n• inputs.bad2.area: povinný klíč chybí.\n• inputs.bad2.profile: povinný klíč chybí.\n• inputs.bad3: klíč musí být 'channel_' + tři číslice, 001..255 (například channel_001).\n• inputs.bad3.name: povinný klíč chybí.\n• inputs.bad3.area: povinný klíč chybí.\n• inputs.bad3.profile: povinný klíč chybí.\n• inputs.bad4: klíč musí být 'channel_' + tři číslice, 001..255 (například channel_001).\n• inputs.bad4.name: povinný klíč chybí.\n• inputs.bad4.area: povinný klíč chybí.\n• inputs.bad4.profile: povinný klíč chybí.\n• inputs.bad5: klíč musí být 'channel_' + tři číslice, 001..255 (například channel_001).\n• inputs.bad5.name: povinný klíč chybí.\n• inputs.bad5.area: povinný klíč chybí.\n• inputs.bad5.profile: povinný klíč chybí.\n• inputs.bad6: klíč musí být 'channel_' + tři číslice, 001..255 (například channel_001).\n• … +35",
+   "imp_no_change": "Použije se 8 vstupů a 8 výstupů ze souboru (16 je už shodných). Kanály, které v souboru nejsou, se nemění.\nNení co měnit.",
+   "imp_preview_changes": "Použije se 2 vstupů a 1 výstupů ze souboru (0 je už shodných). Kanály, které v souboru nejsou, se nemění.\n• Vstup 1: nastavení nahrazeno; profil gestures → counter; doména entit event → sensor: nové entity, entity_id se může změnit; spravovaná hrana čítače 'rising' (možný zápis do hardwaru); název '(žádná)' → 'Meter'; oblast '(žádná)' → 'Kitchen'\n• Vstup 3: název '(žádná)' → 'Door'\n• Výstup 2: nastavení nahrazeno; typ switch → light; doména entit switch → light: nové entity, entity_id se může změnit\n⚠ Správa notifikací je u tohoto zařízení 'automatic': reload může zapsat nastavení notifikací do Quida, pokud se liší.\n⚠ Spravovaná hrana čítače na vstupech 1: reload může zapsat hranu čítače do Quida (změna hrany může vynulovat hardwarový počet).\nIntegrace se jednou znovu načte (spojení, časovače a entity se restartují).",
+   "imp_preview_omitted": "Použije se 2 vstupů a 0 výstupů ze souboru (0 je už shodných). Kanály, které v souboru nejsou, se nemění.\n• Vstup 1: název '(žádná)' → 'Only'\n• Vstup 8: název '(žádná)' → 'Eight'\nIntegrace se jednou znovu načte (spojení, časovače a entity se restartují).",
+   "repl_bigger": "Nahradit Quido připojené jako 'Quido ETH' (4/4/0 vstupů/výstupů/teploměrů) zařízením 'Quido ETH' na 127.0.0.1:<port> (8/8/0).\nJiný model nebo jiné počty kanálů: kanály se přiřazují podle směru a fyzického čísla. Společné kanály si ponechají zařízení, entity, názvy, oblasti i nastavení.\nVstupy: 4 společných kanálů.\nVstupy: nové kanály 5, 6, 7, 8 se vytvoří jako nově přidaná zařízení s běžnými výchozími hodnotami.\nVýstupy: 4 společných kanálů.\nVýstupy: nové kanály 5, 6, 7, 8 se vytvoří jako nově přidaná zařízení s běžnými výchozími hodnotami.\nTeploměry: 0 společných kanálů.\nFyzické důsledky opětovného načtení po vašem potvrzení (stávající chování, jako při opětovném použití konfigurace):\nVýstupy 1, 2, 3, 4: uložený požadovaný stav se na NOVÉM zařízení znovu použije, pokud se liší od přečteného (zápis do relé; ZAPNUTO pro -, VYPNUTO pro 1, 2, 3, 4).\nBěhem tohoto náhledu se do žádného Quida nic nezapisuje.\nPo potvrzení tento záznam už staré zařízení nepoužívá. Historie a dlouhodobé statistiky v Home Assistantu zůstanou u stejných entit.",
+   "repl_same_managed": "Nahradit Quido připojené jako 'Quido ETH' (8/8/0 vstupů/výstupů/teploměrů) zařízením 'Quido ETH' na 127.0.0.1:<port> (8/8/0).\nStejný model a stejné počty kanálů: každý vstup, výstup i teplotní kanál si ponechá své zařízení v Home Assistantu, entity_id, názvy, oblasti, stav zakázání a odkazy z automatizací/spouštěčů zařízení.\nVstupy: 8 společných kanálů.\nVýstupy: 8 společných kanálů.\nTeploměry: 0 společných kanálů.\nČítače na vstupech 1: součty se zachovají; surový čítač nového zařízení začne novou základnu prvním čtením (od staré surové hodnoty se nic nepřičítá) a zapíše se jedna mezera v datech. Do té doby čidla čítače ukazují replacement_pending.\nFyzické důsledky opětovného načtení po vašem potvrzení (stávající chování, jako při opětovném použití konfigurace):\nVýstupy 1, 2, 3, 4, 5, 6, 7, 8: uložený požadovaný stav se na NOVÉM zařízení znovu použije, pokud se liší od přečteného (zápis do relé; ZAPNUTO pro -, VYPNUTO pro 1, 2, 3, 4, 5, 6, 7, 8).\nSpráva notifikací je 'automatic': nastavení notifikací NOVÉHO zařízení se může zapsat.\nSpravovaná hrana čítače na vstupech 1: hrana čítače NOVÉHO zařízení se může zapsat (může to vynulovat jeho hardwarový čítač).\nBěhem tohoto náhledu se do žádného Quida nic nezapisuje.\nPo potvrzení tento záznam už staré zařízení nepoužívá. Historie a dlouhodobé statistiky v Home Assistantu zůstanou u stejných entit.",
+   "repl_smaller": "Nahradit Quido připojené jako 'Quido ETH' (8/8/0 vstupů/výstupů/teploměrů) zařízením 'Quido ETH' na 127.0.0.1:<port> (4/4/0).\nJiný model nebo jiné počty kanálů: kanály se přiřazují podle směru a fyzického čísla. Společné kanály si ponechají zařízení, entity, názvy, oblasti i nastavení.\nVstupy: 4 společných kanálů.\nVstupy: kanály 5, 6, 7, 8 na novém zařízení neexistují. Už se neposkytují (entity budou nedostupné), ale NIC se automaticky nemaže: jejich zařízení, entity, názvy, oblasti i nastavení zůstanou a vrátí se, pokud je budou mít i pozdější náhrada. Můžete je smazat ručně.\nVýstupy: 4 společných kanálů.\nVýstupy: kanály 5, 6, 7, 8 na novém zařízení neexistují. Už se neposkytují (entity budou nedostupné), ale NIC se automaticky nemaže: jejich zařízení, entity, názvy, oblasti i nastavení zůstanou a vrátí se, pokud je budou mít i pozdější náhrada. Můžete je smazat ručně.\nTeploměry: 0 společných kanálů.\nData čítačů chybějících vstupů 7 se zachovají; po jejich návratu také potřebují novou základnu.\nFyzické důsledky opětovného načtení po vašem potvrzení (stávající chování, jako při opětovném použití konfigurace):\nVýstupy 1, 2, 3, 4: uložený požadovaný stav se na NOVÉM zařízení znovu použije, pokud se liší od přečteného (zápis do relé; ZAPNUTO pro -, VYPNUTO pro 1, 2, 3, 4).\nBěhem tohoto náhledu se do žádného Quida nic nezapisuje.\nPo potvrzení tento záznam už staré zařízení nepoužívá. Historie a dlouhodobé statistiky v Home Assistantu zůstanou u stejných entit."
+  },
+  "de": {
+   "imp_blocked_area": "• inputs.channel_001.area: area 'Garage' does not exist (areas are never created automatically).",
+   "imp_invalid_braces_in_path": "• inputs.{x}: the key must be 'channel_' + three digits, 001..255 (for example channel_001).\n• inputs.{x}.name: required key is missing.\n• inputs.{x}.area: required key is missing.\n• inputs.{x}.profile: required key is missing.\n• inputs.{0}: the key must be 'channel_' + three digits, 001..255 (for example channel_001).\n• inputs.{0}.name: required key is missing.\n• inputs.{0}.area: required key is missing.\n• inputs.{0}.profile: required key is missing.\n• inputs.channel_001.name: required key is missing.\n• inputs.channel_001.area: required key is missing.\n• inputs.channel_001.profile: required key is missing.\n• inputs.channel_001.{path}: unexpected key.",
+   "imp_invalid_duplicate": "• Duplicate key 'channel_001' (line 4).",
+   "imp_invalid_many": "• inputs.bad0: the key must be 'channel_' + three digits, 001..255 (for example channel_001).\n• inputs.bad0.name: required key is missing.\n• inputs.bad0.area: required key is missing.\n• inputs.bad0.profile: required key is missing.\n• inputs.bad1: the key must be 'channel_' + three digits, 001..255 (for example channel_001).\n• inputs.bad1.name: required key is missing.\n• inputs.bad1.area: required key is missing.\n• inputs.bad1.profile: required key is missing.\n• inputs.bad2: the key must be 'channel_' + three digits, 001..255 (for example channel_001).\n• inputs.bad2.name: required key is missing.\n• inputs.bad2.area: required key is missing.\n• inputs.bad2.profile: required key is missing.\n• inputs.bad3: the key must be 'channel_' + three digits, 001..255 (for example channel_001).\n• inputs.bad3.name: required key is missing.\n• inputs.bad3.area: required key is missing.\n• inputs.bad3.profile: required key is missing.\n• inputs.bad4: the key must be 'channel_' + three digits, 001..255 (for example channel_001).\n• inputs.bad4.name: required key is missing.\n• inputs.bad4.area: required key is missing.\n• inputs.bad4.profile: required key is missing.\n• inputs.bad5: the key must be 'channel_' + three digits, 001..255 (for example channel_001).\n• inputs.bad5.name: required key is missing.\n• inputs.bad5.area: required key is missing.\n• inputs.bad5.profile: required key is missing.\n• inputs.bad6: the key must be 'channel_' + three digits, 001..255 (for example channel_001).\n• … +35",
+   "imp_no_change": "Applies 8 input(s) and 8 output(s) from the file (16 already identical). Channels not in the file are not touched.\nNothing to change.",
+   "imp_preview_changes": "Applies 2 input(s) and 1 output(s) from the file (0 already identical). Channels not in the file are not touched.\n• Input 1: setting replaced; profile gestures → counter; entity domain event → sensor: new entities, entity IDs may change; managed counter edge 'rising' (hardware write possible); name '(none)' → 'Meter'; area '(none)' → 'Kitchen'\n• Input 3: name '(none)' → 'Door'\n• Output 2: setting replaced; type switch → light; entity domain switch → light: new entities, entity IDs may change\n⚠ Notification management is 'automatic' for this device: the reload may write the notification settings to the Quido when they differ.\n⚠ Managed counter edge on input(s) 1: the reload may write the counter edge to the Quido (a change of the edge can reset the hardware count).\nThe integration will be reloaded once (connections, timers and entities restart).",
+   "imp_preview_omitted": "Applies 2 input(s) and 0 output(s) from the file (0 already identical). Channels not in the file are not touched.\n• Input 1: name '(none)' → 'Only'\n• Input 8: name '(none)' → 'Eight'\nThe integration will be reloaded once (connections, timers and entities restart).",
+   "repl_bigger": "Replace the Quido connected as 'Quido ETH' (4/4/0 inputs/outputs/thermometers) by 'Quido ETH' at 127.0.0.1:<port> (8/8/0).\nDifferent model or channel counts: channels are matched by direction and physical number. Common channels keep their devices, entities, names, areas and settings.\nInputs: 4 common channel(s).\nInputs: new channel(s) 5, 6, 7, 8 are created as newly added devices with normal defaults.\nOutputs: 4 common channel(s).\nOutputs: new channel(s) 5, 6, 7, 8 are created as newly added devices with normal defaults.\nThermometers: 0 common channel(s).\nPhysical effects of the reload that follows your confirmation (existing behaviour, as when the configuration is re-applied):\nOutput(s) 1, 2, 3, 4: the stored requested state is re-applied on the NEW device if its readback differs (a relay write; ON for -, OFF for 1, 2, 3, 4).\nNothing is written to any Quido during this preview.\nAfter confirmation the old device is no longer used by this entry. Home Assistant history and long-term statistics stay attached to the same entities.",
+   "repl_same_managed": "Replace the Quido connected as 'Quido ETH' (8/8/0 inputs/outputs/thermometers) by 'Quido ETH' at 127.0.0.1:<port> (8/8/0).\nSame model and channel counts: every input, output and temperature channel keeps its Home Assistant device, entity ids, names, areas, disabled state and automation/device-trigger references.\nInputs: 8 common channel(s).\nOutputs: 8 common channel(s).\nThermometers: 0 common channel(s).\nCounters on input(s) 1: the totals are kept; the new device's raw counter starts a fresh baseline with the first read (no increment is counted from the old raw value) and one data gap is recorded. Until then the counter sensors show replacement_pending.\nPhysical effects of the reload that follows your confirmation (existing behaviour, as when the configuration is re-applied):\nOutput(s) 1, 2, 3, 4, 5, 6, 7, 8: the stored requested state is re-applied on the NEW device if its readback differs (a relay write; ON for -, OFF for 1, 2, 3, 4, 5, 6, 7, 8).\nNotification management is 'automatic': the notification settings of the NEW device may be written.\nManaged counter edge on input(s) 1: the counter edge of the NEW device may be written (this can reset its hardware count).\nNothing is written to any Quido during this preview.\nAfter confirmation the old device is no longer used by this entry. Home Assistant history and long-term statistics stay attached to the same entities.",
+   "repl_smaller": "Replace the Quido connected as 'Quido ETH' (8/8/0 inputs/outputs/thermometers) by 'Quido ETH' at 127.0.0.1:<port> (4/4/0).\nDifferent model or channel counts: channels are matched by direction and physical number. Common channels keep their devices, entities, names, areas and settings.\nInputs: 4 common channel(s).\nInputs: channel(s) 5, 6, 7, 8 do not exist on the new device. They are no longer provided (entities become unavailable), but NOTHING is deleted automatically: their devices, entities, names, areas and settings are kept and return if a later replacement has these channels again. You can delete them manually.\nOutputs: 4 common channel(s).\nOutputs: channel(s) 5, 6, 7, 8 do not exist on the new device. They are no longer provided (entities become unavailable), but NOTHING is deleted automatically: their devices, entities, names, areas and settings are kept and return if a later replacement has these channels again. You can delete them manually.\nThermometers: 0 common channel(s).\nCounter data of missing input(s) 7 is kept; after they return they also need a fresh baseline.\nPhysical effects of the reload that follows your confirmation (existing behaviour, as when the configuration is re-applied):\nOutput(s) 1, 2, 3, 4: the stored requested state is re-applied on the NEW device if its readback differs (a relay write; ON for -, OFF for 1, 2, 3, 4).\nNothing is written to any Quido during this preview.\nAfter confirmation the old device is no longer used by this entry. Home Assistant history and long-term statistics stay attached to the same entities."
+  },
+  "en": {
+   "imp_blocked_area": "• inputs.channel_001.area: area 'Garage' does not exist (areas are never created automatically).",
+   "imp_invalid_braces_in_path": "• inputs.{x}: the key must be 'channel_' + three digits, 001..255 (for example channel_001).\n• inputs.{x}.name: required key is missing.\n• inputs.{x}.area: required key is missing.\n• inputs.{x}.profile: required key is missing.\n• inputs.{0}: the key must be 'channel_' + three digits, 001..255 (for example channel_001).\n• inputs.{0}.name: required key is missing.\n• inputs.{0}.area: required key is missing.\n• inputs.{0}.profile: required key is missing.\n• inputs.channel_001.name: required key is missing.\n• inputs.channel_001.area: required key is missing.\n• inputs.channel_001.profile: required key is missing.\n• inputs.channel_001.{path}: unexpected key.",
+   "imp_invalid_duplicate": "• Duplicate key 'channel_001' (line 4).",
+   "imp_invalid_many": "• inputs.bad0: the key must be 'channel_' + three digits, 001..255 (for example channel_001).\n• inputs.bad0.name: required key is missing.\n• inputs.bad0.area: required key is missing.\n• inputs.bad0.profile: required key is missing.\n• inputs.bad1: the key must be 'channel_' + three digits, 001..255 (for example channel_001).\n• inputs.bad1.name: required key is missing.\n• inputs.bad1.area: required key is missing.\n• inputs.bad1.profile: required key is missing.\n• inputs.bad2: the key must be 'channel_' + three digits, 001..255 (for example channel_001).\n• inputs.bad2.name: required key is missing.\n• inputs.bad2.area: required key is missing.\n• inputs.bad2.profile: required key is missing.\n• inputs.bad3: the key must be 'channel_' + three digits, 001..255 (for example channel_001).\n• inputs.bad3.name: required key is missing.\n• inputs.bad3.area: required key is missing.\n• inputs.bad3.profile: required key is missing.\n• inputs.bad4: the key must be 'channel_' + three digits, 001..255 (for example channel_001).\n• inputs.bad4.name: required key is missing.\n• inputs.bad4.area: required key is missing.\n• inputs.bad4.profile: required key is missing.\n• inputs.bad5: the key must be 'channel_' + three digits, 001..255 (for example channel_001).\n• inputs.bad5.name: required key is missing.\n• inputs.bad5.area: required key is missing.\n• inputs.bad5.profile: required key is missing.\n• inputs.bad6: the key must be 'channel_' + three digits, 001..255 (for example channel_001).\n• … +35",
+   "imp_no_change": "Applies 8 input(s) and 8 output(s) from the file (16 already identical). Channels not in the file are not touched.\nNothing to change.",
+   "imp_preview_changes": "Applies 2 input(s) and 1 output(s) from the file (0 already identical). Channels not in the file are not touched.\n• Input 1: setting replaced; profile gestures → counter; entity domain event → sensor: new entities, entity IDs may change; managed counter edge 'rising' (hardware write possible); name '(none)' → 'Meter'; area '(none)' → 'Kitchen'\n• Input 3: name '(none)' → 'Door'\n• Output 2: setting replaced; type switch → light; entity domain switch → light: new entities, entity IDs may change\n⚠ Notification management is 'automatic' for this device: the reload may write the notification settings to the Quido when they differ.\n⚠ Managed counter edge on input(s) 1: the reload may write the counter edge to the Quido (a change of the edge can reset the hardware count).\nThe integration will be reloaded once (connections, timers and entities restart).",
+   "imp_preview_omitted": "Applies 2 input(s) and 0 output(s) from the file (0 already identical). Channels not in the file are not touched.\n• Input 1: name '(none)' → 'Only'\n• Input 8: name '(none)' → 'Eight'\nThe integration will be reloaded once (connections, timers and entities restart).",
+   "repl_bigger": "Replace the Quido connected as 'Quido ETH' (4/4/0 inputs/outputs/thermometers) by 'Quido ETH' at 127.0.0.1:<port> (8/8/0).\nDifferent model or channel counts: channels are matched by direction and physical number. Common channels keep their devices, entities, names, areas and settings.\nInputs: 4 common channel(s).\nInputs: new channel(s) 5, 6, 7, 8 are created as newly added devices with normal defaults.\nOutputs: 4 common channel(s).\nOutputs: new channel(s) 5, 6, 7, 8 are created as newly added devices with normal defaults.\nThermometers: 0 common channel(s).\nPhysical effects of the reload that follows your confirmation (existing behaviour, as when the configuration is re-applied):\nOutput(s) 1, 2, 3, 4: the stored requested state is re-applied on the NEW device if its readback differs (a relay write; ON for -, OFF for 1, 2, 3, 4).\nNothing is written to any Quido during this preview.\nAfter confirmation the old device is no longer used by this entry. Home Assistant history and long-term statistics stay attached to the same entities.",
+   "repl_same_managed": "Replace the Quido connected as 'Quido ETH' (8/8/0 inputs/outputs/thermometers) by 'Quido ETH' at 127.0.0.1:<port> (8/8/0).\nSame model and channel counts: every input, output and temperature channel keeps its Home Assistant device, entity ids, names, areas, disabled state and automation/device-trigger references.\nInputs: 8 common channel(s).\nOutputs: 8 common channel(s).\nThermometers: 0 common channel(s).\nCounters on input(s) 1: the totals are kept; the new device's raw counter starts a fresh baseline with the first read (no increment is counted from the old raw value) and one data gap is recorded. Until then the counter sensors show replacement_pending.\nPhysical effects of the reload that follows your confirmation (existing behaviour, as when the configuration is re-applied):\nOutput(s) 1, 2, 3, 4, 5, 6, 7, 8: the stored requested state is re-applied on the NEW device if its readback differs (a relay write; ON for -, OFF for 1, 2, 3, 4, 5, 6, 7, 8).\nNotification management is 'automatic': the notification settings of the NEW device may be written.\nManaged counter edge on input(s) 1: the counter edge of the NEW device may be written (this can reset its hardware count).\nNothing is written to any Quido during this preview.\nAfter confirmation the old device is no longer used by this entry. Home Assistant history and long-term statistics stay attached to the same entities.",
+   "repl_smaller": "Replace the Quido connected as 'Quido ETH' (8/8/0 inputs/outputs/thermometers) by 'Quido ETH' at 127.0.0.1:<port> (4/4/0).\nDifferent model or channel counts: channels are matched by direction and physical number. Common channels keep their devices, entities, names, areas and settings.\nInputs: 4 common channel(s).\nInputs: channel(s) 5, 6, 7, 8 do not exist on the new device. They are no longer provided (entities become unavailable), but NOTHING is deleted automatically: their devices, entities, names, areas and settings are kept and return if a later replacement has these channels again. You can delete them manually.\nOutputs: 4 common channel(s).\nOutputs: channel(s) 5, 6, 7, 8 do not exist on the new device. They are no longer provided (entities become unavailable), but NOTHING is deleted automatically: their devices, entities, names, areas and settings are kept and return if a later replacement has these channels again. You can delete them manually.\nThermometers: 0 common channel(s).\nCounter data of missing input(s) 7 is kept; after they return they also need a fresh baseline.\nPhysical effects of the reload that follows your confirmation (existing behaviour, as when the configuration is re-applied):\nOutput(s) 1, 2, 3, 4: the stored requested state is re-applied on the NEW device if its readback differs (a relay write; ON for -, OFF for 1, 2, 3, 4).\nNothing is written to any Quido during this preview.\nAfter confirmation the old device is no longer used by this entry. Home Assistant history and long-term statistics stay attached to the same entities."
+  }
+ },
+ "pure": {
+  "cs": {
+   "import": {
+    "braces_in_values": {
+     "ok": "Použije se 2 vstupů a 1 výstupů ze souboru (3 je už shodných). Kanály, které v souboru nejsou, se nemění.\n• Vstup 1: název '{x}' → '{0} {new}'; oblast '{' → '}'\n⚠ Spravovaná hrana čítače na vstupech {x}: reload může zapsat hranu čítače do Quida (změna hrany může vynulovat hardwarový počet).\n⚠ {path}: oblast '{area}' neexistuje (oblasti se nikdy nevytvářejí automaticky).\nIntegrace se jednou znovu načte (spojení, časovače a entity se restartují)."
+    },
+    "empty_old_new_become_none": {
+     "ok": "Použije se 2 vstupů a 1 výstupů ze souboru (3 je už shodných). Kanály, které v souboru nejsou, se nemění.\n• Vstup 1: název '(žádná)' → 'X'; oblast 'Kitchen' → '(žádná)'\n• Výstup 3: profil (žádná) → (žádná); typ (žádná) → pulse\nIntegrace se jednou znovu načte (spojení, časovače a entity se restartují)."
+    },
+    "every_note": {
+     "ok": "Použije se 2 vstupů a 1 výstupů ze souboru (3 je už shodných). Kanály, které v souboru nejsou, se nemění.\n• Vstup 1: nastavení nahrazeno; profil binary → counter; typ switch → light; doména entit binary_sensor → sensor: nové entity, entity_id se může změnit; uložené součty čítače zůstávají; změna jednotky/koeficientu: odvozené hodnoty se změní; spravovaná hrana čítače 'rising' (možný zápis do hardwaru); základ požadovaného stavu se obnoví; žádný příkaz do relé se neposílá; název 'Front door' → 'Back door'; oblast 'Kitchen' → 'Hall'\n• Výstup 2: nastavení nahrazeno; profil binary → counter; typ switch → light; doména entit binary_sensor → sensor: nové entity, entity_id se může změnit; uložené součty čítače zůstávají; změna jednotky/koeficientu: odvozené hodnoty se změní; spravovaná hrana čítače 'rising' (možný zápis do hardwaru); základ požadovaného stavu se obnoví; žádný příkaz do relé se neposílá; název 'Front door' → 'Back door'; oblast 'Kitchen' → 'Hall'\nIntegrace se jednou znovu načte (spojení, časovače a entity se restartují)."
+    },
+    "everything": {
+     "ok": "Použije se 2 vstupů a 1 výstupů ze souboru (3 je už shodných). Kanály, které v souboru nejsou, se nemění.\nVYNECHÁNO – kanál na tomto zařízení neexistuje (má 4 vstupů / 2 výstupů): vstupy 5; výstupy 3, 4.\n• Vstup 1: nastavení nahrazeno; profil binary → counter; typ switch → light; doména entit binary_sensor → sensor: nové entity, entity_id se může změnit; uložené součty čítače zůstávají; změna jednotky/koeficientu: odvozené hodnoty se změní; spravovaná hrana čítače 'rising' (možný zápis do hardwaru); základ požadovaného stavu se obnoví; žádný příkaz do relé se neposílá; název 'Front door' → 'Back door'; oblast 'Kitchen' → 'Hall'\n• Výstup 2: nastavení nahrazeno\n⚠ Správa notifikací je u tohoto zařízení 'automatic': reload může zapsat nastavení notifikací do Quida, pokud se liší.\n⚠ Výstupy 2: uložený požadovaný stav se liší od čtení z hardwaru; reload jej znovu uplatní (zápis do relé).\nIntegrace se jednou znovu načte (spojení, časovače a entity se restartují)."
+    },
+    "line_without_notes": {
+     "ok": "Použije se 2 vstupů a 1 výstupů ze souboru (3 je už shodných). Kanály, které v souboru nejsou, se nemění.\n• Vstup 4: \nIntegrace se jednou znovu načte (spojení, časovače a entity se restartují)."
+    },
+    "no_changes": {
+     "ok": "Použije se 0 vstupů a 0 výstupů ze souboru (5 je už shodných). Kanály, které v souboru nejsou, se nemění.\nNení co měnit."
+    },
+    "omitted_both": {
+     "ok": "Použije se 2 vstupů a 1 výstupů ze souboru (3 je už shodných). Kanály, které v souboru nejsou, se nemění.\nVYNECHÁNO – kanál na tomto zařízení neexistuje (má 8 vstupů / 8 výstupů): vstupy 9, 10; výstupy 12.\nIntegrace se jednou znovu načte (spojení, časovače a entity se restartují)."
+    },
+    "omitted_inputs_only": {
+     "ok": "Použije se 2 vstupů a 1 výstupů ze souboru (3 je už shodných). Kanály, které v souboru nejsou, se nemění.\nVYNECHÁNO – kanál na tomto zařízení neexistuje (má 4 vstupů / 4 výstupů): vstupy 5, 6, 7; výstupy -.\nIntegrace se jednou znovu načte (spojení, časovače a entity se restartují)."
+    },
+    "omitted_outputs_only": {
+     "ok": "Použije se 2 vstupů a 1 výstupů ze souboru (3 je už shodných). Kanály, které v souboru nejsou, se nemění.\nVYNECHÁNO – kanál na tomto zařízení neexistuje (má 4 vstupů / 4 výstupů): vstupy -; výstupy 5.\nIntegrace se jednou znovu načte (spojení, časovače a entity se restartují)."
+    },
+    "plain_changes": {
+     "ok": "Použije se 2 vstupů a 1 výstupů ze souboru (3 je už shodných). Kanály, které v souboru nejsou, se nemění.\nIntegrace se jednou znovu načte (spojení, časovače a entity se restartují)."
+    },
+    "warnings_all": {
+     "ok": "Použije se 2 vstupů a 1 výstupů ze souboru (3 je už shodných). Kanály, které v souboru nejsou, se nemění.\n⚠ Správa notifikací je u tohoto zařízení 'automatic': reload může zapsat nastavení notifikací do Quida, pokud se liší.\n⚠ Spravovaná hrana čítače na vstupech 1, 2: reload může zapsat hranu čítače do Quida (změna hrany může vynulovat hardwarový počet).\n⚠ Výstupy 3: uložený požadovaný stav se liší od čtení z hardwaru; reload jej znovu uplatní (zápis do relé).\nIntegrace se jednou znovu načte (spojení, časovače a entity se restartují)."
+    },
+    "warnings_with_no_changes": {
+     "ok": "Použije se 2 vstupů a 1 výstupů ze souboru (3 je už shodných). Kanály, které v souboru nejsou, se nemění.\n⚠ Správa notifikací je u tohoto zařízení 'automatic': reload může zapsat nastavení notifikací do Quida, pokud se liší.\nNení co měnit."
+    }
+   },
+   "issue": {
+    "code_area_ambiguous": {
+     "ok": "inputs.channel_001.area: název oblasti 'Hall' je nejednoznačný."
+    },
+    "code_area_missing": {
+     "ok": "inputs.channel_001.area: oblast 'Garage' neexistuje (oblasti se nikdy nevytvářejí automaticky)."
+    },
+    "code_bad_channel_key": {
+     "ok": "inputs.foo: klíč musí být 'channel_' + tři číslice, 001..128 (například channel_001)."
+    },
+    "code_bad_text": {
+     "ok": "inputs.channel_001.name: text bez mezer na okrajích a řídicích znaků, nejvýše 64 znaků."
+    },
+    "code_bad_value": {
+     "ok": "inputs.channel_001.profile: není jedna z hodnot: binary, counter, gestures."
+    },
+    "code_coefficient": {
+     "ok": "inputs.channel_001.counter.coefficient: musí být kladné konečné číslo."
+    },
+    "code_coefficient_without_unit": {
+     "ok": "inputs.channel_001.counter.coefficient: povoleno jen s unit_kind energy nebo volume."
+    },
+    "code_counter_channel": {
+     "ok": "inputs.channel_009: profil čítače existuje jen na vstupech 1..4."
+    },
+    "code_device_missing": {
+     "ok": "inputs.channel_001: zařízení kanálu zatím neexistuje (je integrace načtená?)."
+    },
+    "code_device_offline": {
+     "ok": "outputs.channel_002: Quido je offline; nastavení autority Home Assistantu vyžaduje aktuální čtení."
+    },
+    "code_duplicate_item": {
+     "ok": "inputs.channel_001.gestures.x: duplicitní položka."
+    },
+    "code_duplicate_key": {
+     "ok": "Duplicitní klíč 'channel_001' (řádek 7)."
+    },
+    "code_edge_without_management": {
+     "ok": "inputs.channel_001.counter.edge: povoleno jen s counter_management managed."
+    },
+    "code_empty_document": {
+     "ok": "Dokument je prázdný."
+    },
+    "code_entry_not_loaded": {
+     "ok": "Integrace není načtená: změna typu/autority výstupu vyžaduje běžící integraci."
+    },
+    "code_file_too_large": {
+     "ok": "Soubor je větší než 262144 bajtů."
+    },
+    "code_hw_counter_edge": {
+     "ok": "Spravovaná hrana čítače na vstupech 1, 3: reload může zapsat hranu čítače do Quida (změna hrany může vynulovat hardwarový počet)."
+    },
+    "code_hw_notifications": {
+     "ok": "Správa notifikací je u tohoto zařízení 'automatic': reload může zapsat nastavení notifikací do Quida, pokud se liší."
+    },
+    "code_hw_output_reapply": {
+     "ok": "Výstupy 2: uložený požadovaný stav se liší od čtení z hardwaru; reload jej znovu uplatní (zápis do relé)."
+    },
+    "code_missing_key": {
+     "ok": "format_version: povinný klíč chybí."
+    },
+    "code_not_for_profile": {
+     "ok": "inputs.channel_001.counter: tento klíč nebo sekce nepatří k zvolenému profilu/typu (volby patří do sekce se jménem profilu/typu)."
+    },
+    "code_not_mapping": {
+     "ok": "inputs: očekává se mapa (klíč: hodnota)."
+    },
+    "code_out_of_range": {
+     "ok": "inputs.channel_001.gestures.hold_ms: hodnota mimo rozsah 250..5000 (krok 50)."
+    },
+    "code_pulse_running": {
+     "ok": "outputs.channel_002: běží nebo je nevyřešený impulz; nejdřív počkejte nebo jej vyřešte."
+    },
+    "code_store_problem": {
+     "ok": "Úložiště integrace má problém; změny výstupů jsou blokované."
+    },
+    "code_unknown_key": {
+     "ok": "inputs.channel_001.bogus: neočekávaný klíč."
+    },
+    "code_unsafe_alias": {
+     "ok": "YAML aliasy nejsou povoleny (řádek 4)."
+    },
+    "code_unsafe_anchor": {
+     "ok": "YAML kotvy nejsou povoleny (řádek 2)."
+    },
+    "code_unsafe_bad_key": {
+     "ok": "Povoleny jsou jen textové klíče, bez merge klíčů (řádek 6)."
+    },
+    "code_unsafe_complex_key": {
+     "ok": "Povoleny jsou jen textové klíče (řádek 5)."
+    },
+    "code_unsafe_tag": {
+     "ok": "YAML tagy nejsou povoleny (řádek 2)."
+    },
+    "code_unsafe_too_complex": {
+     "ok": "Dokument je příliš složitý (řádek 8)."
+    },
+    "code_unsupported_version": {
+     "ok": "format_version: nepodporovaná verze formátu (podporováno: 1)."
+    },
+    "code_wrong_type": {
+     "ok": "inputs: špatný typ, očekává se mapping (text jako no/yes/on/off dejte do uvozovek)."
+    },
+    "code_yaml_syntax": {
+     "ok": "Neplatný YAML (řádek 3)."
+    },
+    "extra_bad_format_spec": {
+     "error": "ValueError"
+    },
+    "extra_empty_path": {
+     "ok": "(document): neočekávaný klíč."
+    },
+    "extra_missing_param": {
+     "ok": "Duplicitní klíč '{key}' (řádek {line})."
+    },
+    "extra_missing_param_range": {
+     "ok": "{path}: hodnota mimo rozsah {lo}..{hi} (krok {step})."
+    },
+    "extra_param_with_braces": {
+     "ok": "inputs.channel_001.area: oblast '{path} {line}' neexistuje (oblasti se nikdy nevytvářejí automaticky)."
+    },
+    "extra_path_with_braces": {
+     "ok": "inputs.{x}.{0}.{path}: neočekávaný klíč."
+    },
+    "extra_positional_braces": {
+     "ok": "{}: špatný typ, očekává se {0} (text jako no/yes/on/off dejte do uvozovek)."
+    },
+    "extra_unknown_code": {
+     "ok": "totally_new_code"
+    }
+   },
+   "issues": {
+    "all": {
+     "ok": "• Soubor je větší než 262144 bajtů.\n• Neplatný YAML (řádek 3).\n• Dokument je prázdný.\n• Duplicitní klíč 'channel_001' (řádek 7).\n• YAML tagy nejsou povoleny (řádek 2).\n• YAML kotvy nejsou povoleny (řádek 2).\n• YAML aliasy nejsou povoleny (řádek 4).\n• Povoleny jsou jen textové klíče (řádek 5).\n• Povoleny jsou jen textové klíče, bez merge klíčů (řádek 6).\n• Dokument je příliš složitý (řádek 8).\n• inputs: očekává se mapa (klíč: hodnota).\n• format_version: povinný klíč chybí.\n• inputs.channel_001.bogus: neočekávaný klíč.\n• inputs.channel_001.counter: tento klíč nebo sekce nepatří k zvolenému profilu/typu (volby patří do sekce se jménem profilu/typu).\n• inputs: špatný typ, očekává se mapping (text jako no/yes/on/off dejte do uvozovek).\n• inputs.channel_001.gestures.hold_ms: hodnota mimo rozsah 250..5000 (krok 50).\n• inputs.channel_001.profile: není jedna z hodnot: binary, counter, gestures.\n• inputs.channel_001.name: text bez mezer na okrajích a řídicích znaků, nejvýše 64 znaků.\n• format_version: nepodporovaná verze formátu (podporováno: 1).\n• inputs.foo: klíč musí být 'channel_' + tři číslice, 001..128 (například channel_001).\n• inputs.channel_001.gestures.x: duplicitní položka.\n• inputs.channel_009: profil čítače existuje jen na vstupech 1..4.\n• inputs.channel_001.counter.coefficient: musí být kladné konečné číslo.\n• inputs.channel_001.counter.coefficient: povoleno jen s unit_kind energy nebo volume.\n• inputs.channel_001.counter.edge: povoleno jen s counter_management managed.\n• … +18"
+    },
+    "empty": {
+     "ok": ""
+    },
+    "exactly_25": {
+     "ok": "• inputs.k0: neočekávaný klíč.\n• inputs.k1: neočekávaný klíč.\n• inputs.k2: neočekávaný klíč.\n• inputs.k3: neočekávaný klíč.\n• inputs.k4: neočekávaný klíč.\n• inputs.k5: neočekávaný klíč.\n• inputs.k6: neočekávaný klíč.\n• inputs.k7: neočekávaný klíč.\n• inputs.k8: neočekávaný klíč.\n• inputs.k9: neočekávaný klíč.\n• inputs.k10: neočekávaný klíč.\n• inputs.k11: neočekávaný klíč.\n• inputs.k12: neočekávaný klíč.\n• inputs.k13: neočekávaný klíč.\n• inputs.k14: neočekávaný klíč.\n• inputs.k15: neočekávaný klíč.\n• inputs.k16: neočekávaný klíč.\n• inputs.k17: neočekávaný klíč.\n• inputs.k18: neočekávaný klíč.\n• inputs.k19: neočekávaný klíč.\n• inputs.k20: neočekávaný klíč.\n• inputs.k21: neočekávaný klíč.\n• inputs.k22: neočekávaný klíč.\n• inputs.k23: neočekávaný klíč.\n• inputs.k24: neočekávaný klíč."
+    },
+    "exactly_26": {
+     "ok": "• inputs.k0: neočekávaný klíč.\n• inputs.k1: neočekávaný klíč.\n• inputs.k2: neočekávaný klíč.\n• inputs.k3: neočekávaný klíč.\n• inputs.k4: neočekávaný klíč.\n• inputs.k5: neočekávaný klíč.\n• inputs.k6: neočekávaný klíč.\n• inputs.k7: neočekávaný klíč.\n• inputs.k8: neočekávaný klíč.\n• inputs.k9: neočekávaný klíč.\n• inputs.k10: neočekávaný klíč.\n• inputs.k11: neočekávaný klíč.\n• inputs.k12: neočekávaný klíč.\n• inputs.k13: neočekávaný klíč.\n• inputs.k14: neočekávaný klíč.\n• inputs.k15: neočekávaný klíč.\n• inputs.k16: neočekávaný klíč.\n• inputs.k17: neočekávaný klíč.\n• inputs.k18: neočekávaný klíč.\n• inputs.k19: neočekávaný klíč.\n• inputs.k20: neočekávaný klíč.\n• inputs.k21: neočekávaný klíč.\n• inputs.k22: neočekávaný klíč.\n• inputs.k23: neočekávaný klíč.\n• inputs.k24: neočekávaný klíč.\n• … +1"
+    },
+    "forty": {
+     "ok": "• inputs.k0: neočekávaný klíč.\n• inputs.k1: neočekávaný klíč.\n• inputs.k2: neočekávaný klíč.\n• inputs.k3: neočekávaný klíč.\n• inputs.k4: neočekávaný klíč.\n• inputs.k5: neočekávaný klíč.\n• inputs.k6: neočekávaný klíč.\n• inputs.k7: neočekávaný klíč.\n• inputs.k8: neočekávaný klíč.\n• inputs.k9: neočekávaný klíč.\n• inputs.k10: neočekávaný klíč.\n• inputs.k11: neočekávaný klíč.\n• inputs.k12: neočekávaný klíč.\n• inputs.k13: neočekávaný klíč.\n• inputs.k14: neočekávaný klíč.\n• inputs.k15: neočekávaný klíč.\n• inputs.k16: neočekávaný klíč.\n• inputs.k17: neočekávaný klíč.\n• inputs.k18: neočekávaný klíč.\n• inputs.k19: neočekávaný klíč.\n• inputs.k20: neočekávaný klíč.\n• inputs.k21: neočekávaný klíč.\n• inputs.k22: neočekávaný klíč.\n• inputs.k23: neočekávaný klíč.\n• inputs.k24: neočekávaný klíč.\n• … +15"
+    },
+    "limit_0": {
+     "ok": "• … +3"
+    },
+    "limit_2": {
+     "ok": "• Soubor je větší než 262144 bajtů.\n• Neplatný YAML (řádek 3).\n• … +41"
+    },
+    "one": {
+     "ok": "• Soubor je větší než 262144 bajtů."
+    }
+   },
+   "replacement": {
+    "bigger_target": {
+     "ok": "Nahradit Quido připojené jako 'Quido ETH 8/8' (4/4/0 vstupů/výstupů/teploměrů) zařízením 'Quido ETH 8/8' na 127.0.0.1:10001 (8/8/2).\nJiný model nebo jiné počty kanálů: kanály se přiřazují podle směru a fyzického čísla. Společné kanály si ponechají zařízení, entity, názvy, oblasti i nastavení.\nVstupy: 4 společných kanálů.\nVstupy: nové kanály 5, 6, 7, 8 se vytvoří jako nově přidaná zařízení s běžnými výchozími hodnotami.\nVýstupy: 4 společných kanálů.\nVýstupy: nové kanály 5, 6, 7, 8 se vytvoří jako nově přidaná zařízení s běžnými výchozími hodnotami.\nTeploměry: 0 společných kanálů.\nTeploměry: nové kanály 1, 2 se vytvoří jako nově přidaná zařízení s běžnými výchozími hodnotami.\nFyzické důsledky opětovného načtení po vašem potvrzení (stávající chování, jako při opětovném použití konfigurace):\nŽádný uložený stav výstupu se znovu nepoužije.\nBěhem tohoto náhledu se do žádného Quida nic nezapisuje.\nPo potvrzení tento záznam už staré zařízení nepoužívá. Historie a dlouhodobé statistiky v Home Assistantu zůstanou u stejných entit."
+    },
+    "braces_in_values": {
+     "ok": "Nahradit Quido připojené jako '{old_in}' (8/8/0 vstupů/výstupů/teploměrů) zařízením '{x}' na {host}:10001 (8/8/0).\nStejný model a stejné počty kanálů: každý vstup, výstup i teplotní kanál si ponechá své zařízení v Home Assistantu, entity_id, názvy, oblasti, stav zakázání a odkazy z automatizací/spouštěčů zařízení.\nVstupy: 8 společných kanálů.\nVýstupy: 8 společných kanálů.\nTeploměry: 0 společných kanálů.\nFyzické důsledky opětovného načtení po vašem potvrzení (stávající chování, jako při opětovném použití konfigurace):\nŽádný uložený stav výstupu se znovu nepoužije.\nBěhem tohoto náhledu se do žádného Quida nic nezapisuje.\nPo potvrzení tento záznam už staré zařízení nepoužívá. Historie a dlouhodobé statistiky v Home Assistantu zůstanou u stejných entit."
+    },
+    "counters": {
+     "ok": "Nahradit Quido připojené jako 'Quido ETH 8/8' (8/8/0 vstupů/výstupů/teploměrů) zařízením 'Quido ETH 8/8' na 127.0.0.1:10001 (8/8/0).\nStejný model a stejné počty kanálů: každý vstup, výstup i teplotní kanál si ponechá své zařízení v Home Assistantu, entity_id, názvy, oblasti, stav zakázání a odkazy z automatizací/spouštěčů zařízení.\nVstupy: 8 společných kanálů.\nVýstupy: 8 společných kanálů.\nTeploměry: 0 společných kanálů.\nČítače na vstupech 1, 3: součty se zachovají; surový čítač nového zařízení začne novou základnu prvním čtením (od staré surové hodnoty se nic nepřičítá) a zapíše se jedna mezera v datech. Do té doby čidla čítače ukazují replacement_pending.\nFyzické důsledky opětovného načtení po vašem potvrzení (stávající chování, jako při opětovném použití konfigurace):\nŽádný uložený stav výstupu se znovu nepoužije.\nBěhem tohoto náhledu se do žádného Quida nic nezapisuje.\nPo potvrzení tento záznam už staré zařízení nepoužívá. Historie a dlouhodobé statistiky v Home Assistantu zůstanou u stejných entit."
+    },
+    "counters_missing": {
+     "ok": "Nahradit Quido připojené jako 'Quido ETH 8/8' (8/8/0 vstupů/výstupů/teploměrů) zařízením 'Quido ETH 8/8' na 127.0.0.1:10001 (4/8/0).\nJiný model nebo jiné počty kanálů: kanály se přiřazují podle směru a fyzického čísla. Společné kanály si ponechají zařízení, entity, názvy, oblasti i nastavení.\nVstupy: 4 společných kanálů.\nVstupy: kanály 5, 6, 7, 8 na novém zařízení neexistují. Už se neposkytují (entity budou nedostupné), ale NIC se automaticky nemaže: jejich zařízení, entity, názvy, oblasti i nastavení zůstanou a vrátí se, pokud je budou mít i pozdější náhrada. Můžete je smazat ručně.\nVýstupy: 8 společných kanálů.\nTeploměry: 0 společných kanálů.\nData čítačů chybějících vstupů 7, 8 se zachovají; po jejich návratu také potřebují novou základnu.\nFyzické důsledky opětovného načtení po vašem potvrzení (stávající chování, jako při opětovném použití konfigurace):\nŽádný uložený stav výstupu se znovu nepoužije.\nBěhem tohoto náhledu se do žádného Quida nic nezapisuje.\nPo potvrzení tento záznam už staré zařízení nepoužívá. Historie a dlouhodobé statistiky v Home Assistantu zůstanou u stejných entit."
+    },
+    "everything": {
+     "ok": "Nahradit Quido připojené jako 'Quido ETH 8/8' (8/8/2 vstupů/výstupů/teploměrů) zařízením 'Quido ETH 8/8' na 127.0.0.1:10001 (4/12/0).\nJiný model nebo jiné počty kanálů: kanály se přiřazují podle směru a fyzického čísla. Společné kanály si ponechají zařízení, entity, názvy, oblasti i nastavení.\nVstupy: 4 společných kanálů.\nVstupy: kanály 5, 6, 7, 8 na novém zařízení neexistují. Už se neposkytují (entity budou nedostupné), ale NIC se automaticky nemaže: jejich zařízení, entity, názvy, oblasti i nastavení zůstanou a vrátí se, pokud je budou mít i pozdější náhrada. Můžete je smazat ručně.\nVýstupy: 8 společných kanálů.\nVýstupy: nové kanály 9, 10, 11, 12 se vytvoří jako nově přidaná zařízení s běžnými výchozími hodnotami.\nTeploměry: 0 společných kanálů.\nTeploměry: kanály 1, 2 na novém zařízení neexistují. Už se neposkytují (entity budou nedostupné), ale NIC se automaticky nemaže: jejich zařízení, entity, názvy, oblasti i nastavení zůstanou a vrátí se, pokud je budou mít i pozdější náhrada. Můžete je smazat ručně.\nČítače na vstupech 2: součty se zachovají; surový čítač nového zařízení začne novou základnu prvním čtením (od staré surové hodnoty se nic nepřičítá) a zapíše se jedna mezera v datech. Do té doby čidla čítače ukazují replacement_pending.\nData čítačů chybějících vstupů 5, 6 se zachovají; po jejich návratu také potřebují novou základnu.\nFyzické důsledky opětovného načtení po vašem potvrzení (stávající chování, jako při opětovném použití konfigurace):\nVýstupy 1, 2: uložený požadovaný stav se na NOVÉM zařízení znovu použije, pokud se liší od přečteného (zápis do relé; ZAPNUTO pro 1, VYPNUTO pro 2).\nSpráva notifikací je 'automatic': nastavení notifikací NOVÉHO zařízení se může zapsat.\nSpravovaná hrana čítače na vstupech 1: hrana čítače NOVÉHO zařízení se může zapsat (může to vynulovat jeho hardwarový čítač).\nBěhem tohoto náhledu se do žádného Quida nic nezapisuje.\nPo potvrzení tento záznam už staré zařízení nepoužívá. Historie a dlouhodobé statistiky v Home Assistantu zůstanou u stejných entit."
+    },
+    "managed_counters": {
+     "ok": "Nahradit Quido připojené jako 'Quido ETH 8/8' (8/8/0 vstupů/výstupů/teploměrů) zařízením 'Quido ETH 8/8' na 127.0.0.1:10001 (8/8/0).\nStejný model a stejné počty kanálů: každý vstup, výstup i teplotní kanál si ponechá své zařízení v Home Assistantu, entity_id, názvy, oblasti, stav zakázání a odkazy z automatizací/spouštěčů zařízení.\nVstupy: 8 společných kanálů.\nVýstupy: 8 společných kanálů.\nTeploměry: 0 společných kanálů.\nFyzické důsledky opětovného načtení po vašem potvrzení (stávající chování, jako při opětovném použití konfigurace):\nŽádný uložený stav výstupu se znovu nepoužije.\nSpravovaná hrana čítače na vstupech 1, 2: hrana čítače NOVÉHO zařízení se může zapsat (může to vynulovat jeho hardwarový čítač).\nBěhem tohoto náhledu se do žádného Quida nic nezapisuje.\nPo potvrzení tento záznam už staré zařízení nepoužívá. Historie a dlouhodobé statistiky v Home Assistantu zůstanou u stejných entit."
+    },
+    "notifications": {
+     "ok": "Nahradit Quido připojené jako 'Quido ETH 8/8' (8/8/0 vstupů/výstupů/teploměrů) zařízením 'Quido ETH 8/8' na 127.0.0.1:10001 (8/8/0).\nStejný model a stejné počty kanálů: každý vstup, výstup i teplotní kanál si ponechá své zařízení v Home Assistantu, entity_id, názvy, oblasti, stav zakázání a odkazy z automatizací/spouštěčů zařízení.\nVstupy: 8 společných kanálů.\nVýstupy: 8 společných kanálů.\nTeploměry: 0 společných kanálů.\nFyzické důsledky opětovného načtení po vašem potvrzení (stávající chování, jako při opětovném použití konfigurace):\nŽádný uložený stav výstupu se znovu nepoužije.\nSpráva notifikací je 'automatic': nastavení notifikací NOVÉHO zařízení se může zapsat.\nBěhem tohoto náhledu se do žádného Quida nic nezapisuje.\nPo potvrzení tento záznam už staré zařízení nepoužívá. Historie a dlouhodobé statistiky v Home Assistantu zůstanou u stejných entit."
+    },
+    "restore_all_off": {
+     "ok": "Nahradit Quido připojené jako 'Quido ETH 8/8' (8/8/0 vstupů/výstupů/teploměrů) zařízením 'Quido ETH 8/8' na 127.0.0.1:10001 (8/8/0).\nStejný model a stejné počty kanálů: každý vstup, výstup i teplotní kanál si ponechá své zařízení v Home Assistantu, entity_id, názvy, oblasti, stav zakázání a odkazy z automatizací/spouštěčů zařízení.\nVstupy: 8 společných kanálů.\nVýstupy: 8 společných kanálů.\nTeploměry: 0 společných kanálů.\nFyzické důsledky opětovného načtení po vašem potvrzení (stávající chování, jako při opětovném použití konfigurace):\nVýstupy 5: uložený požadovaný stav se na NOVÉM zařízení znovu použije, pokud se liší od přečteného (zápis do relé; ZAPNUTO pro -, VYPNUTO pro 5).\nBěhem tohoto náhledu se do žádného Quida nic nezapisuje.\nPo potvrzení tento záznam už staré zařízení nepoužívá. Historie a dlouhodobé statistiky v Home Assistantu zůstanou u stejných entit."
+    },
+    "restore_all_on": {
+     "ok": "Nahradit Quido připojené jako 'Quido ETH 8/8' (8/8/0 vstupů/výstupů/teploměrů) zařízením 'Quido ETH 8/8' na 127.0.0.1:10001 (8/8/0).\nStejný model a stejné počty kanálů: každý vstup, výstup i teplotní kanál si ponechá své zařízení v Home Assistantu, entity_id, názvy, oblasti, stav zakázání a odkazy z automatizací/spouštěčů zařízení.\nVstupy: 8 společných kanálů.\nVýstupy: 8 společných kanálů.\nTeploměry: 0 společných kanálů.\nFyzické důsledky opětovného načtení po vašem potvrzení (stávající chování, jako při opětovném použití konfigurace):\nVýstupy 5: uložený požadovaný stav se na NOVÉM zařízení znovu použije, pokud se liší od přečteného (zápis do relé; ZAPNUTO pro 5, VYPNUTO pro -).\nBěhem tohoto náhledu se do žádného Quida nic nezapisuje.\nPo potvrzení tento záznam už staré zařízení nepoužívá. Historie a dlouhodobé statistiky v Home Assistantu zůstanou u stejných entit."
+    },
+    "restore_mixed": {
+     "ok": "Nahradit Quido připojené jako 'Quido ETH 8/8' (8/8/0 vstupů/výstupů/teploměrů) zařízením 'Quido ETH 8/8' na 127.0.0.1:10001 (8/8/0).\nStejný model a stejné počty kanálů: každý vstup, výstup i teplotní kanál si ponechá své zařízení v Home Assistantu, entity_id, názvy, oblasti, stav zakázání a odkazy z automatizací/spouštěčů zařízení.\nVstupy: 8 společných kanálů.\nVýstupy: 8 společných kanálů.\nTeploměry: 0 společných kanálů.\nFyzické důsledky opětovného načtení po vašem potvrzení (stávající chování, jako při opětovném použití konfigurace):\nVýstupy 1, 2, 3: uložený požadovaný stav se na NOVÉM zařízení znovu použije, pokud se liší od přečteného (zápis do relé; ZAPNUTO pro 1, 3, VYPNUTO pro 2).\nBěhem tohoto náhledu se do žádného Quida nic nezapisuje.\nPo potvrzení tento záznam už staré zařízení nepoužívá. Historie a dlouhodobé statistiky v Home Assistantu zůstanou u stejných entit."
+    },
+    "same_plain": {
+     "ok": "Nahradit Quido připojené jako 'Quido ETH 8/8' (8/8/0 vstupů/výstupů/teploměrů) zařízením 'Quido ETH 8/8' na 127.0.0.1:10001 (8/8/0).\nStejný model a stejné počty kanálů: každý vstup, výstup i teplotní kanál si ponechá své zařízení v Home Assistantu, entity_id, názvy, oblasti, stav zakázání a odkazy z automatizací/spouštěčů zařízení.\nVstupy: 8 společných kanálů.\nVýstupy: 8 společných kanálů.\nTeploměry: 0 společných kanálů.\nFyzické důsledky opětovného načtení po vašem potvrzení (stávající chování, jako při opětovném použití konfigurace):\nŽádný uložený stav výstupu se znovu nepoužije.\nBěhem tohoto náhledu se do žádného Quida nic nezapisuje.\nPo potvrzení tento záznam už staré zařízení nepoužívá. Historie a dlouhodobé statistiky v Home Assistantu zůstanou u stejných entit."
+    },
+    "same_with_thermometers": {
+     "ok": "Nahradit Quido připojené jako 'Quido ETH 8/8' (4/4/2 vstupů/výstupů/teploměrů) zařízením 'Quido ETH 8/8' na 127.0.0.1:10001 (4/4/2).\nStejný model a stejné počty kanálů: každý vstup, výstup i teplotní kanál si ponechá své zařízení v Home Assistantu, entity_id, názvy, oblasti, stav zakázání a odkazy z automatizací/spouštěčů zařízení.\nVstupy: 4 společných kanálů.\nVýstupy: 4 společných kanálů.\nTeploměry: 2 společných kanálů.\nFyzické důsledky opětovného načtení po vašem potvrzení (stávající chování, jako při opětovném použití konfigurace):\nŽádný uložený stav výstupu se znovu nepoužije.\nBěhem tohoto náhledu se do žádného Quida nic nezapisuje.\nPo potvrzení tento záznam už staré zařízení nepoužívá. Historie a dlouhodobé statistiky v Home Assistantu zůstanou u stejných entit."
+    },
+    "smaller_target": {
+     "ok": "Nahradit Quido připojené jako 'Quido ETH 8/8' (8/8/2 vstupů/výstupů/teploměrů) zařízením 'Quido ETH 4/2' na 127.0.0.1:10001 (4/2/0).\nJiný model nebo jiné počty kanálů: kanály se přiřazují podle směru a fyzického čísla. Společné kanály si ponechají zařízení, entity, názvy, oblasti i nastavení.\nVstupy: 4 společných kanálů.\nVstupy: kanály 5, 6, 7, 8 na novém zařízení neexistují. Už se neposkytují (entity budou nedostupné), ale NIC se automaticky nemaže: jejich zařízení, entity, názvy, oblasti i nastavení zůstanou a vrátí se, pokud je budou mít i pozdější náhrada. Můžete je smazat ručně.\nVýstupy: 2 společných kanálů.\nVýstupy: kanály 3, 4, 5, 6, 7, 8 na novém zařízení neexistují. Už se neposkytují (entity budou nedostupné), ale NIC se automaticky nemaže: jejich zařízení, entity, názvy, oblasti i nastavení zůstanou a vrátí se, pokud je budou mít i pozdější náhrada. Můžete je smazat ručně.\nTeploměry: 0 společných kanálů.\nTeploměry: kanály 1, 2 na novém zařízení neexistují. Už se neposkytují (entity budou nedostupné), ale NIC se automaticky nemaže: jejich zařízení, entity, názvy, oblasti i nastavení zůstanou a vrátí se, pokud je budou mít i pozdější náhrada. Můžete je smazat ručně.\nFyzické důsledky opětovného načtení po vašem potvrzení (stávající chování, jako při opětovném použití konfigurace):\nŽádný uložený stav výstupu se znovu nepoužije.\nBěhem tohoto náhledu se do žádného Quida nic nezapisuje.\nPo potvrzení tento záznam už staré zařízení nepoužívá. Historie a dlouhodobé statistiky v Home Assistantu zůstanou u stejných entit."
+    },
+    "unknown_models": {
+     "ok": "Nahradit Quido připojené jako 'Quido' (8/8/0 vstupů/výstupů/teploměrů) zařízením 'Quido' na 127.0.0.1:10001 (8/8/0).\nStejný model a stejné počty kanálů: každý vstup, výstup i teplotní kanál si ponechá své zařízení v Home Assistantu, entity_id, názvy, oblasti, stav zakázání a odkazy z automatizací/spouštěčů zařízení.\nVstupy: 8 společných kanálů.\nVýstupy: 8 společných kanálů.\nTeploměry: 0 společných kanálů.\nFyzické důsledky opětovného načtení po vašem potvrzení (stávající chování, jako při opětovném použití konfigurace):\nŽádný uložený stav výstupu se znovu nepoužije.\nBěhem tohoto náhledu se do žádného Quida nic nezapisuje.\nPo potvrzení tento záznam už staré zařízení nepoužívá. Historie a dlouhodobé statistiky v Home Assistantu zůstanou u stejných entit."
+    }
+   }
+  },
+  "en": {
+   "import": {
+    "braces_in_values": {
+     "ok": "Applies 2 input(s) and 1 output(s) from the file (3 already identical). Channels not in the file are not touched.\n• Input 1: name '{x}' → '{0} {new}'; area '{' → '}'\n⚠ Managed counter edge on input(s) {x}: the reload may write the counter edge to the Quido (a change of the edge can reset the hardware count).\n⚠ {path}: area '{area}' does not exist (areas are never created automatically).\nThe integration will be reloaded once (connections, timers and entities restart)."
+    },
+    "empty_old_new_become_none": {
+     "ok": "Applies 2 input(s) and 1 output(s) from the file (3 already identical). Channels not in the file are not touched.\n• Input 1: name '(none)' → 'X'; area 'Kitchen' → '(none)'\n• Output 3: profile (none) → (none); type (none) → pulse\nThe integration will be reloaded once (connections, timers and entities restart)."
+    },
+    "every_note": {
+     "ok": "Applies 2 input(s) and 1 output(s) from the file (3 already identical). Channels not in the file are not touched.\n• Input 1: setting replaced; profile binary → counter; type switch → light; entity domain binary_sensor → sensor: new entities, entity IDs may change; stored counter totals are kept; unit/coefficient change: derived values change; managed counter edge 'rising' (hardware write possible); requested-state baseline is renewed; no relay command is sent; name 'Front door' → 'Back door'; area 'Kitchen' → 'Hall'\n• Output 2: setting replaced; profile binary → counter; type switch → light; entity domain binary_sensor → sensor: new entities, entity IDs may change; stored counter totals are kept; unit/coefficient change: derived values change; managed counter edge 'rising' (hardware write possible); requested-state baseline is renewed; no relay command is sent; name 'Front door' → 'Back door'; area 'Kitchen' → 'Hall'\nThe integration will be reloaded once (connections, timers and entities restart)."
+    },
+    "everything": {
+     "ok": "Applies 2 input(s) and 1 output(s) from the file (3 already identical). Channels not in the file are not touched.\nOMITTED – the channel does not exist on this device (4 inputs / 2 outputs): inputs 5; outputs 3, 4.\n• Input 1: setting replaced; profile binary → counter; type switch → light; entity domain binary_sensor → sensor: new entities, entity IDs may change; stored counter totals are kept; unit/coefficient change: derived values change; managed counter edge 'rising' (hardware write possible); requested-state baseline is renewed; no relay command is sent; name 'Front door' → 'Back door'; area 'Kitchen' → 'Hall'\n• Output 2: setting replaced\n⚠ Notification management is 'automatic' for this device: the reload may write the notification settings to the Quido when they differ.\n⚠ Output(s) 2: the stored requested state differs from the hardware readback; the reload re-applies it (a relay write).\nThe integration will be reloaded once (connections, timers and entities restart)."
+    },
+    "line_without_notes": {
+     "ok": "Applies 2 input(s) and 1 output(s) from the file (3 already identical). Channels not in the file are not touched.\n• Input 4: \nThe integration will be reloaded once (connections, timers and entities restart)."
+    },
+    "no_changes": {
+     "ok": "Applies 0 input(s) and 0 output(s) from the file (5 already identical). Channels not in the file are not touched.\nNothing to change."
+    },
+    "omitted_both": {
+     "ok": "Applies 2 input(s) and 1 output(s) from the file (3 already identical). Channels not in the file are not touched.\nOMITTED – the channel does not exist on this device (8 inputs / 8 outputs): inputs 9, 10; outputs 12.\nThe integration will be reloaded once (connections, timers and entities restart)."
+    },
+    "omitted_inputs_only": {
+     "ok": "Applies 2 input(s) and 1 output(s) from the file (3 already identical). Channels not in the file are not touched.\nOMITTED – the channel does not exist on this device (4 inputs / 4 outputs): inputs 5, 6, 7; outputs -.\nThe integration will be reloaded once (connections, timers and entities restart)."
+    },
+    "omitted_outputs_only": {
+     "ok": "Applies 2 input(s) and 1 output(s) from the file (3 already identical). Channels not in the file are not touched.\nOMITTED – the channel does not exist on this device (4 inputs / 4 outputs): inputs -; outputs 5.\nThe integration will be reloaded once (connections, timers and entities restart)."
+    },
+    "plain_changes": {
+     "ok": "Applies 2 input(s) and 1 output(s) from the file (3 already identical). Channels not in the file are not touched.\nThe integration will be reloaded once (connections, timers and entities restart)."
+    },
+    "warnings_all": {
+     "ok": "Applies 2 input(s) and 1 output(s) from the file (3 already identical). Channels not in the file are not touched.\n⚠ Notification management is 'automatic' for this device: the reload may write the notification settings to the Quido when they differ.\n⚠ Managed counter edge on input(s) 1, 2: the reload may write the counter edge to the Quido (a change of the edge can reset the hardware count).\n⚠ Output(s) 3: the stored requested state differs from the hardware readback; the reload re-applies it (a relay write).\nThe integration will be reloaded once (connections, timers and entities restart)."
+    },
+    "warnings_with_no_changes": {
+     "ok": "Applies 2 input(s) and 1 output(s) from the file (3 already identical). Channels not in the file are not touched.\n⚠ Notification management is 'automatic' for this device: the reload may write the notification settings to the Quido when they differ.\nNothing to change."
+    }
+   },
+   "issue": {
+    "code_area_ambiguous": {
+     "ok": "inputs.channel_001.area: area name 'Hall' is ambiguous."
+    },
+    "code_area_missing": {
+     "ok": "inputs.channel_001.area: area 'Garage' does not exist (areas are never created automatically)."
+    },
+    "code_bad_channel_key": {
+     "ok": "inputs.foo: the key must be 'channel_' + three digits, 001..128 (for example channel_001)."
+    },
+    "code_bad_text": {
+     "ok": "inputs.channel_001.name: text without leading/trailing spaces or control characters, at most 64 characters."
+    },
+    "code_bad_value": {
+     "ok": "inputs.channel_001.profile: not one of: binary, counter, gestures."
+    },
+    "code_coefficient": {
+     "ok": "inputs.channel_001.counter.coefficient: must be a positive finite number."
+    },
+    "code_coefficient_without_unit": {
+     "ok": "inputs.channel_001.counter.coefficient: only allowed with unit_kind energy or volume."
+    },
+    "code_counter_channel": {
+     "ok": "inputs.channel_009: the counter profile exists only on inputs 1..4."
+    },
+    "code_device_missing": {
+     "ok": "inputs.channel_001: the channel device does not exist yet (is the integration loaded?)."
+    },
+    "code_device_offline": {
+     "ok": "outputs.channel_002: the Quido is offline; setting Home Assistant authority needs a current readback."
+    },
+    "code_duplicate_item": {
+     "ok": "inputs.channel_001.gestures.x: duplicate item."
+    },
+    "code_duplicate_key": {
+     "ok": "Duplicate key 'channel_001' (line 7)."
+    },
+    "code_edge_without_management": {
+     "ok": "inputs.channel_001.counter.edge: only allowed with counter_management managed."
+    },
+    "code_empty_document": {
+     "ok": "The document is empty."
+    },
+    "code_entry_not_loaded": {
+     "ok": "The integration is not loaded: an output type/authority change needs the running integration."
+    },
+    "code_file_too_large": {
+     "ok": "The file is larger than 262144 bytes."
+    },
+    "code_hw_counter_edge": {
+     "ok": "Managed counter edge on input(s) 1, 3: the reload may write the counter edge to the Quido (a change of the edge can reset the hardware count)."
+    },
+    "code_hw_notifications": {
+     "ok": "Notification management is 'automatic' for this device: the reload may write the notification settings to the Quido when they differ."
+    },
+    "code_hw_output_reapply": {
+     "ok": "Output(s) 2: the stored requested state differs from the hardware readback; the reload re-applies it (a relay write)."
+    },
+    "code_missing_key": {
+     "ok": "format_version: required key is missing."
+    },
+    "code_not_for_profile": {
+     "ok": "inputs.channel_001.counter: this key or section does not belong to the chosen profile/type (options go into the section named like the profile/type)."
+    },
+    "code_not_mapping": {
+     "ok": "inputs: a mapping (key: value) is expected."
+    },
+    "code_out_of_range": {
+     "ok": "inputs.channel_001.gestures.hold_ms: value out of range 250..5000 (step 50)."
+    },
+    "code_pulse_running": {
+     "ok": "outputs.channel_002: a pulse is running or unresolved; wait or resolve it first."
+    },
+    "code_store_problem": {
+     "ok": "The integration storage has a problem; output changes are blocked."
+    },
+    "code_unknown_key": {
+     "ok": "inputs.channel_001.bogus: unexpected key."
+    },
+    "code_unsafe_alias": {
+     "ok": "YAML aliases are not allowed (line 4)."
+    },
+    "code_unsafe_anchor": {
+     "ok": "YAML anchors are not allowed (line 2)."
+    },
+    "code_unsafe_bad_key": {
+     "ok": "Only plain text keys are allowed, no merge keys (line 6)."
+    },
+    "code_unsafe_complex_key": {
+     "ok": "Only plain text keys are allowed (line 5)."
+    },
+    "code_unsafe_tag": {
+     "ok": "YAML tags are not allowed (line 2)."
+    },
+    "code_unsafe_too_complex": {
+     "ok": "The document is too complex (line 8)."
+    },
+    "code_unsupported_version": {
+     "ok": "format_version: unsupported format version (supported: 1)."
+    },
+    "code_wrong_type": {
+     "ok": "inputs: wrong type, mapping expected (quote text such as no/yes/on/off)."
+    },
+    "code_yaml_syntax": {
+     "ok": "Not valid YAML (line 3)."
+    },
+    "extra_bad_format_spec": {
+     "error": "ValueError"
+    },
+    "extra_empty_path": {
+     "ok": "(document): unexpected key."
+    },
+    "extra_missing_param": {
+     "ok": "Duplicate key '{key}' (line {line})."
+    },
+    "extra_missing_param_range": {
+     "ok": "{path}: value out of range {lo}..{hi} (step {step})."
+    },
+    "extra_param_with_braces": {
+     "ok": "inputs.channel_001.area: area '{path} {line}' does not exist (areas are never created automatically)."
+    },
+    "extra_path_with_braces": {
+     "ok": "inputs.{x}.{0}.{path}: unexpected key."
+    },
+    "extra_positional_braces": {
+     "ok": "{}: wrong type, {0} expected (quote text such as no/yes/on/off)."
+    },
+    "extra_unknown_code": {
+     "ok": "totally_new_code"
+    }
+   },
+   "issues": {
+    "all": {
+     "ok": "• The file is larger than 262144 bytes.\n• Not valid YAML (line 3).\n• The document is empty.\n• Duplicate key 'channel_001' (line 7).\n• YAML tags are not allowed (line 2).\n• YAML anchors are not allowed (line 2).\n• YAML aliases are not allowed (line 4).\n• Only plain text keys are allowed (line 5).\n• Only plain text keys are allowed, no merge keys (line 6).\n• The document is too complex (line 8).\n• inputs: a mapping (key: value) is expected.\n• format_version: required key is missing.\n• inputs.channel_001.bogus: unexpected key.\n• inputs.channel_001.counter: this key or section does not belong to the chosen profile/type (options go into the section named like the profile/type).\n• inputs: wrong type, mapping expected (quote text such as no/yes/on/off).\n• inputs.channel_001.gestures.hold_ms: value out of range 250..5000 (step 50).\n• inputs.channel_001.profile: not one of: binary, counter, gestures.\n• inputs.channel_001.name: text without leading/trailing spaces or control characters, at most 64 characters.\n• format_version: unsupported format version (supported: 1).\n• inputs.foo: the key must be 'channel_' + three digits, 001..128 (for example channel_001).\n• inputs.channel_001.gestures.x: duplicate item.\n• inputs.channel_009: the counter profile exists only on inputs 1..4.\n• inputs.channel_001.counter.coefficient: must be a positive finite number.\n• inputs.channel_001.counter.coefficient: only allowed with unit_kind energy or volume.\n• inputs.channel_001.counter.edge: only allowed with counter_management managed.\n• … +18"
+    },
+    "empty": {
+     "ok": ""
+    },
+    "exactly_25": {
+     "ok": "• inputs.k0: unexpected key.\n• inputs.k1: unexpected key.\n• inputs.k2: unexpected key.\n• inputs.k3: unexpected key.\n• inputs.k4: unexpected key.\n• inputs.k5: unexpected key.\n• inputs.k6: unexpected key.\n• inputs.k7: unexpected key.\n• inputs.k8: unexpected key.\n• inputs.k9: unexpected key.\n• inputs.k10: unexpected key.\n• inputs.k11: unexpected key.\n• inputs.k12: unexpected key.\n• inputs.k13: unexpected key.\n• inputs.k14: unexpected key.\n• inputs.k15: unexpected key.\n• inputs.k16: unexpected key.\n• inputs.k17: unexpected key.\n• inputs.k18: unexpected key.\n• inputs.k19: unexpected key.\n• inputs.k20: unexpected key.\n• inputs.k21: unexpected key.\n• inputs.k22: unexpected key.\n• inputs.k23: unexpected key.\n• inputs.k24: unexpected key."
+    },
+    "exactly_26": {
+     "ok": "• inputs.k0: unexpected key.\n• inputs.k1: unexpected key.\n• inputs.k2: unexpected key.\n• inputs.k3: unexpected key.\n• inputs.k4: unexpected key.\n• inputs.k5: unexpected key.\n• inputs.k6: unexpected key.\n• inputs.k7: unexpected key.\n• inputs.k8: unexpected key.\n• inputs.k9: unexpected key.\n• inputs.k10: unexpected key.\n• inputs.k11: unexpected key.\n• inputs.k12: unexpected key.\n• inputs.k13: unexpected key.\n• inputs.k14: unexpected key.\n• inputs.k15: unexpected key.\n• inputs.k16: unexpected key.\n• inputs.k17: unexpected key.\n• inputs.k18: unexpected key.\n• inputs.k19: unexpected key.\n• inputs.k20: unexpected key.\n• inputs.k21: unexpected key.\n• inputs.k22: unexpected key.\n• inputs.k23: unexpected key.\n• inputs.k24: unexpected key.\n• … +1"
+    },
+    "forty": {
+     "ok": "• inputs.k0: unexpected key.\n• inputs.k1: unexpected key.\n• inputs.k2: unexpected key.\n• inputs.k3: unexpected key.\n• inputs.k4: unexpected key.\n• inputs.k5: unexpected key.\n• inputs.k6: unexpected key.\n• inputs.k7: unexpected key.\n• inputs.k8: unexpected key.\n• inputs.k9: unexpected key.\n• inputs.k10: unexpected key.\n• inputs.k11: unexpected key.\n• inputs.k12: unexpected key.\n• inputs.k13: unexpected key.\n• inputs.k14: unexpected key.\n• inputs.k15: unexpected key.\n• inputs.k16: unexpected key.\n• inputs.k17: unexpected key.\n• inputs.k18: unexpected key.\n• inputs.k19: unexpected key.\n• inputs.k20: unexpected key.\n• inputs.k21: unexpected key.\n• inputs.k22: unexpected key.\n• inputs.k23: unexpected key.\n• inputs.k24: unexpected key.\n• … +15"
+    },
+    "limit_0": {
+     "ok": "• … +3"
+    },
+    "limit_2": {
+     "ok": "• The file is larger than 262144 bytes.\n• Not valid YAML (line 3).\n• … +41"
+    },
+    "one": {
+     "ok": "• The file is larger than 262144 bytes."
+    }
+   },
+   "replacement": {
+    "bigger_target": {
+     "ok": "Replace the Quido connected as 'Quido ETH 8/8' (4/4/0 inputs/outputs/thermometers) by 'Quido ETH 8/8' at 127.0.0.1:10001 (8/8/2).\nDifferent model or channel counts: channels are matched by direction and physical number. Common channels keep their devices, entities, names, areas and settings.\nInputs: 4 common channel(s).\nInputs: new channel(s) 5, 6, 7, 8 are created as newly added devices with normal defaults.\nOutputs: 4 common channel(s).\nOutputs: new channel(s) 5, 6, 7, 8 are created as newly added devices with normal defaults.\nThermometers: 0 common channel(s).\nThermometers: new channel(s) 1, 2 are created as newly added devices with normal defaults.\nPhysical effects of the reload that follows your confirmation (existing behaviour, as when the configuration is re-applied):\nNo stored output state will be re-applied.\nNothing is written to any Quido during this preview.\nAfter confirmation the old device is no longer used by this entry. Home Assistant history and long-term statistics stay attached to the same entities."
+    },
+    "braces_in_values": {
+     "ok": "Replace the Quido connected as '{old_in}' (8/8/0 inputs/outputs/thermometers) by '{x}' at {host}:10001 (8/8/0).\nSame model and channel counts: every input, output and temperature channel keeps its Home Assistant device, entity ids, names, areas, disabled state and automation/device-trigger references.\nInputs: 8 common channel(s).\nOutputs: 8 common channel(s).\nThermometers: 0 common channel(s).\nPhysical effects of the reload that follows your confirmation (existing behaviour, as when the configuration is re-applied):\nNo stored output state will be re-applied.\nNothing is written to any Quido during this preview.\nAfter confirmation the old device is no longer used by this entry. Home Assistant history and long-term statistics stay attached to the same entities."
+    },
+    "counters": {
+     "ok": "Replace the Quido connected as 'Quido ETH 8/8' (8/8/0 inputs/outputs/thermometers) by 'Quido ETH 8/8' at 127.0.0.1:10001 (8/8/0).\nSame model and channel counts: every input, output and temperature channel keeps its Home Assistant device, entity ids, names, areas, disabled state and automation/device-trigger references.\nInputs: 8 common channel(s).\nOutputs: 8 common channel(s).\nThermometers: 0 common channel(s).\nCounters on input(s) 1, 3: the totals are kept; the new device's raw counter starts a fresh baseline with the first read (no increment is counted from the old raw value) and one data gap is recorded. Until then the counter sensors show replacement_pending.\nPhysical effects of the reload that follows your confirmation (existing behaviour, as when the configuration is re-applied):\nNo stored output state will be re-applied.\nNothing is written to any Quido during this preview.\nAfter confirmation the old device is no longer used by this entry. Home Assistant history and long-term statistics stay attached to the same entities."
+    },
+    "counters_missing": {
+     "ok": "Replace the Quido connected as 'Quido ETH 8/8' (8/8/0 inputs/outputs/thermometers) by 'Quido ETH 8/8' at 127.0.0.1:10001 (4/8/0).\nDifferent model or channel counts: channels are matched by direction and physical number. Common channels keep their devices, entities, names, areas and settings.\nInputs: 4 common channel(s).\nInputs: channel(s) 5, 6, 7, 8 do not exist on the new device. They are no longer provided (entities become unavailable), but NOTHING is deleted automatically: their devices, entities, names, areas and settings are kept and return if a later replacement has these channels again. You can delete them manually.\nOutputs: 8 common channel(s).\nThermometers: 0 common channel(s).\nCounter data of missing input(s) 7, 8 is kept; after they return they also need a fresh baseline.\nPhysical effects of the reload that follows your confirmation (existing behaviour, as when the configuration is re-applied):\nNo stored output state will be re-applied.\nNothing is written to any Quido during this preview.\nAfter confirmation the old device is no longer used by this entry. Home Assistant history and long-term statistics stay attached to the same entities."
+    },
+    "everything": {
+     "ok": "Replace the Quido connected as 'Quido ETH 8/8' (8/8/2 inputs/outputs/thermometers) by 'Quido ETH 8/8' at 127.0.0.1:10001 (4/12/0).\nDifferent model or channel counts: channels are matched by direction and physical number. Common channels keep their devices, entities, names, areas and settings.\nInputs: 4 common channel(s).\nInputs: channel(s) 5, 6, 7, 8 do not exist on the new device. They are no longer provided (entities become unavailable), but NOTHING is deleted automatically: their devices, entities, names, areas and settings are kept and return if a later replacement has these channels again. You can delete them manually.\nOutputs: 8 common channel(s).\nOutputs: new channel(s) 9, 10, 11, 12 are created as newly added devices with normal defaults.\nThermometers: 0 common channel(s).\nThermometers: channel(s) 1, 2 do not exist on the new device. They are no longer provided (entities become unavailable), but NOTHING is deleted automatically: their devices, entities, names, areas and settings are kept and return if a later replacement has these channels again. You can delete them manually.\nCounters on input(s) 2: the totals are kept; the new device's raw counter starts a fresh baseline with the first read (no increment is counted from the old raw value) and one data gap is recorded. Until then the counter sensors show replacement_pending.\nCounter data of missing input(s) 5, 6 is kept; after they return they also need a fresh baseline.\nPhysical effects of the reload that follows your confirmation (existing behaviour, as when the configuration is re-applied):\nOutput(s) 1, 2: the stored requested state is re-applied on the NEW device if its readback differs (a relay write; ON for 1, OFF for 2).\nNotification management is 'automatic': the notification settings of the NEW device may be written.\nManaged counter edge on input(s) 1: the counter edge of the NEW device may be written (this can reset its hardware count).\nNothing is written to any Quido during this preview.\nAfter confirmation the old device is no longer used by this entry. Home Assistant history and long-term statistics stay attached to the same entities."
+    },
+    "managed_counters": {
+     "ok": "Replace the Quido connected as 'Quido ETH 8/8' (8/8/0 inputs/outputs/thermometers) by 'Quido ETH 8/8' at 127.0.0.1:10001 (8/8/0).\nSame model and channel counts: every input, output and temperature channel keeps its Home Assistant device, entity ids, names, areas, disabled state and automation/device-trigger references.\nInputs: 8 common channel(s).\nOutputs: 8 common channel(s).\nThermometers: 0 common channel(s).\nPhysical effects of the reload that follows your confirmation (existing behaviour, as when the configuration is re-applied):\nNo stored output state will be re-applied.\nManaged counter edge on input(s) 1, 2: the counter edge of the NEW device may be written (this can reset its hardware count).\nNothing is written to any Quido during this preview.\nAfter confirmation the old device is no longer used by this entry. Home Assistant history and long-term statistics stay attached to the same entities."
+    },
+    "notifications": {
+     "ok": "Replace the Quido connected as 'Quido ETH 8/8' (8/8/0 inputs/outputs/thermometers) by 'Quido ETH 8/8' at 127.0.0.1:10001 (8/8/0).\nSame model and channel counts: every input, output and temperature channel keeps its Home Assistant device, entity ids, names, areas, disabled state and automation/device-trigger references.\nInputs: 8 common channel(s).\nOutputs: 8 common channel(s).\nThermometers: 0 common channel(s).\nPhysical effects of the reload that follows your confirmation (existing behaviour, as when the configuration is re-applied):\nNo stored output state will be re-applied.\nNotification management is 'automatic': the notification settings of the NEW device may be written.\nNothing is written to any Quido during this preview.\nAfter confirmation the old device is no longer used by this entry. Home Assistant history and long-term statistics stay attached to the same entities."
+    },
+    "restore_all_off": {
+     "ok": "Replace the Quido connected as 'Quido ETH 8/8' (8/8/0 inputs/outputs/thermometers) by 'Quido ETH 8/8' at 127.0.0.1:10001 (8/8/0).\nSame model and channel counts: every input, output and temperature channel keeps its Home Assistant device, entity ids, names, areas, disabled state and automation/device-trigger references.\nInputs: 8 common channel(s).\nOutputs: 8 common channel(s).\nThermometers: 0 common channel(s).\nPhysical effects of the reload that follows your confirmation (existing behaviour, as when the configuration is re-applied):\nOutput(s) 5: the stored requested state is re-applied on the NEW device if its readback differs (a relay write; ON for -, OFF for 5).\nNothing is written to any Quido during this preview.\nAfter confirmation the old device is no longer used by this entry. Home Assistant history and long-term statistics stay attached to the same entities."
+    },
+    "restore_all_on": {
+     "ok": "Replace the Quido connected as 'Quido ETH 8/8' (8/8/0 inputs/outputs/thermometers) by 'Quido ETH 8/8' at 127.0.0.1:10001 (8/8/0).\nSame model and channel counts: every input, output and temperature channel keeps its Home Assistant device, entity ids, names, areas, disabled state and automation/device-trigger references.\nInputs: 8 common channel(s).\nOutputs: 8 common channel(s).\nThermometers: 0 common channel(s).\nPhysical effects of the reload that follows your confirmation (existing behaviour, as when the configuration is re-applied):\nOutput(s) 5: the stored requested state is re-applied on the NEW device if its readback differs (a relay write; ON for 5, OFF for -).\nNothing is written to any Quido during this preview.\nAfter confirmation the old device is no longer used by this entry. Home Assistant history and long-term statistics stay attached to the same entities."
+    },
+    "restore_mixed": {
+     "ok": "Replace the Quido connected as 'Quido ETH 8/8' (8/8/0 inputs/outputs/thermometers) by 'Quido ETH 8/8' at 127.0.0.1:10001 (8/8/0).\nSame model and channel counts: every input, output and temperature channel keeps its Home Assistant device, entity ids, names, areas, disabled state and automation/device-trigger references.\nInputs: 8 common channel(s).\nOutputs: 8 common channel(s).\nThermometers: 0 common channel(s).\nPhysical effects of the reload that follows your confirmation (existing behaviour, as when the configuration is re-applied):\nOutput(s) 1, 2, 3: the stored requested state is re-applied on the NEW device if its readback differs (a relay write; ON for 1, 3, OFF for 2).\nNothing is written to any Quido during this preview.\nAfter confirmation the old device is no longer used by this entry. Home Assistant history and long-term statistics stay attached to the same entities."
+    },
+    "same_plain": {
+     "ok": "Replace the Quido connected as 'Quido ETH 8/8' (8/8/0 inputs/outputs/thermometers) by 'Quido ETH 8/8' at 127.0.0.1:10001 (8/8/0).\nSame model and channel counts: every input, output and temperature channel keeps its Home Assistant device, entity ids, names, areas, disabled state and automation/device-trigger references.\nInputs: 8 common channel(s).\nOutputs: 8 common channel(s).\nThermometers: 0 common channel(s).\nPhysical effects of the reload that follows your confirmation (existing behaviour, as when the configuration is re-applied):\nNo stored output state will be re-applied.\nNothing is written to any Quido during this preview.\nAfter confirmation the old device is no longer used by this entry. Home Assistant history and long-term statistics stay attached to the same entities."
+    },
+    "same_with_thermometers": {
+     "ok": "Replace the Quido connected as 'Quido ETH 8/8' (4/4/2 inputs/outputs/thermometers) by 'Quido ETH 8/8' at 127.0.0.1:10001 (4/4/2).\nSame model and channel counts: every input, output and temperature channel keeps its Home Assistant device, entity ids, names, areas, disabled state and automation/device-trigger references.\nInputs: 4 common channel(s).\nOutputs: 4 common channel(s).\nThermometers: 2 common channel(s).\nPhysical effects of the reload that follows your confirmation (existing behaviour, as when the configuration is re-applied):\nNo stored output state will be re-applied.\nNothing is written to any Quido during this preview.\nAfter confirmation the old device is no longer used by this entry. Home Assistant history and long-term statistics stay attached to the same entities."
+    },
+    "smaller_target": {
+     "ok": "Replace the Quido connected as 'Quido ETH 8/8' (8/8/2 inputs/outputs/thermometers) by 'Quido ETH 4/2' at 127.0.0.1:10001 (4/2/0).\nDifferent model or channel counts: channels are matched by direction and physical number. Common channels keep their devices, entities, names, areas and settings.\nInputs: 4 common channel(s).\nInputs: channel(s) 5, 6, 7, 8 do not exist on the new device. They are no longer provided (entities become unavailable), but NOTHING is deleted automatically: their devices, entities, names, areas and settings are kept and return if a later replacement has these channels again. You can delete them manually.\nOutputs: 2 common channel(s).\nOutputs: channel(s) 3, 4, 5, 6, 7, 8 do not exist on the new device. They are no longer provided (entities become unavailable), but NOTHING is deleted automatically: their devices, entities, names, areas and settings are kept and return if a later replacement has these channels again. You can delete them manually.\nThermometers: 0 common channel(s).\nThermometers: channel(s) 1, 2 do not exist on the new device. They are no longer provided (entities become unavailable), but NOTHING is deleted automatically: their devices, entities, names, areas and settings are kept and return if a later replacement has these channels again. You can delete them manually.\nPhysical effects of the reload that follows your confirmation (existing behaviour, as when the configuration is re-applied):\nNo stored output state will be re-applied.\nNothing is written to any Quido during this preview.\nAfter confirmation the old device is no longer used by this entry. Home Assistant history and long-term statistics stay attached to the same entities."
+    },
+    "unknown_models": {
+     "ok": "Replace the Quido connected as 'Quido' (8/8/0 inputs/outputs/thermometers) by 'Quido' at 127.0.0.1:10001 (8/8/0).\nSame model and channel counts: every input, output and temperature channel keeps its Home Assistant device, entity ids, names, areas, disabled state and automation/device-trigger references.\nInputs: 8 common channel(s).\nOutputs: 8 common channel(s).\nThermometers: 0 common channel(s).\nPhysical effects of the reload that follows your confirmation (existing behaviour, as when the configuration is re-applied):\nNo stored output state will be re-applied.\nNothing is written to any Quido during this preview.\nAfter confirmation the old device is no longer used by this entry. Home Assistant history and long-term statistics stay attached to the same entities."
+    }
+   }
+  }
+ }
+}

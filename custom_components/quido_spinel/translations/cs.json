@@ -1,0 +1,1062 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Přidat Quido ETH",
+        "description": "Podporováno je pouze Quido ETH (Spinel přes TCP). Quido ETH musí být nastaveno jako TCP server. Zadejte jeho adresu a lokální datový TCP port (ne port webu ani Modbusu). Odesláním se pouze připojíte k této adrese, přečtou se výrobní údaje, počty vstupů/výstupů a název/verze a spojení se zavře; nic se nezapisuje. Volby z dalších kroků se uplatní až po vytvoření záznamu, když běží.",
+        "data": {
+          "host": "Hostitel nebo IP adresa",
+          "port": "Datový TCP port"
+        }
+      },
+      "confirm": {
+        "title": "Potvrdit zařízení",
+        "description": "Nalezeno {model}: {inputs} vstupů, {outputs} výstupů, {thermometers} teploměrů. Tato kontrola nečetla ani neměnila nastavení notifikací a čítačů. Ve výchozím stavu zůstávají, jak jsou nastavena v zařízení; vaše volba níže a volby čítačů u jednotlivých vstupů se uplatní až po spuštění záznamu. Bez notifikací se dotazuje každých {poll} s a gesta tlačítek nejsou dostupná.",
+        "data": {
+          "notification_management": "Notifikace vstupů"
+        },
+        "data_description": {
+          "notification_management": "Ponechat (výchozí): integrace nastavení notifikací Quida jen čte a žádné nastavení notifikací nezapisuje (gesta a okamžité vstupy potřebují zapnuté notifikace v zařízení). Automaticky: běžící integrace smí pro všechny vstupy zařízení zapnout, vypnout a sladit režim a masku notifikací změn vstupů. To může ovlivnit jiné klienty téhož Quida a krátce přerušit události vstupů. Nastavení se čtou zpět a ověřují; přečtená konfigurace není důkazem, že notifikace dorazí do Home Assistantu, a selhání nebo nejistý výsledek se hlásí, neopakuje se naslepo ani se nevrací zpět. Tato volba sama o sobě nemění filtry, síťová nastavení ani názvy a je oddělená od ovládání výstupů a správy hrany čítačů. Přepnutí zpět na Ponechat předchozí konfiguraci zařízení neobnoví."
+        }
+      },
+      "reconfigure": {
+        "title": "Změnit připojení",
+        "description": "Změňte adresu nebo port tohoto Quida. Musí jít o stejný fyzický kus.",
+        "data": {
+          "host": "Hostitel nebo IP adresa",
+          "port": "Datový TCP port"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Nelze se připojit. Zkontrolujte, že je Quido v režimu TCP server a port je datový port.",
+      "unsupported_device": "Zařízení se neidentifikovalo jako podporované Quido ETH (nekonzistentní identifikace).",
+      "unsupported_model": "Tato integrace podporuje pouze Quido ETH (Spinel přes TCP). Zařízení hlásí jiný model či řadu (například USB, RS nebo WIFI, nebo jde o zařízení jiné než Quido) a nebylo přidáno.",
+      "identity_text_unavailable": "Zařízení nevrátilo použitelný textový název/verzi (instrukce 0xF3), proto nelze potvrdit, že jde o Quido, a nebylo přidáno. Některý starší firmware Quido jej nemusí poskytovat. Pokud je váš starší Quido odmítnut, nahlaste prosím model a verzi firmwaru v issue trackeru projektu (nezveřejňujte sériová čísla, MAC adresy ani zachycenou komunikaci).",
+      "invalid_input": "Zadejte hostitele a port 1 až 65535.",
+      "different_device": "Toto je jiný fyzický kus Quida než nakonfigurovaný."
+    },
+    "abort": {
+      "already_configured": "Toto Quido je již nakonfigurováno (údaje o připojení byly aktualizovány).",
+      "reconfigure_successful": "Připojení aktualizováno."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Možnosti Quida",
+        "menu_options": {
+          "general": "Obecné (intervaly a notifikace)",
+          "input_pick": "Upravit vstup",
+          "output_pick": "Upravit výstup",
+          "counter_action_pick": "Čítač: počáteční stav / korekce / vynulování",
+          "export_yaml": "Export konfigurace kanálů (YAML)",
+          "import_yaml": "Import konfigurace kanálů (YAML)",
+          "replace_device": "Vyměnit zařízení Quido (nový kus, stejná zařízení v Home Assistantu)"
+        }
+      },
+      "general": {
+        "title": "Obecné",
+        "data": {
+          "poll_interval": "Interval dotazování (s)",
+          "counter_poll_interval": "Interval čítačů v zařízení (s)",
+          "notification_management": "Notifikace vstupů"
+        },
+        "data_description": {
+          "poll_interval": "Obecný interval: takto často proběhne úplné čtení vstupů, výstupů a teploty (čítače mají vlastní interval níže). Celé sekundy, 5 až 300.",
+          "counter_poll_interval": "Celé sekundy, 1 až 60 (výchozí 5). Takto často se čtou pouze hardwarové čítače nastavených čítačových vstupů; bez čítačového vstupu se nedotazuje vůbec. Čtení čítačů je nezávislé na obecném intervalu. Kratší interval více zatěžuje Quido i Home Assistant; 30 s obecně / 5 s čítače je výchozí návrh, nikoli certifikované nastavení.",
+          "notification_management": "Ponechat (výchozí): integrace nastavení notifikací Quida jen čte a žádné nastavení notifikací nezapisuje (gesta a okamžité vstupy potřebují zapnuté notifikace v zařízení). Automaticky: běžící integrace smí pro všechny vstupy zařízení zapnout, vypnout a sladit režim a masku notifikací změn vstupů. To může ovlivnit jiné klienty téhož Quida a krátce přerušit události vstupů. Nastavení se čtou zpět a ověřují; přečtená konfigurace není důkazem, že notifikace dorazí do Home Assistantu, a selhání nebo nejistý výsledek se hlásí, neopakuje se naslepo ani se nevrací zpět. Tato volba sama o sobě nemění filtry, síťová nastavení ani názvy a je oddělená od ovládání výstupů a správy hrany čítačů. Přepnutí zpět na Ponechat předchozí konfiguraci zařízení neobnoví."
+        }
+      },
+      "input_pick": {
+        "title": "Vybrat vstup",
+        "data": {
+          "channel": "Vstup"
+        }
+      },
+      "input_profile": {
+        "title": "Vstup {channel}: profil",
+        "data": {
+          "profile": "Profil",
+          "invert": "Invertovat"
+        },
+        "data_description": {
+          "invert": "Prohodí význam zap/vyp jen v Home Assistantu; nemění hardware ani to, co počítá čítač."
+        }
+      },
+      "input_binary": {
+        "title": "Vstup {channel}: binární senzor",
+        "data": {
+          "device_class": "Třída zařízení",
+          "binary_delay_ms": "Zpoždění zveřejnění (ms)",
+          "binary_delay_mode": "Režim zpoždění"
+        },
+        "data_description": {
+          "device_class": "Třída zvolená později v Nastavení > Entity > Zobrazit jako má přednost a nikdy se nepřepisuje.",
+          "binary_delay_ms": "Celé milisekundy 0 až 10000 po 50, výchozí 0 (bez zpoždění). Změněná úroveň vstupu se zobrazí až na konci čekání; kdy čekání začíná a zda ho další změny prodlužují, určuje režim níže. Tím se stabilizuje kontakt, který zakmitá (například koncový spínač brány). Delší zpoždění zpomalí i skutečné změny a může skrýt krátké impulzy, proto ho nepoužívejte tam, kde záleží na každé hraně. Čítače a gesta tlačítek zpožděny nejsou. Do Quida se nic nezapisuje. Po ztrátě spojení je senzor okamžitě nedostupný a čerstvá úroveň se zobrazí bez zpoždění. Uložení nastavení znovu načte integraci, čímž se běžící zpoždění zruší.",
+          "binary_delay_mode": "Pevné okno: první změna spustí čekání, další změny ho neprodlužují a na konci tohoto čekání se zobrazí nejnovější úroveň (poslední změna se proto může zobrazit dříve než celé zpoždění po ní). Restart při změně (debounce): každá další změna spustí celé čekání znovu, takže se poslední úroveň zobrazí až po celém zpoždění bez jakékoli změny."
+        }
+      },
+      "input_gestures": {
+        "title": "Vstup {channel}: gesta tlačítka",
+        "description": "Gesta rozpoznává tato integrace z živých oznámení vstupu Quida (samotný modul kliky ani držení nehlásí). Jeden klik se oznámí až po uplynutí mezery bez dalšího stisku, je tedy zpožděn o délku mezery. Formát výstupu mění jen slovník event entity vstupu; spouštěče zařízení (press, release, click_1…N, hold_1…N) fungují v obou formátech.",
+        "data": {
+          "max_clicks": "Počet úrovní",
+          "hold_ms": "Krok držení T (ms)",
+          "gap_ms": "Mezera multiklik (ms)",
+          "gesture_format": "Formát události"
+        },
+        "data_description": {
+          "max_clicks": "Celé číslo 1 až 10. Jedno společné nastavení: kliky se hlásí jako 1 až N a držení hlásí postupné úrovně 1 až N v čase T, 2T, … N×T. Po N-tém krátkém stisku se výsledek kliků oznámí okamžitě.",
+          "hold_ms": "Celé milisekundy 100 až 10000 po 10. Úroveň držení k nastane v čase k×T.",
+          "gap_ms": "Celé milisekundy 100 až 1000 po 10: čas od uvolnění do dalšího stisku, který ještě pokračuje v sérii.",
+          "gesture_format": "Quido: press, release, click_1…N, hold_1…N (každá úroveň držení). Home Assistant: standardní události tlačítka (press_start, press_end, single_press, multi_press s press_count, long_press_start, long_press_end), takže fungují nativní spouštěče tlačítka Home Assistantu; úrovně držení nad 1 se pak na entitě nezobrazí (zůstávají dostupné jako spouštěče zařízení)."
+        }
+      },
+      "input_counter": {
+        "title": "Vstup {channel}: pulzní čítač",
+        "description": "Volba profilu čítače zařízení nemění. Ve výchozím stavu se hardwarový čítač jen čte a nenuluje a režim čítače i vstupní filtr se nastavují v zařízení. Jen když u vstupu zvlášť zvolíte Spravovat a potvrdíte to, smí integrace nastavit počítanou hranu tohoto vstupu, což může hardwarový čítač vynulovat.",
+        "data": {
+          "sensors": "Senzory",
+          "unit_kind": "Přepočtená veličina",
+          "coefficient": "Pulzů na kWh / na m³",
+          "max_rate_hz": "Maximální frekvence hran (1/s)",
+          "rate_window_s": "Okno výpočtu / timeout příkonu a průtoku (s)",
+          "confirm_metrology_change": "Potvrdit změnu koeficientu / jednotky",
+          "counter_management": "Režim hrany čítače",
+          "counter_edge": "Počítaná hrana"
+        },
+        "data_description": {
+          "coefficient": "Změna platí jen pro budoucí pulzy; historie se nepřepočítává.",
+          "max_rate_hz": "Horní mez, kterou se dokazuje, že čítač mezi čteními nepřetekl vícekrát.",
+          "rate_window_s": "Celé sekundy 10 až 3600, výchozí 60 (120 = 2 minuty). Frekvence pulzů, příkon a průtok jsou odhad z počtu pulzů a pozorovaného času mezi zjištěnými přírůstky (není to klasický klouzavý průměr). Pokud se po celou tuto dobu nezjistí žádný pulz, první další úspěšné čtení čítače zveřejní přesně 0; je to odhad z timeoutu, ne důkaz, že příkon či průtok je skutečně nulový (velmi pomalé pulzy, např. 12 W při 2000 pulzech/kWh = jeden pulz za 150 s, potřebují delší okno). Změna restartuje odhad tohoto vstupu (neznámý do nového základu); nemění čítač, součty ani interval čtení.",
+          "counter_management": "Ponechat (výchozí): režim v Quidu se jen čte. Spravovat: po vašem potvrzení (zeptá se následně) smí integrace nastavit počítanou hranu tohoto jednoho vstupu, pokud se liší od hlášení zařízení. Samotný profil čítače není souhlas."
+        }
+      },
+      "output_pick": {
+        "title": "Vybrat výstup",
+        "data": {
+          "channel": "Výstup"
+        }
+      },
+      "output_edit": {
+        "title": "Výstup {channel}",
+        "data": {
+          "type": "Typ",
+          "authority": "Autorita",
+          "pulse_s": "Délka pulzu (s)",
+          "pulse_mode": "Režim pulzu"
+        },
+        "data_description": {
+          "type": "Samotná změna typu relé nesepne; uložený cíl s autoritou Home Assistantu se může později obnovit po opětovném připojení nebo načtení. Mezi pulzním tlačítkem a ostatními se uložený cíl zahodí.",
+          "authority": "Home Assistant: požadovaný stav se ukládá a po restartu obnovuje. Zařízení: vždy vyhrává stav zařízení a nic se neobnovuje.",
+          "pulse_s": "Jen pro pulzní tlačítko: 0,5 až 127,5 s po 0,5.",
+          "pulse_mode": "Jen pro pulzní tlačítko. Čekat (výchozí): nový stisk se odmítne, dokud pulz běží nebo jeho konec není ověřen. Restartovat: výslovný stisk může přepsat běžící nebo neověřený pulz i když je výstup zapnutý; kratší nový pulz může zkrátit starší. Nic se automaticky neopakuje, neřadí do fronty ani nevypíná a stisk při nedostupném zařízení se odmítne. Stav pulzu se drží jen v paměti: restart nebo znovunačtení Home Assistantu ho zapomene a historie dřívějších pulzů se ztratí; skutečný časovač v zařízení ani fyzický stav zátěže se tím neprokazuje."
+        }
+      },
+      "counter_action_pick": {
+        "title": "Vybrat vstup čítače",
+        "data": {
+          "channel": "Vstup"
+        }
+      },
+      "counter_action": {
+        "title": "Vstup {channel}: akce čítače",
+        "description": "Mění jen součet držený Home Assistantem. Tato akce do zařízení nic nezapisuje. Počáteční stav (jen jednou) přičte počáteční odečet vašeho měřidla k přepočtenému součtu. Korekce nastaví přepočtený součet na zadaný odečet. Vynulování nastaví součet pulzů i přepočtený součet na nulu. Statistiky Home Assistantu snížený součet vnímají jako nový cyklus, starší historie se tedy s novými hodnotami nemíchá.",
+        "data": {
+          "action": "Akce",
+          "value": "Odečet v kWh nebo m³",
+          "confirm": "Potvrzuji tuto změnu"
+        },
+        "data_description": {
+          "value": "Pro vynulování se nezadává. Konečné číslo, nula nebo více."
+        }
+      },
+      "counter_edge_confirm": {
+        "title": "Potvrdit hranu čítače vstupu {channel}",
+        "description": "Vstup {channel}: zařízení nyní počítá {current}; požadujete {requested}. Použití režimu čítače může hardwarový čítač vynulovat a souvislost počítání se v tom okamžiku ztratí (Home Assistant si ponechá součty a začne novou základní hodnotu). Impulzy v nejistém okně nelze obnovit a frekvence zůstane neznámá, dokud nebudou souvislé vzorky. Ovlivní to i jiné spotřebitele tohoto čítače. Zapíše se jen tento jeden vstup; výsledek se čte zpět a ztracená odpověď neznamená, že se nic nestalo. Pozdější opuštění správy nechá zařízení tak, jak je; nic se automaticky nevrací zpět.",
+        "data": {
+          "confirm": "Potvrzuji tuto změnu"
+        }
+      },
+      "export_yaml": {
+        "title": "Export konfigurace kanálů",
+        "description": "Nastavení integrace VŠECH vstupů a výstupů (profil/typ, volby, vámi nastavený název zařízení a název oblasti) jako YAML. Neobsahuje adresu, entity_id, živé stavy ani hodnoty čítačů a není to konfigurace uložená v Quidu. Options flow Home Assistantu neumí nabídnout stažení souboru: označte celý text, zkopírujte jej a uložte v editoru. Odeslání jen zavře tento dialog.",
+        "data": {
+          "yaml": "Konfigurace kanálů (YAML)"
+        }
+      },
+      "import_yaml": {
+        "title": "Import konfigurace kanálů",
+        "description": "Vložte YAML nebo nahrajte soubor .yaml (právě jedno z toho). Každý uvedený kanál NAHRADÍ celé integrační nastavení daného kanálu; neuvedené kanály zůstanou beze změny. Nic se nezapíše, dokud nepotvrdíte náhled na další stránce. Formát a příklady: docs/import-export.cs.md.\n\nNalezené problémy:\n{problems}",
+        "data": {
+          "yaml_text": "Text YAML",
+          "file": "Soubor YAML"
+        }
+      },
+      "import_preview": {
+        "title": "Náhled importu",
+        "description": "{preview}\n\nZatím se nic nezapsalo. Home Assistant ukládá volby a nastavení zařízení odděleně, takže to není jedna atomická transakce; při selhání se dozvíte přesně, co se uložilo. Uschovejte si export současné konfigurace, abyste ji mohli obnovit jejím novým importem.",
+        "data": {
+          "confirm": "Přečetl(a) jsem náhled a chci jej použít",
+          "confirm_hardware": "Potvrzuji možné zápisy do hardwaru uvedené výše"
+        }
+      },
+      "replace_device": {
+        "title": "Výměna zařízení Quido",
+        "description": "Použijte, když je fyzické Quido nahrazeno jiným kusem (porucha, upgrade, stejný nebo jiný model). Toto NENÍ změna adresy (pro stejný kus s novou IP/portem použijte Překonfigurovat). Zadejte, kde je dostupná NÁHRADA. Odeslání se jen připojí, přečte identitu a schopnosti a odpojí; do žádného Quida se nic nezapisuje a v Home Assistantu se nic nemění. Zařízení, které je právě připojené k tomuto záznamu, zůstane nedotčeno: staré vypněte nebo nové dejte na jinou adresu, pokud mají být obě online. Staré zařízení může být nedostupné.",
+        "data": {
+          "host": "Hostitel nebo IP adresa náhrady",
+          "port": "TCP datový port"
+        }
+      },
+      "replace_preview": {
+        "title": "Náhled výměny",
+        "description": "{preview}\n\nZatím se nic nezměnilo ani nezapsalo. Po potvrzení bude tento záznam ukazovat na nový kus a jednou se znovu načte. Znovu načtení použije stávající pravidla připojení pro NOVÉ zařízení, jako při opětovném použití konfigurace (viz fyzické důsledky výše). Home Assistant ukládá záznam a data integrace odděleně, takže nejde o jednu atomickou transakci; při selhání kroku se dozvíte, které kroky proběhly. Chyby zápisu na disk, které Home Assistant jen zaloguje, nelze zjistit.",
+        "data": {
+          "confirm": "Přečetl(a) jsem náhled a chci zařízení vyměnit"
+        }
+      }
+    },
+    "error": {
+      "invalid_poll_interval": "Zadejte celé sekundy od 5 do 300.",
+      "invalid_max_clicks": "Celé číslo od 1 do 10 (počet úrovní).",
+      "invalid_hold_ms": "Celé milisekundy od 100 do 10000, násobek 10.",
+      "invalid_gap_ms": "Celé milisekundy od 100 do 1000, násobek 10.",
+      "invalid_coefficient": "Zadejte kladné číslo.",
+      "invalid_max_rate": "Zadejte číslo od 0,001 do 10000.",
+      "invalid_rate_window": "Zadejte celé sekundy od 10 do 3600.",
+      "confirm_required": "Potvrďte změnu koeficientu nebo jednotky.",
+      "invalid_pulse_s": "0,5 až 127,5 s po 0,5.",
+      "output_change_guard": "Pulz je aktivní nebo je jeho výsledek neznámý. Nejdřív to vyřešte v Opravách.",
+      "output_change_offline": "Quido je offline; změna vyžaduje živé čtení.",
+      "output_change_store": "Uložení selhalo; nic se nezměnilo.",
+      "output_change_closed": "Integrace se vypíná.",
+      "output_change_identity": "Identita zařízení není ověřena.",
+      "output_change_suspended": "Výstup je pozastaven; vyřešte to v Opravách.",
+      "output_change_disabled": "Zařízení kanálu je vypnuté.",
+      "output_change_mode": "V aktuálním režimu to není možné.",
+      "invalid_value": "Zadejte konečné číslo, nula nebo více.",
+      "offset_already_applied": "Počáteční stav již byl použit; použijte Korekci.",
+      "no_unit": "Nejprve nastavte profil energie nebo objemu s koeficientem.",
+      "store_failed": "Uložení selhalo; nic se nezměnilo. Potvrzení můžete bezpečně zopakovat.",
+      "counter_unavailable": "Čítač teď není dostupný.",
+      "unknown_action": "Neznámá akce.",
+      "output_change_needs_bootstrap": "Kanál čeká na nové ověření identity a načtení stavu z hardwaru (po opětovném zapnutí nebo přerušené změně). Příkazy se odmítají, dokud to nedoběhne při dalším připojení nebo po znovunačtení integrace.",
+      "edge_required": "Zvolte náběžnou, sestupnou nebo obě hrany.",
+      "invalid_counter_poll_interval": "Zadejte celé sekundy od 1 do 60.",
+      "invalid_binary_delay_ms": "Celé milisekundy od 0 do 10000, násobek 50.",
+      "invalid_binary_delay_mode": "Zvolte režim zpoždění.",
+      "import_one_source": "Zadejte buď vložený YAML, nebo nahraný soubor – ne obojí a ne nic.",
+      "import_invalid": "Dokument je neplatný (viz seznam). Nic se nezměnilo.",
+      "import_unreadable": "Nahraný soubor nelze přečíst jako text.",
+      "import_blocked": "Import je zablokován (viz seznam). Nic se nezměnilo.",
+      "import_stale": "Konfigurace se od zobrazení náhledu změnila. Zkontrolujte nový náhled a potvrďte znovu.",
+      "replace_live_here": "Na této adrese odpovídá Quido připojené k tomuto záznamu (může jít i o náhradu, která právě převzala adresu starého zařízení). Je-li staré zařízení pryč, chvíli počkejte a zkuste to znovu; jinak zadejte adresu náhrady.",
+      "replace_same_device": "Je to stejný fyzický kus jako nastavený. Adresu změníte přes Překonfigurovat.",
+      "replace_target_owned": "Tento fyzický kus už používá jiný záznam Quida (nebo se právě přidává). Nic se nezměnilo.",
+      "replace_store_problem": "Úložiště integrace tohoto záznamu má problém; výměna není možná, dokud se nevyřeší. Nic se nezměnilo.",
+      "replace_target_gone": "Náhrada už na této adrese neodpovídá. Nic se nezměnilo.",
+      "replace_target_changed": "Náhrada se už neidentifikovala jako podporované Quido ETH. Nic se nezměnilo.",
+      "replace_stale": "Situace se od náhledu změnila (cíl, vlastnictví nebo konfigurace). Přečtěte si nový náhled a potvrďte znovu. Nic se nezměnilo.",
+      "cannot_connect": "Nelze se připojit. Zkontrolujte, že je Quido v režimu TCP server a port je datový port.",
+      "unsupported_device": "Zařízení se neidentifikovalo jako podporované Quido ETH (nekonzistentní identifikace).",
+      "unsupported_model": "Tato integrace podporuje jen Quido ETH (Spinel přes TCP).",
+      "identity_text_unavailable": "Zařízení nevrátilo použitelný text názvu/verze (instrukce 0xF3), takže nelze potvrdit, že jde o Quido.",
+      "invalid_input": "Zadejte hostitele a port mezi 1 a 65535."
+    },
+    "abort": {
+      "counter_unsupported_channel": "Hardwarové čítače jsou jen na prvních 60 vstupech.",
+      "counter_action_done": "Hotovo. Změna byla uložena společně s kontrolním bodem čítače.",
+      "no_counter_inputs": "Žádný vstup nepoužívá profil pulzního čítače.",
+      "entry_not_loaded": "Integrace není načtena.",
+      "export_done": "Export zavřen.",
+      "import_done": "Import použit: volby a/nebo názvy a oblasti zařízení byly uloženy a integrace byla jednou znovu načtena.\n\n{preview}",
+      "import_no_change": "Není co měnit: soubor odpovídá současné konfiguraci všech kanálů, které na tomto zařízení existují.\n\n{preview}",
+      "import_failed": "Import selhal ve fázi „{stage}“ ({detail}); volby se NEZMĚNILY. Názvy/oblasti zařízení, které zůstaly změněné (přečteno z registru): {registry} ({registry_channels}); nešlo ověřit: {registry_unknown}. Nedokončené přechody výstupů u kanálů: {transitions} (integraci znovu načtěte: při startu se srovnají bez posílání čehokoli do relé a může se ukázat oprava). Výstupy zatím bez základu požadovaného stavu (zablokované nebo nenastavené, dokud se při dalším reloadu/reconnectu nepřečte hardware; do relé se nic nezapsalo): {baselines}. Uvedené názvy/oblasti vraťte ručně nebo naimportujte dřívější export, zkontrolujte logy, odstraňte příčinu a importujte znovu.",
+      "import_saved_reload_failed": "Volby a nastavení zařízení se ULOŽILY, ale integrace se nespustila ({stage}: {detail}). Zkontrolujte spojení s Quidem a integraci znovu načtěte v Nastavení > Zařízení a služby. Pro návrat naimportujte svůj dřívější export.",
+      "import_done_unverified": "Volby a nastavení zařízení byly uloženy a integrace byla znovu načtena, ale výstupy {unverified} se NEPŘEVZALY čistě: start je pozastavil (uložený přechod neodpovídá uloženým volbám, například protože Home Assistant nemohl zapsat svůj soubor úložiště). Zkontrolujte stránku Opravy a logy a pozastavené výstupy tam vyřešte. Úložiště Home Assistantu hlásí selhání zápisu na disk jen v logu, takže tato kontrola ukáže jen viditelný nesoulad.\n\n{preview}",
+      "replace_done": "Vyměněno. Tento záznam nyní patří novému kusu; jeho zařízení, entity, názvy, oblasti i automatizace v Home Assistantu zůstaly beze změny a integrace se jednou znovu načetla.\n\nKroky: {steps}",
+      "replace_blocked": "Výměna byla odmítnuta ({detail}); nic se nezměnilo.\n\nKroky: {steps}",
+      "replace_store_problem": "Úložiště integrace má problém ({detail}); nic se nezměnilo.\n\nKroky: {steps}",
+      "replace_failed": "Výměna selhala a záznam se NEZMĚNIL ({detail}). Pokud záznam běžel, jeho spojení s dosavadním zařízením bylo obnoveno (viz runtime=resumed v krocích); jinak zůstal beze změny. Kroky: {steps}",
+      "replace_saved_reload_failed": "Záznam BYL přepnut na nový kus, ale integrace se nespustila ({detail}). Kroky: {steps}. Načtěte integraci znovu nebo restartujte Home Assistant; uložená data se při dalším startu převezmou automaticky.",
+      "replace_storage_unusable": "Záznam BYL přepnut na nový kus a znovu načten, ale uložená data integrace jsou pro něj nepoužitelná ({detail}); Home Assistant pravděpodobně neuložil značku výměny (chyby zápisu na disk jen loguje). Cílové stavy výstupů a součty čítačů předchozího kusu tento záznam NEMÁ k dispozici a jeho úložiště je jen pro čtení (viz Opravy). Samotný krok výměny do žádného Quida nic nezapsal. Znovunačtení mohlo použít stávající dobrovolnou politiku notifikací nového kusu (jen při správě notifikací 'automatic'); zápisy spravované hrany čítače a obnovení relé se při nepoužitelném úložišti NEPROVÁDĚJÍ. Kroky: {steps}. Obnova: vraťte soubor úložiště integrace ze zálohy a znovu načtěte, nebo záznam odeberte a přidejte znovu (vynuluje cílové stavy a čítače)."
+    }
+  },
+  "selector": {
+    "binary_device_class": {
+      "options": {
+        "none": "Žádná (obecné zap/vyp)",
+        "battery": "Baterie (slabá)",
+        "battery_charging": "Nabíjení baterie",
+        "carbon_monoxide": "Oxid uhelnatý",
+        "cold": "Chlad",
+        "connectivity": "Konektivita",
+        "door": "Dveře",
+        "garage_door": "Garážová vrata",
+        "gas": "Plyn",
+        "glass_break": "Rozbití skla",
+        "heat": "Teplo",
+        "light": "Světlo",
+        "lock": "Zámek (odemčeno)",
+        "moisture": "Vlhkost",
+        "motion": "Pohyb",
+        "moving": "Pohyb (pohybuje se)",
+        "occupancy": "Obsazenost",
+        "opening": "Otevření",
+        "plug": "Zásuvka",
+        "power": "Napájení",
+        "presence": "Přítomnost",
+        "problem": "Problém",
+        "running": "Běží",
+        "safety": "Bezpečnost",
+        "smoke": "Kouř",
+        "sound": "Zvuk",
+        "tamper": "Manipulace",
+        "update": "Dostupná aktualizace",
+        "vibration": "Vibrace",
+        "window": "Okno"
+      }
+    },
+    "input_profile": {
+      "options": {
+        "binary": "Binární vstup",
+        "counter": "Pulzní čítač",
+        "gestures": "Gesta tlačítka"
+      }
+    },
+    "counter_sensor": {
+      "options": {
+        "raw": "Surový hardwarový čítač",
+        "total": "Celkem pulzů",
+        "period": "Pulzů od posledního čtení",
+        "rate": "Frekvence pulzů",
+        "converted": "Energie / objem",
+        "derived": "Příkon / průtok"
+      }
+    },
+    "unit_kind": {
+      "options": {
+        "none": "Žádná",
+        "energy": "Energie (kWh)",
+        "volume": "Objem (m³)"
+      }
+    },
+    "output_type": {
+      "options": {
+        "switch": "Přepínač",
+        "light": "Světlo (zap/vyp)",
+        "fan": "Ventilátor (zap/vyp)",
+        "siren": "Siréna (zap/vyp)",
+        "valve": "Ventil (otevřít/zavřít)",
+        "button": "Pulzní tlačítko"
+      }
+    },
+    "output_authority": {
+      "options": {
+        "ha": "Home Assistant (obnovit po restartu)",
+        "device": "Zařízení (nikdy neobnovovat)"
+      }
+    },
+    "counter_action": {
+      "options": {
+        "initial_offset": "Počáteční stav (jednou)",
+        "adjust": "Korekce součtu",
+        "reset_total": "Vynulovat součet"
+      }
+    },
+    "notification_management": {
+      "options": {
+        "preserve": "Ponechat nastavení Quida",
+        "automatic": "Spravovat notifikace automaticky"
+      }
+    },
+    "counter_management": {
+      "options": {
+        "preserve": "Ponechat režim čítače Quida",
+        "managed": "Spravovat hranu čítače"
+      }
+    },
+    "counter_edge": {
+      "options": {
+        "rising": "Náběžná hrana (0→1)",
+        "falling": "Sestupná hrana (1→0)",
+        "both": "Obě hrany"
+      }
+    },
+    "pulse_mode": {
+      "options": {
+        "wait": "Čekat (odmítnout nový stisk, dokud pulz běží nebo není ověřen)",
+        "restart": "Restartovat (výslovný stisk přepíše běžící nebo neověřený pulz)"
+      }
+    },
+    "gesture_format": {
+      "options": {
+        "quido": "Quido (press, release, click_N, hold_N)",
+        "home_assistant": "Home Assistant (standardní události tlačítka)"
+      }
+    },
+    "binary_delay_mode": {
+      "options": {
+        "fixed": "Pevné okno (bez restartu)",
+        "restart": "Restart při každé změně"
+      }
+    }
+  },
+  "device": {
+    "input": {
+      "name": "Vstup {index}"
+    },
+    "temperature": {
+      "name": "Teplota {index}"
+    },
+    "output_switch": {
+      "name": "Přepínač {index}"
+    },
+    "output_light": {
+      "name": "Světlo {index}"
+    },
+    "output_fan": {
+      "name": "Ventilátor {index}"
+    },
+    "output_siren": {
+      "name": "Siréna {index}"
+    },
+    "output_valve": {
+      "name": "Ventil {index}"
+    },
+    "output_button": {
+      "name": "Pulz {index}"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "raw_input": {
+        "name": "Surový stav"
+      },
+      "connection": {
+        "name": "Připojení"
+      }
+    },
+    "event": {
+      "gestures": {
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "press": "Stisk",
+              "release": "Uvolnění",
+              "click_1": "1× klik",
+              "click_2": "2× klik",
+              "click_3": "3× klik",
+              "click_4": "4× klik",
+              "click_5": "5× klik",
+              "click_6": "6× klik",
+              "click_7": "7× klik",
+              "click_8": "8× klik",
+              "click_9": "9× klik",
+              "click_10": "10× klik",
+              "hold_1": "Držení úroveň 1",
+              "hold_2": "Držení úroveň 2",
+              "hold_3": "Držení úroveň 3",
+              "hold_4": "Držení úroveň 4",
+              "hold_5": "Držení úroveň 5",
+              "hold_6": "Držení úroveň 6",
+              "hold_7": "Držení úroveň 7",
+              "hold_8": "Držení úroveň 8",
+              "hold_9": "Držení úroveň 9",
+              "hold_10": "Držení úroveň 10"
+            }
+          }
+        }
+      },
+      "gestures_home_assistant": {
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "press_start": "Stisknuto",
+              "press_end": "Krátké uvolnění",
+              "single_press": "Jeden stisk",
+              "multi_press": "Vícenásobný stisk",
+              "long_press_start": "Dlouhý stisk začal",
+              "long_press_end": "Dlouhý stisk skončil"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "counter_raw": {
+        "name": "Surový čítač"
+      },
+      "counter_total": {
+        "name": "Celkem pulzů"
+      },
+      "counter_period": {
+        "name": "Pulzů od posledního čtení"
+      },
+      "counter_rate": {
+        "name": "Frekvence pulzů"
+      },
+      "counter_energy": {
+        "name": "Energie"
+      },
+      "counter_volume": {
+        "name": "Objem"
+      },
+      "counter_power": {
+        "name": "Příkon"
+      },
+      "counter_flow": {
+        "name": "Průtok"
+      },
+      "counter_energy_epoch": {
+        "name": "Energie (profil {epoch})"
+      },
+      "counter_volume_epoch": {
+        "name": "Objem (profil {epoch})"
+      },
+      "counter_power_epoch": {
+        "name": "Příkon (profil {epoch})"
+      },
+      "counter_flow_epoch": {
+        "name": "Průtok (profil {epoch})"
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Nelze se připojit ke Quidu."
+    },
+    "identity_mismatch": {
+      "message": "Na této adrese odpovídá jiný fyzický kus Quida. Nic nebylo obnoveno ani změněno."
+    },
+    "capabilities_changed": {
+      "message": "Zařízení hlásí jiné počty vstupů/výstupů než je nakonfigurováno."
+    },
+    "unsupported_device": {
+      "message": "Zařízení není podporované Quido ETH (podporováno je pouze Quido ETH přes Spinel TCP)."
+    },
+    "command_offline": {
+      "message": "Quido je offline; příkaz nebyl zařazen do fronty."
+    },
+    "command_identity": {
+      "message": "Identita zařízení není ověřena."
+    },
+    "command_store": {
+      "message": "Požadovaný stav se nepodařilo uložit, proto nebylo nic odesláno."
+    },
+    "command_suspended": {
+      "message": "Tento výstup je pozastaven; vyřešte to v Opravách."
+    },
+    "command_disabled": {
+      "message": "Zařízení kanálu je vypnuté."
+    },
+    "command_closed": {
+      "message": "Integrace se vypíná."
+    },
+    "command_mode": {
+      "message": "Tento výstup není v režimu, který tuto akci přijímá."
+    },
+    "command_conflict": {
+      "message": "Tento výstup neustále mění jiný řídicí systém."
+    },
+    "command_unverified": {
+      "message": "Stav výstupu nelze ověřit."
+    },
+    "command_guard": {
+      "message": "Předchozí pulz je stále aktivní nebo je jeho výsledek neznámý; viz Opravy."
+    },
+    "pulse_offline": {
+      "message": "Quido je offline; pulz nebyl odeslán."
+    },
+    "pulse_identity": {
+      "message": "Identita zařízení není ověřena."
+    },
+    "pulse_guard": {
+      "message": "Předchozí pulz je stále aktivní nebo je jeho výsledek neznámý; viz Opravy."
+    },
+    "pulse_in_progress": {
+      "message": "Na tomto výstupu už pulz běží. Počkejte, až skončí; nic nebylo odesláno."
+    },
+    "pulse_output_on": {
+      "message": "Výstup je již zapnutý; pulz byl odmítnut a nic nebylo přepnuto."
+    },
+    "pulse_pulse_active": {
+      "message": "Na tomto výstupu stále běží hardwarový pulz."
+    },
+    "pulse_unverified": {
+      "message": "Stav výstupu nelze ověřit, proto nebyl pulz odeslán."
+    },
+    "pulse_config": {
+      "message": "Nastavená délka pulzu je neplatná (0,5 až 127,5 s po 0,5)."
+    },
+    "pulse_disabled": {
+      "message": "Zařízení kanálu je vypnuté."
+    },
+    "pulse_mode": {
+      "message": "Tento výstup není pulzní tlačítko."
+    },
+    "pulse_closed": {
+      "message": "Integrace se vypíná."
+    },
+    "pulse_suspended": {
+      "message": "Tento výstup je pozastaven; vyřešte to v Opravách."
+    },
+    "pulse_device_error": {
+      "message": "Zařízení pulz odmítlo (ACK {ack}); nic se nestalo."
+    },
+    "pulse_unknown": {
+      "message": "Pulz byl odeslán, ale odpověď se ztratila: výsledek je neznámý a NEBUDE opakován. Zkontrolujte zátěž a potvrďte v Opravách."
+    },
+    "command_needs_bootstrap": {
+      "message": "Kanál čeká na nové ověření identity a načtení stavu z hardwaru (po opětovném zapnutí nebo přerušené změně). Příkazy se odmítají, dokud to nedoběhne při dalším připojení nebo po znovunačtení integrace."
+    },
+    "pulse_needs_bootstrap": {
+      "message": "Kanál čeká na nové ověření identity a načtení stavu z hardwaru (po opětovném zapnutí nebo přerušené změně). Příkazy se odmítají, dokud to nedoběhne při dalším připojení nebo po znovunačtení integrace."
+    },
+    "duplicate_device": {
+      "message": "Tento fyzický kus Quida už používá jiný záznam. Nic se nezměnilo."
+    },
+    "text_import_issue_file_too_large": {
+      "message": "Soubor je větší než {limit} bajtů."
+    },
+    "text_import_issue_yaml_syntax": {
+      "message": "Neplatný YAML (řádek {line})."
+    },
+    "text_import_issue_empty_document": {
+      "message": "Dokument je prázdný."
+    },
+    "text_import_issue_duplicate_key": {
+      "message": "Duplicitní klíč \"{key}\" (řádek {line})."
+    },
+    "text_import_issue_unsafe_tag": {
+      "message": "YAML tagy nejsou povoleny (řádek {line})."
+    },
+    "text_import_issue_unsafe_anchor": {
+      "message": "YAML kotvy nejsou povoleny (řádek {line})."
+    },
+    "text_import_issue_unsafe_alias": {
+      "message": "YAML aliasy nejsou povoleny (řádek {line})."
+    },
+    "text_import_issue_unsafe_complex_key": {
+      "message": "Povoleny jsou jen textové klíče (řádek {line})."
+    },
+    "text_import_issue_unsafe_bad_key": {
+      "message": "Povoleny jsou jen textové klíče, bez merge klíčů (řádek {line})."
+    },
+    "text_import_issue_unsafe_too_complex": {
+      "message": "Dokument je příliš složitý (řádek {line})."
+    },
+    "text_import_issue_not_mapping": {
+      "message": "{path}: očekává se mapa (klíč: hodnota)."
+    },
+    "text_import_issue_missing_key": {
+      "message": "{path}: povinný klíč chybí."
+    },
+    "text_import_issue_unknown_key": {
+      "message": "{path}: neočekávaný klíč."
+    },
+    "text_import_issue_not_for_profile": {
+      "message": "{path}: tento klíč nebo sekce nepatří k zvolenému profilu/typu (volby patří do sekce se jménem profilu/typu)."
+    },
+    "text_import_issue_wrong_type": {
+      "message": "{path}: špatný typ, očekává se {expected} (text jako no/yes/on/off dejte do uvozovek)."
+    },
+    "text_import_issue_out_of_range": {
+      "message": "{path}: hodnota mimo rozsah {lo}..{hi} (krok {step})."
+    },
+    "text_import_issue_bad_value": {
+      "message": "{path}: není jedna z hodnot: {allowed}."
+    },
+    "text_import_issue_bad_text": {
+      "message": "{path}: text bez mezer na okrajích a řídicích znaků, nejvýše {limit} znaků."
+    },
+    "text_import_issue_unsupported_version": {
+      "message": "{path}: nepodporovaná verze formátu (podporováno: {supported})."
+    },
+    "text_import_issue_bad_channel_key": {
+      "message": "{path}: klíč musí být 'channel_' + tři číslice, {lo:03d}..{hi:03d} (například channel_001)."
+    },
+    "text_import_issue_duplicate_item": {
+      "message": "{path}: duplicitní položka."
+    },
+    "text_import_issue_counter_channel": {
+      "message": "{path}: profil čítače existuje jen na vstupech 1..{limit}."
+    },
+    "text_import_issue_coefficient": {
+      "message": "{path}: musí být kladné konečné číslo."
+    },
+    "text_import_issue_coefficient_without_unit": {
+      "message": "{path}: povoleno jen s unit_kind energy nebo volume."
+    },
+    "text_import_issue_edge_without_management": {
+      "message": "{path}: povoleno jen s counter_management managed."
+    },
+    "text_import_issue_area_missing": {
+      "message": "{path}: oblast \"{area}\" neexistuje (oblasti se nikdy nevytvářejí automaticky)."
+    },
+    "text_import_issue_area_ambiguous": {
+      "message": "{path}: název oblasti \"{area}\" je nejednoznačný."
+    },
+    "text_import_issue_device_missing": {
+      "message": "{path}: zařízení kanálu zatím neexistuje (je integrace načtená?)."
+    },
+    "text_import_issue_entry_not_loaded": {
+      "message": "Integrace není načtená: změna typu/autority výstupu vyžaduje běžící integraci."
+    },
+    "text_import_issue_store_problem": {
+      "message": "Úložiště integrace má problém; změny výstupů jsou blokované."
+    },
+    "text_import_issue_pulse_running": {
+      "message": "{path}: běží nebo je nevyřešený impulz; nejdřív počkejte nebo jej vyřešte."
+    },
+    "text_import_issue_device_offline": {
+      "message": "{path}: Quido je offline; nastavení autority Home Assistantu vyžaduje aktuální čtení."
+    },
+    "text_import_issue_hw_notifications": {
+      "message": "Správa notifikací je u tohoto zařízení 'automatic': reload může zapsat nastavení notifikací do Quida, pokud se liší."
+    },
+    "text_import_issue_hw_counter_edge": {
+      "message": "Spravovaná hrana čítače na vstupech {channels}: reload může zapsat hranu čítače do Quida (změna hrany může vynulovat hardwarový počet)."
+    },
+    "text_import_issue_hw_output_reapply": {
+      "message": "Výstupy {channels}: uložený požadovaný stav se liší od čtení z hardwaru; reload jej znovu uplatní (zápis do relé)."
+    },
+    "text_import_note_settings": {
+      "message": "nastavení nahrazeno"
+    },
+    "text_import_note_profile": {
+      "message": "profil {old} → {new}"
+    },
+    "text_import_note_type": {
+      "message": "typ {old} → {new}"
+    },
+    "text_import_note_domain": {
+      "message": "doména entit {old} → {new}: nové entity, entity_id se může změnit"
+    },
+    "text_import_note_counter_kept": {
+      "message": "uložené součty čítače zůstávají"
+    },
+    "text_import_note_metrology": {
+      "message": "změna jednotky/koeficientu: odvozené hodnoty se změní"
+    },
+    "text_import_note_edge_write": {
+      "message": "spravovaná hrana čítače \"{edge}\" (možný zápis do hardwaru)"
+    },
+    "text_import_note_output_reset": {
+      "message": "základ požadovaného stavu se obnoví; žádný příkaz do relé se neposílá"
+    },
+    "text_import_note_name": {
+      "message": "název \"{old}\" → \"{new}\""
+    },
+    "text_import_note_area": {
+      "message": "oblast \"{old}\" → \"{new}\""
+    },
+    "text_import_label_input": {
+      "message": "Vstup"
+    },
+    "text_import_label_output": {
+      "message": "Výstup"
+    },
+    "text_import_label_none": {
+      "message": "(žádná)"
+    },
+    "text_import_applies": {
+      "message": "Použije se {inputs} vstupů a {outputs} výstupů ze souboru ({unchanged} je už shodných). Kanály, které v souboru nejsou, se nemění."
+    },
+    "text_import_omitted": {
+      "message": "VYNECHÁNO – kanál na tomto zařízení neexistuje (má {n_in} vstupů / {n_out} výstupů): vstupy {omitted_inputs}; výstupy {omitted_outputs}."
+    },
+    "text_import_line": {
+      "message": "• {kind} {channel}: {notes}"
+    },
+    "text_import_warning": {
+      "message": "⚠ {text}"
+    },
+    "text_import_more": {
+      "message": "• … +{count}"
+    },
+    "text_import_document": {
+      "message": "(document)"
+    },
+    "text_import_nothing": {
+      "message": "Není co měnit."
+    },
+    "text_import_reload": {
+      "message": "Integrace se jednou znovu načte (spojení, časovače a entity se restartují)."
+    },
+    "text_replacement_head": {
+      "message": "Nahradit Quido připojené jako \"{model_old}\" ({old_in}/{old_out}/{old_t} vstupů/výstupů/teploměrů) zařízením \"{model_new}\" na {host}:{port} ({new_in}/{new_out}/{new_t})."
+    },
+    "text_replacement_same": {
+      "message": "Stejný model a stejné počty kanálů: každý vstup, výstup i teplotní kanál si ponechá své zařízení v Home Assistantu, entity_id, názvy, oblasti, stav zakázání a odkazy z automatizací/spouštěčů zařízení."
+    },
+    "text_replacement_different": {
+      "message": "Jiný model nebo jiné počty kanálů: kanály se přiřazují podle směru a fyzického čísla. Společné kanály si ponechají zařízení, entity, názvy, oblasti i nastavení."
+    },
+    "text_replacement_common": {
+      "message": "{kind}: {n} společných kanálů."
+    },
+    "text_replacement_new": {
+      "message": "{kind}: nové kanály {chs} se vytvoří jako nově přidaná zařízení s běžnými výchozími hodnotami."
+    },
+    "text_replacement_missing": {
+      "message": "{kind}: kanály {chs} na novém zařízení neexistují. Už se neposkytují (entity budou nedostupné), ale NIC se automaticky nemaže: jejich zařízení, entity, názvy, oblasti i nastavení zůstanou a vrátí se, pokud je budou mít i pozdější náhrada. Můžete je smazat ručně."
+    },
+    "text_replacement_kind_in": {
+      "message": "Vstupy"
+    },
+    "text_replacement_kind_out": {
+      "message": "Výstupy"
+    },
+    "text_replacement_kind_t": {
+      "message": "Teploměry"
+    },
+    "text_replacement_meters": {
+      "message": "Čítače na vstupech {chs}: součty se zachovají; surový čítač nového zařízení začne novou základnu prvním čtením (od staré surové hodnoty se nic nepřičítá) a zapíše se jedna mezera v datech. Do té doby čidla čítače ukazují replacement_pending."
+    },
+    "text_replacement_meters_missing": {
+      "message": "Data čítačů chybějících vstupů {chs} se zachovají; po jejich návratu také potřebují novou základnu."
+    },
+    "text_replacement_effects": {
+      "message": "Fyzické důsledky opětovného načtení po vašem potvrzení (stávající chování, jako při opětovném použití konfigurace):"
+    },
+    "text_replacement_restore": {
+      "message": "Výstupy {chs}: uložený požadovaný stav se na NOVÉM zařízení znovu použije, pokud se liší od přečteného (zápis do relé; ZAPNUTO pro {on}, VYPNUTO pro {off})."
+    },
+    "text_replacement_restore_none": {
+      "message": "Žádný uložený stav výstupu se znovu nepoužije."
+    },
+    "text_replacement_notif": {
+      "message": "Správa notifikací je 'automatic': nastavení notifikací NOVÉHO zařízení se může zapsat."
+    },
+    "text_replacement_edge": {
+      "message": "Spravovaná hrana čítače na vstupech {chs}: hrana čítače NOVÉHO zařízení se může zapsat (může to vynulovat jeho hardwarový čítač)."
+    },
+    "text_replacement_nothing": {
+      "message": "Během tohoto náhledu se do žádného Quida nic nezapisuje."
+    },
+    "text_replacement_after": {
+      "message": "Po potvrzení tento záznam už staré zařízení nepoužívá. Historie a dlouhodobé statistiky v Home Assistantu zůstanou u stejných entit."
+    },
+    "text_flow_yes": {
+      "message": "ano"
+    },
+    "text_flow_no": {
+      "message": "ne"
+    },
+    "text_flow_none": {
+      "message": "-"
+    },
+    "text_import_stage_registry": {
+      "message": "registr zařízení (registry)"
+    },
+    "text_import_stage_concurrent": {
+      "message": "souběžná změna (concurrent)"
+    },
+    "text_import_stage_options": {
+      "message": "nastavení (options)"
+    },
+    "text_import_stage_outputs": {
+      "message": "výstupy (outputs)"
+    },
+    "text_import_stage_reload": {
+      "message": "opětovné načtení (reload)"
+    },
+    "text_import_stage_store": {
+      "message": "úložiště (store)"
+    },
+    "text_import_stage_hardware_confirmation": {
+      "message": "potvrzení hardwaru (hardware_confirmation)"
+    },
+    "text_replacement_step_item": {
+      "message": "{name}: {value}"
+    },
+    "text_replacement_step_claim": {
+      "message": "Rezervace cílového zařízení"
+    },
+    "text_replacement_step_store": {
+      "message": "Kontrola úložiště"
+    },
+    "text_replacement_step_runtime": {
+      "message": "Běžící spojení"
+    },
+    "text_replacement_step_store_marker": {
+      "message": "Značka náhrady"
+    },
+    "text_replacement_step_entry": {
+      "message": "Identita záznamu"
+    },
+    "text_replacement_step_reload": {
+      "message": "Opětovné načtení"
+    },
+    "text_replacement_step_storage": {
+      "message": "Úložiště po načtení"
+    },
+    "text_replacement_stepval_taken": {
+      "message": "rezervováno"
+    },
+    "text_replacement_stepval_paused": {
+      "message": "pozastaveno"
+    },
+    "text_replacement_stepval_not_running": {
+      "message": "neběželo"
+    },
+    "text_replacement_stepval_failed": {
+      "message": "SELHALO"
+    },
+    "text_replacement_stepval_saved": {
+      "message": "uloženo"
+    },
+    "text_replacement_stepval_updated": {
+      "message": "aktualizováno"
+    },
+    "text_replacement_stepval_ok": {
+      "message": "OK"
+    },
+    "text_replacement_stepval_resumed": {
+      "message": "obnoveno"
+    },
+    "text_replacement_stepvalarg_unusable": {
+      "message": "NEPOUŽITELNÉ ({arg})"
+    },
+    "text_replacement_stepvalarg_failed": {
+      "message": "SELHALO ({arg})"
+    },
+    "text_replacement_stepvalarg_not_loaded": {
+      "message": "NENAČTENO ({arg})"
+    },
+    "text_replacement_status_done": {
+      "message": "hotovo"
+    },
+    "text_replacement_status_saved_reload_failed": {
+      "message": "uloženo, opětovné načtení SELHALO"
+    },
+    "text_replacement_status_saved_storage_unusable": {
+      "message": "uloženo, úložiště NEPOUŽITELNÉ"
+    },
+    "text_replacement_status_blocked": {
+      "message": "zablokováno"
+    },
+    "text_replacement_status_store_problem": {
+      "message": "problém úložiště"
+    },
+    "text_replacement_status_store_failed": {
+      "message": "zápis do úložiště SELHAL"
+    },
+    "text_replacement_status_failed": {
+      "message": "SELHALO"
+    },
+    "text_edge_rising": {
+      "message": "náběžná"
+    },
+    "text_edge_falling": {
+      "message": "sestupná"
+    },
+    "text_edge_both": {
+      "message": "obě hrany"
+    },
+    "text_edge_unknown": {
+      "message": "neznámá"
+    },
+    "trigger_not_offered": {
+      "message": "Spouštěč {type} tento vstup nenabízí"
+    },
+    "trigger_unavailable": {
+      "message": "Spouštěč už pro profil tohoto vstupu není dostupný"
+    }
+  },
+  "issues": {
+    "poll_only": {
+      "title": "Notifikace Quida nejsou zapnuty",
+      "description": "Žádný vstup nemá ověřenou cestu notifikací, vstupy se proto obnovují jen dotazováním a gesta tlačítek jsou nedostupná. Zapněte notifikace změn v Quidu, nebo v možnostech zvolte automatickou správu (může ovlivnit jiné klienty)."
+    },
+    "conflict": {
+      "title": "Výstup {channel} mění něco jiného",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Zkusit výstup {channel} znovu",
+            "description": "Home Assistant přestal vynucovat uložený stav po opakovaných nesouladech (může jej řídit lokální automat nebo web zařízení). Odesláním začne nový omezený pokus."
+          }
+        }
+      }
+    },
+    "pulse_guard": {
+      "title": "Pulz na výstupu {channel} vyžaduje potvrzení",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Potvrdit, že výstup {channel} je nečinný",
+            "description": "Pulz byl odeslán a jeho konec nešlo automaticky ověřit. Ujistěte se, že připojené zařízení je nečinné. Odesláním se jen odblokují nové pulzy (relé musí být vypnuté); nic se neodesílá."
+          }
+        }
+      }
+    },
+    "suspended": {
+      "title": "Výstup {channel} je pozastaven ({reason})",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Obnovit výstup {channel}",
+            "description": "Uložený stav neodpovídá nastavenému režimu nebo autoritě. Odesláním se zahodí a vezme se nový výchozí stav ze zařízení; žádné relé se nepřepne."
+          }
+        }
+      }
+    },
+    "store_problem": {
+      "title": "Uložený stav je nepoužitelný ({problem})",
+      "description": "Uložený stav je poškozený, z novější verze nebo z jiného zařízení. Nebyl přepsán; zápisy a obnovy řízené Home Assistantem jsou zablokovány, dokud se to neopraví."
+    },
+    "identity_mismatch": {
+      "title": "Na této adrese odpovídá jiné Quido",
+      "description": "Nic nebylo obnoveno ani přepnuto. Opravte adresu v Překonfigurovat, nebo tento záznam odstraňte."
+    },
+    "capabilities_changed": {
+      "title": "Quido hlásí jiné schopnosti",
+      "description": "Změnily se počty vstupů/výstupů, kanály se proto nepřemapovávají. Odeberte a znovu přidejte zařízení."
+    },
+    "unsupported_device": {
+      "title": "Nepodporované zařízení",
+      "description": "Zařízení se již neidentifikuje jako podporované Quido ETH (integrace podporuje pouze Quido ETH, Spinel přes TCP)."
+    },
+    "counter_off": {
+      "title": "Čítač na vstupu {channel} je v zařízení vypnutý",
+      "description": "Zapněte počítání v zařízení (režim na Quidu). Integrace jej mění jen tehdy, pokud jste pro tento vstup potvrdili správu hrany čítače."
+    },
+    "counter_corrupt": {
+      "title": "Uložená účetní kniha čítače vstupu {channel} je nepoužitelná",
+      "description": "Uložený záznam je poškozený, z novější verze nebo patří jinému zařízení/kanálu. NEBYL přepsán a tento čítač je pozastaven; digitální I/O a ostatní čítače fungují dál. Obnovte soubor úložiště ze zálohy, nebo zařízení odeberte a znovu přidejte (tím se vynulují cíle i čítače)."
+    },
+    "notification_config": {
+      "title": "Notifikace Quida se nepodařilo nastavit",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Zkusit nastavení notifikací znovu",
+            "description": "Automatické nastavení notifikací selhalo nebo není ověřeno ({error}). Odesláním se nejprve přečte stav zařízení a teprve poté, pokud je stále zvoleno automatické spravování, proběhne omezený pokus o nápravu. Nic se nevrací zpět."
+          }
+        },
+        "error": {
+          "still_failing": "Zařízení bylo znovu přečteno, ale stav notifikací stále není ověřen ({error}). Problém zůstává otevřený a nic se nehlásí jako opravené. Zkontrolujte připojení a zařízení a zkuste to znovu."
+        }
+      }
+    },
+    "counter_edge": {
+      "title": "Hranu čítače vstupu {channel} se nepodařilo nastavit ({error})",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Zkusit hranu čítače vstupu {channel} znovu",
+            "description": "Nejprve se přečte stav zařízení; jen pokud máte pro tento vstup stále potvrzenou správu, proběhne jeden omezený zápis. Zápis může hardwarový čítač vynulovat; součty se zachovají, ale impulzy v nejistém okně nelze obnovit. Ztracená odpověď může znamenat, že zápis proběhl."
+          }
+        }
+      }
+    },
+    "event_adapter": {
+      "title": "Vstup {channel}: formát událostí Home Assistant je vypnutý",
+      "description": "Tato verze Home Assistantu ({ha_version}) se nechová tak, jak formát událostí Home Assistant v integraci očekává (ověřeno bylo jen na Home Assistantu 2026.12.0). Aby tlačítko nebylo mylně držené nebo stisknuté, zůstává event entita vstupu {channel} nedostupná a nedoručují se pro ni žádná gesta ani spouštěče zařízení. Ostatní vstupy a všechny výstupy to neovlivní. V nastavení integrace zvolte u tohoto vstupu formát událostí Quido, nebo integraci aktualizujte; opětovné načtení znovu ověří kompatibilitu."
+    }
+  }
+}
