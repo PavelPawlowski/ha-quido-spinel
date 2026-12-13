@@ -169,7 +169,7 @@ async def test_diagnostics_and_sensor_attributes_show_the_edge_state(hass):
         entry = make_entry(FP, "127.0.0.1", sim.port, (8, 8, 0), {"inputs": {"3": managed}})
         assert await setup_entry(hass, entry)
         d = (await async_get_config_entry_diagnostics(hass, entry))["counters"]["3"]
-        assert d == {"managed": True, "edge": "falling", "error": None, "pending": False}
+        assert d == {"managed": True, "edge": "falling", "error": None, "pending": False, "rate": {"window_s": 60, "phase": "warmup", "overflows": 0, "recovering": False}}
         attrs = hass.states.get(eid(hass, "sensor", "input", 3, "total")).attributes
         assert attrs["counter_edge"] == "falling" and attrs["edge_management"] == "managed" and attrs["edge_error"] is None
     finally:
