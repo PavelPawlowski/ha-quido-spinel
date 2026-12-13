@@ -17,6 +17,14 @@ def evaluate(expr: str, private: bool) -> bool:
     return not private
 
 
+def test_push_validation_covers_main_dev_and_agent_branches():
+    workflow = yaml.safe_load(WF.read_text(encoding="utf-8"))
+    # PyYAML's YAML 1.1 parser treats the unquoted `on` key as True.
+    assert workflow[True]["push"]["branches"] == ["main", "dev", "agents/**"]
+    assert "pull_request" in workflow[True]
+    assert "workflow_dispatch" in workflow[True]
+
+
 def test_hacs_job_is_guarded_to_public_repositories_only():
     j = jobs()["hacs"]
     assert j.get("if") == GUARD
