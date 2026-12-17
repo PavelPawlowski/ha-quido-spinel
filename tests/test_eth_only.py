@@ -168,7 +168,7 @@ def test_display_names_state_quido_eth_spinel_tcp_only():
         data = json.loads((ROOT / rel).read_text(encoding="utf-8"))
         assert data["name"] == "Quido ETH (Spinel TCP)"
     manifest = json.loads((ROOT / "custom_components/quido_spinel/manifest.json").read_text())
-    assert manifest["domain"] == "quido_spinel" and manifest["version"] == "0.1.11-beta.1"
+    assert manifest["domain"] == "quido_spinel" and manifest["version"] == "0.1.11"
 
 
 @pytest.mark.parametrize("lang,needle", [("en", "Quido ETH"), ("cs", "Quido ETH")])
