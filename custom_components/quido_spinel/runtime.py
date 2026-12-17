@@ -217,6 +217,7 @@ class CounterView:
     edge_error: str | None = None
     pending: bool = False
     replacement_pending: bool = False  # device replaced: waiting for the first fresh baseline read (a data gap follows)
+    rate_info: tuple = ()  # (window_s, phase, overflows, recovering) of the rate estimator, for diagnostics only
 
 
 @dataclass(frozen=True)
@@ -450,6 +451,7 @@ class DeviceRuntime:
         self._changed_seq: dict[int, int] = {}
         self._engines: dict[int, GestureEngine] = {}
         self._trackers: dict[int, MeterTracker] = {}
+        self._rate_carry: dict[int, MeterTracker] = {}  # last tracker per channel: only its overflow lock survives a rebootstrap
         self._temp_unit: str | None = None
         self._last_runtime: int | None = None
         self._supervisor: asyncio.Task | None = None
@@ -700,6 +702,8 @@ class DeviceRuntime:
         tracker = self._trackers.get(channel)
         if tracker is not None:
             tracker.reset_rate()  # lifecycle change of the child: the estimate restarts from a fresh baseline
+            if self._refresh_rate_view(channel, tracker):
+                self._publish()
         if enabled:
             self._disabled_inputs.discard(channel)
         else:
@@ -707,6 +711,15 @@ class DeviceRuntime:
             eng = self._engines.get(channel)
             if eng:
                 eng.cancel()
+
+    def _refresh_rate_view(self, ch: int, tracker: MeterTracker) -> bool:
+        """After the estimator was reset: bring ONLY the rate fields of the already published view in line with the
+        tracker (all other fields, e.g. totals, are untouched). Synchronous, so nothing can interleave."""
+        view = self._counters.get(ch)
+        if view is None:
+            return False
+        self._counters[ch] = replace(view, rate_pps=tracker.rate_pps, rate_info=tuple(tracker.rate_diagnostics.values()))
+        return True
 
     def _trigger_rebootstrap(self) -> None:
         self._rebootstrap = True
@@ -775,8 +788,7 @@ class DeviceRuntime:
         if name == "counters":  # a failed read is a hole in the evidence: no zero may be asserted across it
             for ch, tracker in self._trackers.items():
                 tracker.reset_rate()
-                if ch in self._counters:  # the already published view must not keep the dropped estimate
-                    self._counters[ch] = replace(self._counters[ch], rate_pps=None)
+                self._refresh_rate_view(ch, tracker)  # the already published view must not keep the dropped estimate
         g = self._groups[name]
         self._groups[name] = GroupState(False, g.last_good, g.failures + 1)
 
@@ -1012,6 +1024,10 @@ class DeviceRuntime:
     # ------------------------------------------------------------ counters
 
     async def _setup_counters(self) -> None:
+        # an internal rebootstrap keeps each channel's overflow lock, also across a bootstrap that fails before it
+        # builds trackers (the carry is only replaced by a newer tracker); a new runtime starts clear
+        self._rate_carry.update(self._trackers)
+        previous = self._rate_carry
         self._trackers = {}
         self._counters = {}
         chans = {ch: c for ch, c in self.cfg.inputs.items() if c.profile == "counter" and ch <= (self._ident.inputs)}
@@ -1067,7 +1083,7 @@ class DeviceRuntime:
             elif ledger.profile_generation != cc.generation:
                 ledger = replace(ledger, profile_generation=cc.generation)
             # the estimator window is per input; a poll hole longer than the watchdog limit is never bridged
-            tracker = MeterTracker(ledger, cc.max_rate_hz, cc.rate_window_s, self._counter_max_gap())
+            tracker = MeterTracker(ledger, cc.max_rate_hz, cc.rate_window_s, self._counter_max_gap(), self.cfg.counter_poll_interval)
             if (cc.unit_kind, cc.coefficient) != (ledger.unit_kind, ledger.coefficient):
                 try:
                     if ledger.raw_checkpoint is None and ledger.unit_kind is None:
@@ -1077,6 +1093,8 @@ class DeviceRuntime:
                         tracker.ledger = tracker.reconfigure(cc.unit_kind, cc.coefficient)
                 except ValueError:
                     pass
+            if ch in previous and previous[ch].rate_window_s == tracker.rate_window_s:
+                tracker.inherit_rate_lock(previous[ch])
             self._trackers[ch] = tracker
             self._counters[ch] = self._counter_view(tracker, None, False)
         self._modes = modes
@@ -1251,6 +1269,7 @@ class DeviceRuntime:
             unit_total=led.unit_total,
             last_increment=obs.increment if obs else None,
             period_s=obs.period_s if obs else None,
+            rate_info=tuple(tracker.rate_diagnostics.values()),
             rate_pps=tracker.rate_pps,  # estimator value of the last COMMITTED observation (None = unknown)
             gaps=led.gaps,
             reason=led.last_reason,

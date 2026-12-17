@@ -106,9 +106,9 @@ def test_the_estimate_uses_the_previous_detected_increase_as_anchor_and_holds_ov
     feed(t, 0, 0)
     feed(t, 1, 5)
     rates = run(t, [(10, 1), (15, 1), (20, 1)])
-    assert rates == [pytest.approx(0.2)] * 3  # held; polling alone never moves the anchor
-    # next increase at 25: 2 counts since the anchor at t=5 -> 2 / 20 s, not 2 / 5 s
-    assert feed(t, 3, 25).rate_pps == pytest.approx(2 / 20)
+    assert rates == [pytest.approx(1 / 10), pytest.approx(1 / 15), pytest.approx(1 / 20)]  # rolling: counts / elapsed since baseline
+    # next increase at 25: 3 counts detected since the baseline at t=0 -> 3 / 25 s
+    assert feed(t, 3, 25).rate_pps == pytest.approx(2 / 25 + 1 / 25)
 
 
 def test_polls_without_change_never_shorten_the_denominator():
@@ -117,23 +117,23 @@ def test_polls_without_change_never_shorten_the_denominator():
     feed(t, 1, 5)
     for m in range(10, 50, 5):
         feed(t, 1, m)
-    assert feed(t, 2, 50).rate_pps == pytest.approx(1 / 45)
+    assert feed(t, 2, 50).rate_pps == pytest.approx(2 / 50)
 
 
 def test_hold_expires_a_full_window_after_the_last_detected_increase_then_zero():
     t = tracker()
     feed(t, 0, 0)
     feed(t, 1, 5)
-    assert feed(t, 1, 64).rate_pps == pytest.approx(0.2)  # 59 s after the last detected increase
-    assert feed(t, 1, 65).rate_pps == 0.0  # 60 s
+    assert feed(t, 1, 64).rate_pps == pytest.approx(1 / 60)  # 59 s after the last detected increase: still in the window
+    assert feed(t, 1, 65).rate_pps == 0.0  # 60 s: the detected count left the window
 
 
 def test_first_change_after_a_timeout_zero_is_measured_from_the_zero_baseline_not_old_data():
     t = tracker()
     feed(t, 0, 0)
     assert feed(t, 0, 60).rate_pps == 0.0  # zero published at the poll at t=60 (anchor reset to 60)
-    obs = feed(t, 1, 70)  # 1 count / 10 s since that zero-time baseline
-    assert obs.rate_pps == pytest.approx(0.1)
+    obs = feed(t, 1, 70)  # the window is already covered: first count after a zero = 1 / W
+    assert obs.rate_pps == pytest.approx(1 / 60)
 
 
 def test_a_late_increase_after_a_long_quiet_time_is_not_divided_by_an_ancient_anchor():
@@ -143,7 +143,7 @@ def test_a_late_increase_after_a_long_quiet_time_is_not_divided_by_an_ancient_an
     for m in range(65, 125, 5):
         feed(t, 0, m)  # stays zero; the anchor is renewed by the zero publications
     obs = feed(t, 4, 125)
-    assert obs.rate_pps == pytest.approx(4 / 5)  # anchor renewed at t=120 by the last zero publication
+    assert obs.rate_pps == pytest.approx(4 / 60)  # window covered: n / W, never n / a short elapsed
 
 
 def test_quantisation_a_sparse_signal_is_bracketed_by_the_poll_interval():
@@ -162,7 +162,7 @@ def test_a_120_second_window_can_report_zero_between_150_second_pulses():
     t = tracker(window=120)
     feed(t, 0, 0)
     feed(t, 1, 150)  # a 12 W / 2000 pulses per kWh pulse interval
-    assert feed(t, 1, 269).rate_pps == pytest.approx(1 / 150)
+    assert feed(t, 1, 269).rate_pps == pytest.approx(1 / 120)  # covered at once: 1 / W
     assert feed(t, 1, 270).rate_pps == 0.0  # timeout zero is an estimate, not proof of zero power
 
 
