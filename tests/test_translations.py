@@ -96,7 +96,7 @@ def test_every_exception_issue_and_error_key_used_by_the_code_exists():
 def test_manifest_and_hacs_metadata_are_consistent():
     manifest = json.loads((ROOT / "manifest.json").read_text())
     hacs = json.loads((ROOT.parents[1] / "hacs.json").read_text())
-    assert manifest["domain"] == "quido_spinel" and manifest["version"] == "0.1.11-beta.1"
+    assert manifest["domain"] == "quido_spinel" and manifest["version"] == "0.1.11"
     assert manifest["config_flow"] is True and manifest["requirements"] == []
     assert hacs["homeassistant"] == "2026.12.0"
     assert (ROOT.parents[1] / "LICENSE").read_text().startswith("MIT License")

@@ -88,3 +88,16 @@ def test_agent_docs_only_name_commands_that_exist_and_claim_no_nonexistent_tooli
     for p in ROOT.rglob("AGENTS.md"):
         for secret in ("password", "token=", "api_key"):
             assert secret not in text_of(p).lower()
+
+
+def test_release_version_is_consistent_and_orders_after_its_beta_and_predecessor():
+    import json
+
+    from awesomeversion import AwesomeVersion
+
+    manifest = json.loads((ROOT / "custom_components/quido_spinel/manifest.json").read_text(encoding="utf-8"))
+    pyproject = re.search(r'^version = "([^"]+)"', (ROOT / "pyproject.toml").read_text(), re.M).group(1)
+    assert manifest["version"] == pyproject == "0.1.11"
+    final = AwesomeVersion(manifest["version"])
+    assert final > AwesomeVersion("0.1.11-beta.1") > AwesomeVersion("0.1.10")
+    assert final < AwesomeVersion("0.1.12")
