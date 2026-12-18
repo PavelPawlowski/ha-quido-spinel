@@ -188,7 +188,7 @@
       },
       "import_yaml": {
         "title": "Import konfigurace kanálů",
-        "description": "Vložte YAML nebo nahrajte soubor .yaml (právě jedno z toho). Každý uvedený kanál NAHRADÍ celé integrační nastavení daného kanálu; neuvedené kanály zůstanou beze změny. Nic se nezapíše, dokud nepotvrdíte náhled na další stránce. Formát a příklady: docs/import-export.cs.md.\n\nNalezené problémy:\n{problems}",
+        "description": "Vložte YAML nebo nahrajte soubor .yaml (právě jedno z toho). Každý uvedený kanál NAHRADÍ celé integrační nastavení daného kanálu; neuvedené kanály zůstanou beze změny. Nic se nezapíše, dokud nepotvrdíte náhled na další stránce. Formát a příklady: docs/cs/import-export.md.\n\nNalezené problémy:\n{problems}",
         "data": {
           "yaml_text": "Text YAML",
           "file": "Soubor YAML"

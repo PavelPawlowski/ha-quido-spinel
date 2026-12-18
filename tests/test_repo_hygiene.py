@@ -74,7 +74,7 @@ def test_agent_docs_have_no_dead_relative_links_and_no_wrong_filename():
         for link in re.findall(r"\]\(([^)#]+)\)", t):
             if not link.startswith("http"):
                 assert (d / link).exists(), (d, link)
-    for md in list((ROOT / "docs").glob("*.md")) + [ROOT / "README.md", ROOT / "README.cs.md"]:
+    for md in list((ROOT / "docs").rglob("*.md")) + [ROOT / "README.md", ROOT / "README.cs.md"]:
         for link in re.findall(r"\]\(([^)#\s]+)\)", text_of(md)):
             if not link.startswith(("http", "mailto:")):
                 assert (md.parent / link).exists(), (md.name, link)

@@ -9,11 +9,9 @@ Quido in **TCP server** mode). Pure Python, no add-on, no broker, no .NET. MIT; 
 - `custom_components/quido_spinel/` — the integration (scope: see its `AGENTS.md`).
   - `protocol/` — pure frame/stream/message/TCP layer (own `AGENTS.md`).
 - `tests/` — unit, loopback-simulator and real-Home-Assistant tests (own `AGENTS.md`).
-- `docs/` — public design, protocol, installation, recovery, support and traceability docs (own `AGENTS.md`).
-- `docs/requirements-freeze.md` — approved scope and fixed numeric choices. It outranks everything below.
-- `docs/design.md` — the canonical, binding current design contract (invariants listed there); it contains the approved deltas below in merged form.
-- `docs/architecture-v5-approved-delta-0.1.1.md` — historical approval record (shared N, notifications, CI/HACS); merged into `docs/design.md`, which applies where they differ. Later records: `…-delta-0.1.2.md` (gestures from live notifications, counter polling, storage economy, shutdown) and `…-delta-0.1.3.md` (RAM-only pulse state, fast verification, `restart` mode).
-- `docs/architecture-v5-approved-counter-delta-0.1.1.md` — historical approval record, merged into `docs/design.md` §15; additionally approved explicit per-channel counter-edge management, source contradiction resolution and durable reset-window boundary. Neither delta authorizes real-device development operations.
+- `docs/` — user guides in `docs/en/` and `docs/cs/`, technical documents in `docs/technical/` (own `AGENTS.md`).
+- `docs/technical/architecture.md` — the single canonical, binding current design contract: §0 approved scope, fixed numeric choices and non-negotiable contracts (it outranks everything below), §1–§19 behaviour, §20 facts retained from the former owner-approval records. The former `design.md`, `requirements-freeze.md` and `architecture-v5-approved-*` records were merged into it (mapping: `docs/technical/documentation-map.md`); `docs/design.md` is only a pointer stub for old code comments.
+- Neither the former approval records nor this repository authorise real-device development operations.
 
 ## Hard rules (every scope)
 1. No connection to any real Quido or Home Assistant instance. Network tests use the loopback simulator only
@@ -25,7 +23,7 @@ Quido in **TCP server** mode). Pure Python, no add-on, no broker, no .NET. MIT; 
    public manual only, with page provenance (`tests/fixtures/manual_vectors.py`).
 6. Do not weaken a test or the simulator to make a suite green. A test that disagrees with the contract is a finding.
 
-## Core invariants (details in `docs/design.md`)
+## Core invariants (details in `docs/technical/architecture.md`)
 - Validate the *complete* frame (length, CR, checksum, sender address, SIG, ACK, schema) before any state change,
   pending completion or liveness refresh. One reader, one in-flight request, connection epochs.
 - Requested state (persisted target) is separate from hardware readback. Save before send; save failure = no send.

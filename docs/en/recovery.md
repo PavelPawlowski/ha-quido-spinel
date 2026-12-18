@@ -1,0 +1,28 @@
+# Recovery guide (Repairs and typical situations)
+
+**Language:** English · [Česky](../cs/recovery.md) &nbsp;|&nbsp; Back to the [documentation index](index.md)
+
+| Situation | What it means | What to do |
+| --- | --- | --- |
+| *Quido notifications are not enabled* | no push; polling only; **gestures impossible** | enable change notifications on the Quido yourself (with *Keep Quido settings* the integration writes no notification settings), or opt in to *Automatic* management, which may write them device-wide and can affect other clients |
+| *Output N is being changed by something else* | three correction attempts failed (local automation, web page) | fix the other controller, then submit the Repairs fix: this new bounded attempt may re-send the saved target and therefore operate the relay |
+| *Pulse on output N needs confirmation* | a pulse was sent and its end could not be verified (lost reply, relay still ON or `0x33` unanswered after the 10 s grace); the state is kept in memory only, so a restart/reload forgets it | make sure the equipment is idle; submit — only works if the relay reads OFF; **sends and stores nothing** (with pulse mode *restart* you may also simply press again) |
+| *Output N is suspended* | stored epoch/authority differs from the options (crash during a type change or edited storage) | submit to discard the stored target and take a fresh baseline from the device; no relay is switched |
+| *Stored state is unusable* | corrupt, newer-schema or other-device store; **not overwritten** | restore the file from a backup, or remove and re-add the entry (this resets targets and counters) |
+| *A different Quido answers at this address* | identity mismatch; nothing restored or switched | fix the address (Reconfigure); if the unit was **replaced**, use *Configure → Replace the Quido device* ([replacement.md](replacement.md)); or remove the entry |
+| *Another entry already uses this physical Quido* (`duplicate_device`) | a second entry points at a unit that an entry already owns | remove the surplus entry; to move an entry to a new unit use the replacement wizard |
+| Replacement result *saved, restart failed* | the entry already points at the new unit but the reload did not complete | reload the integration or restart Home Assistant; the new entry adopts the stored data by itself. After *failed* nothing was changed and the old connection was restored |
+| Replacement result *saved, storage unusable* | the marker write was silently lost (Home Assistant only logs disk write errors); the entry points at the new unit but its storage still belongs to the old one and is read-only (Repairs *Stored state is unusable*); the replacement step itself wrote nothing; the reload may have applied the existing opt-in notification policy (only with *Automatic*), managed counter-edge writes and relay restore are not performed with unusable storage (accepted behaviour of this release) | by hand: restore the integration's storage file from a backup and reload, or remove and add the entry again (resets targets and counters); no safe automatic recovery is claimed, rare complex recoveries are deferred to a future release |
+| Counter sensors show `replacement_pending` | the device was replaced and no fresh baseline of the new counter exists yet | nothing to do once the new device can be read: the first read is the baseline (one data gap), totals are retained |
+| *Quido notifications could not be configured* (only with *Automatic*) | a notification write or its readback failed | submit the fix: it reads the device first and writes `0x10`/`0x15` only while *Automatic* is still selected (after switching back to *Keep Quido settings* it only reads); or set the notifications on the Quido yourself |
+| *Counter edge of input N could not be set* (only for a managed input) | the edge write or its readback failed | submit the fix: it reads the mode first and may send one `0x6A` write only while the input is still *managed*; that write may reset the hardware count (Home Assistant keeps its totals) |
+| *Stored counter ledger of input N is unusable* | the stored record of that counter is invalid; no Repairs fix | that counter is paused and its record is never overwritten (digital I/O and other counters continue); restore from a backup or remove and re-add the entry |
+| *Different capabilities* | input/output counts changed | remove and add the device |
+| *Unsupported device* | the device no longer identifies as a supported Quido ETH | check the address (Reconfigure) or remove the entry |
+| *Input N: Home Assistant event format switched off* | the best-effort guard for the private Home Assistant `EventEntity` internals found a mismatch (the format is verified only on Home Assistant 2026.12.0); that input's event entity is `unavailable`, nothing is delivered to it or its device triggers; other inputs, outputs and counters are unaffected | choose the *Quido* event format for that input in its options, or update the integration; a reload re-checks |
+| *Counter on input N is switched off in the device* | counter mode 00 | enable counting on the Quido |
+
+After an outage the integration reconnects (2/5/10/30 s backoff), verifies identity, reads the full state and restores the **latest** stored target of Home Assistant-authority outputs — no backlog.
+Counters report data gaps for periods that cannot be proven. A lost pulse reply is never repeated.
+
+A downgrade to a version that still stored pulse guards can raise *Pulse on output N needs confirmation* after a restart from a stored legacy guard; confirm it as above (the relay must read OFF). The current version ignores and preserves such a stored guard and never shows it as current.

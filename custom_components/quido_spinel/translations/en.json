@@ -188,7 +188,7 @@
       },
       "import_yaml": {
         "title": "Import channel configuration",
-        "description": "Paste YAML or upload a .yaml file (exactly one of the two). Every channel listed REPLACES that channel's whole integration setting; channels not listed stay unchanged. Nothing is written until you confirm the preview on the next page. Format and examples: docs/import-export.md.\n\nProblems found:\n{problems}",
+        "description": "Paste YAML or upload a .yaml file (exactly one of the two). Every channel listed REPLACES that channel's whole integration setting; channels not listed stay unchanged. Nothing is written until you confirm the preview on the next page. Format and examples: docs/en/import-export.md.\n\nProblems found:\n{problems}",
         "data": {
           "yaml_text": "YAML text",
           "file": "YAML file"

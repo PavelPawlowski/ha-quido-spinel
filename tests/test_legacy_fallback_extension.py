@@ -7,7 +7,7 @@ only as TEXT input. This proves parsing/validation only: it is NO proof that any
 simulator does, and no hardware support is claimed. Expected I/O values and advertised thermometer counts are
 hard-coded below, independent of the production parser.
 
-Evidence classes (see docs/support.md): catalog/manual model tables (official Papouch pages) are MODEL evidence;
+Evidence classes (see docs/en/support.md): catalog/manual model tables (official Papouch pages) are MODEL evidence;
 what a historic firmware answers to 0xF3 / getio is UNKNOWN and is not inferred from them.
 """
 
