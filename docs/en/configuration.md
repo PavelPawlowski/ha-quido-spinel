@@ -17,8 +17,8 @@ host and port of the **same** physical unit; a different unit uses *Replace the 
 
 ## General options
 
-<p><a href="../assets/screenshots/general-options-polling-and-notifications.png"><img src="../assets/screenshots/general-options-polling-and-notifications.png" width="340" alt="General options dialog: poll interval 30 s, hardware counter interval 5 s, input notifications Keep Quido settings"></a><br>
-<sub>The <em>General</em> dialog with the defaults. <a href="../assets/screenshots/general-options-polling-and-notifications.png">Full size</a>.</sub></p>
+<p><a href="../assets/screenshots/en/general-options-polling-and-notifications.png"><img src="../assets/screenshots/en/general-options-polling-and-notifications.png" width="340" alt="General options dialog: poll interval 30 s, hardware counter interval 5 s, input notifications Keep Quido settings"></a><br>
+<sub>The <em>General</em> dialog with the defaults. <a href="../assets/screenshots/en/general-options-polling-and-notifications.png">Full size</a>.</sub></p>
 
 * **Poll interval** (default 30 s, whole seconds 5–300): a full read of inputs, outputs and temperature.
 * **Hardware counter interval** (default 5 s, whole seconds 1–60): reads only the hardware counters of configured counter inputs, and nothing at all when there is none.

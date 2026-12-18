@@ -27,20 +27,20 @@ Integrace ve výchozím stavu nastavení zařízení jen čte. V Quidu (Spinel T
 
 1. Nastavte síťový režim **TCP server** a poznamenejte si lokální **datový TCP port** (ne port webu ani Modbusu).
 2. **Notifikace změn** (jednovstupové `0x15` a/nebo celovstupové `0x10`) jsou potřeba pro okamžité vstupy a gesta tlačítek. Zvolte jednu ze dvou cest:
-   * **Keep Quido settings (výchozí).** Notifikace zapnete sami v zařízení. Integrace je jen *čte*.
-   * **Manage notifications automatically (výslovné přihlášení).** Běžící integrace smí notifikace zapnout a nastavit masku. Týká se to všech vstupů zařízení (device-wide), může to ovlivnit jiné klienty téhož Quida a krátce přerušit události vstupů; přečtená konfigurace není důkazem, že notifikace dorazí do Home Assistantu, a selhání či nejistý výsledek se hlásí, neopakuje se naslepo ani se nevrací zpět. Volba sama o sobě nemění filtry, síť ani názvy a je oddělená od ovládání výstupů a správy hrany čítačů. Přepnutí zpět na Keep Quido settings i odebrání integrace ponechají konfiguraci zařízení tak, jak právě je, a žádnou dřívější konfiguraci neobnoví.
-   Bez notifikací integrace jen dotazuje (výchozí 30 s), zobrazí upozornění v *Repairs* a **gesto tlačítka nemůže vzniknout**.
-3. **Pulzní čítače:** nastavte v zařízení režim čítače (hrany) a vstupní filtr. Ve výchozím stavu integrace jen čte režim čítače; vstupní filtr se nečte, nezobrazuje ani nespravuje. Samotná volba profilu čítače nikdy nezapisuje. Jen zvlášť potvrzená správa hrany jednoho vstupu (*Manage the counter edge*) smí po čerstvém čtení `0x6B` odeslat jeden zápis `0x6A`, když se režim liší; to může hardwarový čítač vynulovat, ovlivní jiné spotřebitele a impulzy v nejistém okně nelze obnovit (Home Assistant si ponechá součty a začne novou základní hodnotu). Viz [counters.md](counters.md).
+   * **Ponechat nastavení Quida (výchozí).** Notifikace zapnete sami v zařízení. Integrace je jen *čte*.
+   * **Spravovat notifikace automaticky (výslovné přihlášení).** Běžící integrace smí notifikace zapnout a nastavit masku. Týká se to všech vstupů zařízení (device-wide), může to ovlivnit jiné klienty téhož Quida a krátce přerušit události vstupů; přečtená konfigurace není důkazem, že notifikace dorazí do Home Assistantu, a selhání či nejistý výsledek se hlásí, neopakuje se naslepo ani se nevrací zpět. Volba sama o sobě nemění filtry, síť ani názvy a je oddělená od ovládání výstupů a správy hrany čítačů. Přepnutí zpět na Ponechat nastavení Quida i odebrání integrace ponechají konfiguraci zařízení tak, jak právě je, a žádnou dřívější konfiguraci neobnoví.
+   Bez notifikací integrace jen dotazuje (výchozí 30 s), zobrazí upozornění v *Opravách* a **gesto tlačítka nemůže vzniknout**.
+3. **Pulzní čítače:** nastavte v zařízení režim čítače (hrany) a vstupní filtr. Ve výchozím stavu integrace jen čte režim čítače; vstupní filtr se nečte, nezobrazuje ani nespravuje. Samotná volba profilu čítače nikdy nezapisuje. Jen zvlášť potvrzená správa hrany jednoho vstupu (*Spravovat hranu čítače*) smí po čerstvém čtení `0x6B` odeslat jeden zápis `0x6A`, když se režim liší; to může hardwarový čítač vynulovat, ovlivní jiné spotřebitele a impulzy v nejistém okně nelze obnovit (Home Assistant si ponechá součty a začne novou základní hodnotu). Viz [counters.md](counters.md).
 
 ## 3. Instalace integrace
 
 ### Marketplace / HACS (vlastní repozitář)
 
-1. V Home Assistantu otevřete **Marketplace** (HACS) a použijte *Add from link* (vlastní repozitář).
-2. Zadejte `https://github.com/PavelPawlowski/ha-quido-spinel` a zvolte kategorii **Integration**.
+1. V Home Assistantu otevřete Marketplace (HACS) a přidejte vlastní repozitář z odkazu na GitHub.
+2. Zadejte `https://github.com/PavelPawlowski/ha-quido-spinel` a zvolte typ **integrace**.
 3. Nainstalujte (stáhněte) *Quido ETH (Spinel TCP)* a případně restartujte Home Assistant.
 
-Názvy nabídek se mezi verzemi Home Assistantu a HACS liší.
+Přesné názvy nabídek se mezi verzemi Home Assistantu a HACS liší; české názvy položek HACS zde proto neuvádíme (nebyly ověřeny). Jen pro Marketplace zabudovaný do Home Assistantu je v českém překladu rozhraní Home Assistantu (frontend 20261125.6) položka *Přidat z odkazu*, typ *Integrace* a tlačítko *Nainstalovat*; u HACS se mohou lišit.
 
 ### Ruční zkopírování
 
@@ -48,20 +48,20 @@ Zkopírujte složku `custom_components/quido_spinel` tohoto repozitáře do `<co
 
 ## 4. Přidání zařízení
 
-*Settings → Devices & services → Add integration → Quido ETH (Spinel TCP)*, zadejte adresu a datový TCP port.
+*Nastavení → Zařízení a služby → Přidat integraci → Quido ETH (Spinel TCP)*, zadejte adresu a datový TCP port.
 
-<p><a href="../assets/screenshots/add-quido-eth-device.png"><img src="../assets/screenshots/add-quido-eth-device.png" width="420" alt="Dialog Add Quido ETH: prázdné pole Host or IP address a TCP data port 10001"></a><br>
-<sub>Dialog <em>Add Quido ETH</em>. Port 10001 je výchozí; použijte datový port nastavený v Quidu. <a href="../assets/screenshots/add-quido-eth-device.png">V plné velikosti</a>.</sub></p>
+<p><a href="../assets/screenshots/cs/add-quido-eth-device.png"><img src="../assets/screenshots/cs/add-quido-eth-device.png" width="420" alt="Dialog Přidat Quido ETH: prázdné pole Hostitel nebo IP adresa a Datový TCP port 10001"></a><br>
+<sub>Dialog <em>Přidat Quido ETH</em>. Port 10001 je výchozí; použijte datový port nastavený v Quidu. <a href="../assets/screenshots/cs/add-quido-eth-device.png">V plné velikosti</a>.</sub></p>
 
-Kontrola připojení se připojí jen na tuto adresu, přečte výrobní údaje, počty vstupů/výstupů a název/verzi a nic nezapisuje; stav notifikací nečte. Následuje potvrzení modelu a počtů a vaše volba notifikací; poté se záznam vytvoří a běžící záznam použije zvolená pravidla (Keep nebo Automatic u notifikací, hrana čítače u vstupu, výstupy). Adresu lze později změnit přes *Reconfigure* u záznamu (jen u téhož fyzického kusu); vyměněný kus použije [průvodce výměnou](replacement.md).
+Kontrola připojení se připojí jen na tuto adresu, přečte výrobní údaje, počty vstupů/výstupů a název/verzi a nic nezapisuje; stav notifikací nečte. Následuje potvrzení modelu a počtů a vaše volba notifikací; poté se záznam vytvoří a běžící záznam použije zvolená pravidla (*Ponechat nastavení Quida* nebo *Spravovat notifikace automaticky* u notifikací, hrana čítače u vstupu, výstupy). Adresu lze později změnit přes *Přenastavit* u záznamu (jen u téhož fyzického kusu); vyměněný kus použije [průvodce výměnou](replacement.md).
 
 Dále nastavte profil každého vstupu a typ každého výstupu v [inputs-outputs.md](inputs-outputs.md).
 
 ## 5. Aktualizace, návrat na starší verzi, odebrání
 
 * **Aktualizace:** přes Marketplace (HACS) nebo nahrazením složky a restartem. Uložené cíle a součty čítačů zůstanou. Předem si zálohujte konfiguraci; nic v tomto repozitáři se vašeho konfiguračního adresáře nedotýká.
-* **Návrat na starší verzi:** starší verze, která narazí na novější schéma úložiště, nechá úložiště nedotčené a jen pro čtení s položkou v *Repairs*; nainstalujte znovu novější verzi. Návrat na verzi, která ještě ukládala stráže pulzů, může po restartu hlásit *Pulse on output N needs confirmation* (viz [recovery.md](recovery.md)).
-* **Odebrání záznamu** (Devices & services → Delete): smaže uložené cíle, případná zbytková data stráže pulzu, účetní knihy čítačů a metadata názvů tohoto zařízení; nic neposílá do Quida a nikdy nepřepne výstup.
+* **Návrat na starší verzi:** starší verze, která narazí na novější schéma úložiště, nechá úložiště nedotčené a jen pro čtení s položkou v *Opravách*; nainstalujte znovu novější verzi. Návrat na verzi, která ještě ukládala stráže pulzů, může po restartu hlásit *Pulz na výstupu N vyžaduje potvrzení* (viz [recovery.md](recovery.md)).
+* **Odebrání záznamu** (Nastavení → Zařízení a služby → Quido → Smazat): smaže uložené cíle, případná zbytková data stráže pulzu, účetní knihy čítačů a metadata názvů tohoto zařízení; nic neposílá do Quida a nikdy nepřepne výstup.
 * **Odinstalace samotného kódu:** záznamy ani uložená data nemaže (záznam se pak nenačte). **Reload/restart:** ponechá uložené cíle, účetní knihy čítačů a metadata názvů, ale **zapomene stav pulzů uchovávaný v paměti** (čekající či neověřené pulzy a jejich historii); neříká to nic o skutečném časovači v zařízení ani o fyzickém stavu zátěže, takže po restartu během pulzu zkontrolujte zařízení.
 
 Potíže? Viz [troubleshooting.md](troubleshooting.md).

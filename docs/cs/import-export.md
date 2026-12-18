@@ -12,7 +12,7 @@ instalaci Home Assistantu ani běh této funkce na hardwaru není zaznamenán sa
 
 ## Kde to je a co UI skutečně nabízí
 
-*Nastavení → Zařízení a služby → Quido → Konfigurovat* má dvě nové položky menu.
+*Nastavení → Zařízení a služby → Quido → Nastavit* má dvě nové položky menu.
 
 - **Export konfigurace kanálů (YAML)** ukáže YAML v textovém poli. Options flow Home Assistantu neumí nabídnout stažení souboru, takže tu
   **není tlačítko ke stažení**: označte text, zkopírujte jej, vložte do editoru a uložte jako soubor `.yaml`.
@@ -22,10 +22,10 @@ instalaci Home Assistantu ani běh této funkce na hardwaru není zaznamenán sa
 
 Import je vždy: **ověření celého dokumentu → náhled → výslovné potvrzení → provedení → jeden reload**. Před potvrzením se nic nezapíše.
 
-<p><a href="../assets/screenshots/export-channel-configuration-yaml.png"><img src="../assets/screenshots/export-channel-configuration-yaml.png" width="340" alt="Dialog Export channel configuration (anglické rozhraní) s textem YAML: format_version 1 a vstup Power Meter"></a>
-<a href="../assets/screenshots/import-channel-configuration-yaml.png"><img src="../assets/screenshots/import-channel-configuration-yaml.png" width="340" alt="Dialog Import channel configuration (anglické rozhraní) s prázdným polem pro YAML a oblastí pro nahrání souboru"></a><br>
-<sub>Vlevo: dialog <em>Export channel configuration</em> (text YAML je v poli; „Power Meter“ je obecný příklad názvu). Vpravo: dialog <em>Import channel configuration</em> s polem pro vložení a oblastí
-pro nahrání souboru. Snímky jsou z anglického rozhraní. <a href="../assets/screenshots/export-channel-configuration-yaml.png">Export v plné velikosti</a> · <a href="../assets/screenshots/import-channel-configuration-yaml.png">Import v plné velikosti</a>.</sub></p>
+<p><a href="../assets/screenshots/cs/export-channel-configuration-yaml.png"><img src="../assets/screenshots/cs/export-channel-configuration-yaml.png" width="340" alt="Dialog Export konfigurace kanálů s textem YAML: format_version 1 a vstup Elektroměr"></a>
+<a href="../assets/screenshots/cs/import-channel-configuration-yaml.png"><img src="../assets/screenshots/cs/import-channel-configuration-yaml.png" width="340" alt="Dialog Import konfigurace kanálů s prázdným polem Text YAML a oblastí pro nahrání souboru YAML"></a><br>
+<sub>Vlevo: dialog <em>Export konfigurace kanálů</em> (text YAML je v poli; „Elektroměr“ je obecný příklad názvu). Vpravo: dialog <em>Import konfigurace kanálů</em> s polem pro vložení a oblastí
+pro nahrání souboru. Snímky jsou z českého rozhraní; komentáře v exportovaném YAML a odkaz na dokumentaci v textu dialogu Import (zde starší znění `docs/import-export.cs.md`) jsou tak, jak je integrace vypsala. <a href="../assets/screenshots/cs/export-channel-configuration-yaml.png">Export v plné velikosti</a> · <a href="../assets/screenshots/cs/import-channel-configuration-yaml.png">Import v plné velikosti</a>.</sub></p>
 
 Související návody: [configuration.md](configuration.md) · [rozcestník](index.md).
 

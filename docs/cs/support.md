@@ -23,7 +23,7 @@ Tři různé úrovně — nikdy je nemíchejte:
 | Zápisy hrany čítače `0x6A` (přihlášení u vstupu, `managed`) | ano (tabulky CZ 2020 + označený příklad čtení; tabulky 2023 souhlasí, popisky 2023 jsou obrácené) | ano (věrný simulátor včetně resetu při zápisu) | souhrnné hlášení vlastníka; bez samostatného záznamu jednotlivého zápisu; chování firmware při resetu se netvrdí |
 | Gesta: krok držení T (nově 100–10000 ms, výchozí 250), mezera multiklik (nově 100–1000 ms, výchozí 200), N úrovní (společné N, výchozí 4), souběžné kanály | softwarové rozpoznávání, ne funkce manuálu | logika na falešných hodinách; živá cesta na loopbacku | souhrnné hlášení vlastníka; bez samostatného záznamu, žádná časování se netvrdí |
 | Běh Home Assistantu 2026.12.0 (podřízená zařízení, Event API, nativní spouštěče/podmínka tlačítka) | ano (zdroj vydání) | **ano, celá sada na 2026.12.0** (dřívější vydání 2026.11.x se nepodporují) | nelze použít |
-| Chování senzorů čítače v Energy dashboardu | — | jen metadata | souhrnné hlášení vlastníka; bez samostatného záznamu |
+| Chování senzorů čítače v panelu *Energie* | — | jen metadata | souhrnné hlášení vlastníka; bez samostatného záznamu |
 | Instalace přes Marketplace/HACS jako vlastní repozitář (aktualizace, odebrání a opětovné přidání nemají samostatný záznam; výchozí katalog HACS není součástí tvrzení) | — | offline nelze spustit | souhrnné hlášení vlastníka; hlášena úspěšná instalace, záznam po krocích se nevede |
 | `hassfest` | — | kontrola GitHub Actions na `main` (commit `972aa0a`, Home Assistant 2026.12.0): úspěch | nelze použít |
 | Validátor HACS | — | kontrola GitHub Actions na `main` (commit `972aa0a`, veřejný repozitář): úspěch | nelze použít |

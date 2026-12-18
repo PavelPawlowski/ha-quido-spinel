@@ -335,7 +335,7 @@ def test_czech_gesture_page_forgets_an_unfinished_press_not_a_finished_one():
 
 def test_czech_install_page_says_both_actions_keep_the_configuration_and_restore_nothing():
     cs = _doc(ROOT / "docs" / "cs" / "installation.md")
-    m = re.search(r"Manage notifications automatically.*", cs)
+    m = re.search(r"Spravovat notifikace automaticky \(výslovné.*", cs)
     assert m and "ponechají" in m.group(0) and "neobnoví" in m.group(0)
     assert "Přepnutí zpět ani" not in cs  # the ambiguous singular negation
 
@@ -382,3 +382,112 @@ def test_architecture_states_the_notification_repairs_outcome_and_matches_the_fl
     assert "read-only" in sec
     flow = _doc(PKG / "repairs.py")
     assert '"still_failing"' in flow and "async_create_entry" in flow
+
+
+# ---- Czech localized screenshots and Czech Home Assistant / integration terminology ----
+CS_PAGES = sorted((ROOT / "docs" / "cs").glob("*.md")) + [ROOT / "README.cs.md"]
+
+
+def _cs_corpus() -> str:
+    return "\n".join(_doc(p) for p in CS_PAGES)
+
+
+def test_czech_pages_use_the_verified_czech_home_assistant_navigation():
+    """Labels checked against the official Home Assistant frontend cs translation (see the restructure evidence)."""
+    corpus = _cs_corpus()
+    for path in ("Nastavení → Zařízení a služby → Přidat integraci → Quido ETH (Spinel TCP)",
+                 "Nastavení → Zařízení a služby → Quido → Nastavit",
+                 "Nastavení → Systém → Opravy",
+                 "Nastavení → Entity → Zobrazit jako",
+                 "Stáhnout diagnostická data"):
+        assert path in corpus, path
+    assert "Nastavení → Zařízení a služby → Přidat integraci" in _doc(ROOT / "README.cs.md")
+    for english in ("Settings →", "Devices & services", "Add integration", "Download diagnostics", "Show as", "→ Configure"):
+        assert english not in corpus, english
+
+
+def test_czech_pages_use_the_czech_labels_of_the_integration_translation_file():
+    cs = json.loads(_doc(PKG / "translations" / "cs.json"))
+    corpus = _cs_corpus()
+    labels = [cs["options"]["step"]["init"]["title"],
+              cs["options"]["step"]["init"]["menu_options"]["input_pick"],
+              cs["options"]["step"]["init"]["menu_options"]["output_pick"],
+              cs["selector"]["notification_management"]["options"]["preserve"],
+              cs["selector"]["notification_management"]["options"]["automatic"],
+              cs["selector"]["counter_management"]["options"]["managed"],
+              cs["selector"]["input_profile"]["options"]["gestures"],
+              cs["issues"]["poll_only"]["title"],
+              cs["issues"]["identity_mismatch"]["title"],
+              cs["options"]["step"]["general"]["data"]["counter_poll_interval"]]
+    for label in labels:
+        assert label in corpus, label
+    en = json.loads(_doc(PKG / "translations" / "en.json"))
+    for english in (en["options"]["step"]["init"]["title"], en["selector"]["notification_management"]["options"]["preserve"],
+                    en["selector"]["input_profile"]["options"]["gestures"], en["issues"]["poll_only"]["title"]):
+        assert f"*{english}*" not in corpus, english  # an English UI label as an italic/bold name in a Czech page
+
+
+def test_screenshots_are_per_language_with_matching_subjects_and_pages_use_their_own_language():
+    shots = ROOT / "docs" / "assets" / "screenshots"
+    en, cs = sorted(p.name for p in (shots / "en").glob("*.png")), sorted(p.name for p in (shots / "cs").glob("*.png"))
+    assert len(en) == 13 and en == cs
+    assert not list(shots.glob("*.png"))
+    for name in en:
+        assert (shots / "en" / name).read_bytes() != (shots / "cs" / name).read_bytes(), name
+    for p in sorted((ROOT / "docs" / "en").glob("*.md")) + [ROOT / "README.md"]:
+        if p.name != "index.md":  # the index pages explain where both language sets live
+            assert "assets/screenshots/cs/" not in _doc(p), p.name
+    for p in CS_PAGES:
+        if p.name != "index.md":
+            assert "assets/screenshots/en/" not in _doc(p), p.name
+    used = lambda d, lang: sorted(set(re.findall(rf"assets/screenshots/{lang}/([\w.-]+\.png)", "\n".join(_doc(p) for p in d))))
+    assert used(sorted((ROOT / "docs" / "en").glob("*.md")), "en") == en
+    assert used(sorted((ROOT / "docs" / "cs").glob("*.md")), "cs") == cs
+
+
+def test_czech_option_labels_menu_and_error_texts_come_from_the_czech_translation_file():
+    cs = json.loads(_doc(PKG / "translations" / "cs.json"))
+    en = json.loads(_doc(PKG / "translations" / "en.json"))
+    corpus = _cs_corpus()
+    menu = cs["options"]["step"]["init"]["menu_options"]
+    for key in ("general", "input_pick", "output_pick", "counter_action_pick", "export_yaml", "import_yaml", "replace_device"):
+        assert menu[key] in corpus, key
+        assert en["options"]["step"]["init"]["menu_options"][key] not in corpus, key
+    for sel in ("notification_management", "counter_management", "unit_kind", "counter_edge", "output_authority", "pulse_mode",
+                "counter_action"):
+        if sel in cs["selector"]:
+            for key, label in cs["selector"][sel]["options"].items():
+                english = en["selector"][sel]["options"][key]
+                if english != label:
+                    assert f"*{english}*" not in corpus, (sel, key, english)
+    for english in ("Energy dashboard", "Keep the Quido settings", "both edges"):
+        assert english not in corpus, english
+    for key in ("unsupported_model", "identity_text_unavailable", "cannot_connect"):
+        prefix = cs["config"]["error"][key].split("…")[0][:40]
+        assert prefix in corpus, key
+
+
+def test_czech_install_page_does_not_claim_unverified_czech_hacs_labels():
+    page = _doc(ROOT / "docs" / "cs" / "installation.md")
+    assert "nebyly ověřeny" in page
+    assert "vlastní repozitář" in page
+
+
+def test_czech_pages_present_gesture_format_and_pulse_mode_choices_with_the_full_cs_json_labels():
+    cs = json.loads(_doc(PKG / "translations" / "cs.json"))["selector"]
+    corpus = _cs_corpus()
+    for sel in ("gesture_format", "pulse_mode"):
+        for key, label in cs[sel]["options"].items():
+            assert label in corpus, (sel, key)
+    # no short-form choice labels
+    for short in ("*Quido* nebo *Home Assistant*", "**Čekat**", "**Restartovat**", "pulzu *Čekat*", "pulzu *Restartovat*"):
+        assert short not in corpus, short
+    # the full pulse labels are present where the modes are introduced and in the troubleshooting row
+    assert cs["pulse_mode"]["options"]["wait"] in _doc(ROOT / "docs" / "cs" / "troubleshooting.md")
+    assert cs["pulse_mode"]["options"]["restart"] in _doc(ROOT / "docs" / "cs" / "recovery.md")
+    # output types in the index use plain Czech names, not the English machine tokens
+    index = _doc(ROOT / "docs" / "cs" / "index.md")
+    for token in ("switch/light", "fan/siren", "pulse button"):
+        assert token not in index, token
+    names = cs["output_type"]["options"]
+    assert names["button"].lower() in index

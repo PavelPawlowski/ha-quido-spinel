@@ -69,8 +69,8 @@ Copy the folder `custom_components/quido_spinel` of this repository to `<config>
 
 *Settings → Devices & services → Add integration → Quido ETH (Spinel TCP)*, enter the host and the data TCP port.
 
-<p><a href="../assets/screenshots/add-quido-eth-device.png"><img src="../assets/screenshots/add-quido-eth-device.png" width="420" alt="Add Quido ETH dialog: empty host or IP address field and TCP data port 10001"></a><br>
-<sub>The <em>Add Quido ETH</em> dialog. Port 10001 is the default; use the data port you set in the Quido. <a href="../assets/screenshots/add-quido-eth-device.png">Full size</a>.</sub></p>
+<p><a href="../assets/screenshots/en/add-quido-eth-device.png"><img src="../assets/screenshots/en/add-quido-eth-device.png" width="420" alt="Add Quido ETH dialog: empty host or IP address field and TCP data port 10001"></a><br>
+<sub>The <em>Add Quido ETH</em> dialog. Port 10001 is the default; use the data port you set in the Quido. <a href="../assets/screenshots/en/add-quido-eth-device.png">Full size</a>.</sub></p>
 
 The connection check connects to that address only, reads the manufacturing data, the input/output counts and the name/version, and writes nothing; it
 does not read the notification status. It is followed by a confirmation of model and counts and your notification choice; the entry is then created and the

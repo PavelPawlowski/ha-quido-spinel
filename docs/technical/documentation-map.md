@@ -8,7 +8,7 @@ Record of the documentation restructuring on the pull-request branch (base: `mai
 | --- | --- | --- |
 | Overview and quick start | `README.md`, `README.cs.md` | English, Czech |
 | User guides (install, configure, inputs/outputs, counters, gestures, YAML, replacement, troubleshooting, repairs, support, warnings, index) | `docs/en/*.md`, `docs/cs/*.md` with identical file names | English, Czech (full parity) |
-| Shared screenshots (13 approved PNG) | `docs/assets/screenshots/` | shared |
+| Screenshots (13 PNG per language, same file names) | `docs/assets/screenshots/en/` (English interface, the previously approved bytes), `docs/assets/screenshots/cs/` (Czech interface, new) | per language |
 | Shared examples | `docs/examples/` | shared |
 | Technical documents (architecture, protocol, metering reference, traceability, contributing, this map) | `docs/technical/` | English only; **not** translated to Czech |
 | Pointer stub for old code comments | `docs/design.md` | — |

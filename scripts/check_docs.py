@@ -7,14 +7,17 @@ What it checks (README*.md and docs/**/*.md, text inside fenced code blocks is i
   * every relative target of a Markdown link ``[t](x)``, a Markdown image ``![alt](x)`` and an HTML ``href``/``src`` exists;
   * every ``#fragment`` pointing into a Markdown file matches a heading under an approximation of GitHub's slug rules;
   * every image (Markdown or HTML) has non-empty alt text; every HTML ``<img>`` of a screenshot has a ``width``;
-  * every screenshot image (under docs/assets/screenshots) is a clickable preview: it sits inside a link whose target is the
+  * every screenshot image (under docs/assets/screenshots/en or /cs) is a clickable preview: it sits inside a link whose target is the
     same image file (HTML ``<a href><img>`` or Markdown ``[![alt](img)](img)``); this is judged for EACH occurrence
     separately, so a linked instance never excuses an unlinked duplicate;
-  * every PNG in docs/assets/screenshots passes these narrow structural checks only: PNG signature, chunk CRCs, IHDR/IEND present,
+  * an English page (README.md, docs/en) may only use screenshots from en/ and a Czech page (README.cs.md, docs/cs) only from cs/;
+    pages outside both (docs/index.md, docs/technical) must name en/ or cs/ explicitly; a PNG outside en/ or cs/ is an error;
+  * every PNG in docs/assets/screenshots/{en,cs} passes these narrow structural checks only: PNG signature, chunk CRCs, IHDR/IEND present,
     8-bit RGBA non-interlaced, zlib stream decompresses to height * (1 + 4 * width) bytes; it is also referenced by at least one document.
     This is NOT a full PNG decoder (for example scanline filter bytes are not validated);
   * EN/CS parity of the user guides: docs/en and docs/cs contain the same file names; every page has a language-switch link to its
-    counterpart and the counterpart links back; the same screenshots (by file name, with multiplicity) appear on both pages; the
+    counterpart and the counterpart links back; the same screenshots (by file name, with multiplicity) appear on both pages; screenshots/en and screenshots/cs have
+    the same 13 file names and no Czech file is byte-identical to its English counterpart; the
     number of headings of each level is equal (`--no-structure` skips only that last comparison);
   * no RFC 1918 address, absolute home/mount path or NAS-share name appears in the documents.
 
@@ -157,6 +160,21 @@ def check(root: pathlib.Path) -> tuple[list[str], int, int]:
     def is_shot(dest: pathlib.Path | None) -> bool:
         return dest is not None and shot_dir in dest.parents
 
+    def doc_lang(rel: pathlib.Path) -> str | None:
+        """Language of a user page: README.md and docs/en are English, README.cs.md and docs/cs are Czech; others are neutral."""
+        if rel.parts[:2] == ("docs", "en") or rel.as_posix() == "README.md":
+            return "en"
+        if rel.parts[:2] == ("docs", "cs") or rel.as_posix() == "README.cs.md":
+            return "cs"
+        return None
+
+    def check_lang(rel: pathlib.Path, dest: pathlib.Path, ref: str) -> None:
+        shot_lang = dest.relative_to(shot_dir).parts[0] if dest.parent != shot_dir else None
+        if shot_lang not in ("en", "cs"):
+            problems.append(f"{rel}: screenshot outside a language directory (en/ or cs/): {ref}")
+        elif doc_lang(rel) not in (None, shot_lang):
+            problems.append(f"{rel}: uses a {shot_lang} screenshot in a {doc_lang(rel)} page: {ref}")
+
     for doc in docs:
         text = doc.read_text(encoding="utf-8")
         rel = doc.relative_to(root)
@@ -171,6 +189,7 @@ def check(root: pathlib.Path) -> tuple[list[str], int, int]:
             if not img["alt"]:
                 problems.append(f"{rel}: <img> without alt text: {img['src']}")
             if is_shot(dest):
+                check_lang(rel, dest, img["src"])
                 if not img["width"] or not str(img["width"]).isdigit():
                     problems.append(f"{rel}: screenshot <img> without numeric width: {img['src']}")
                 if not any(resolve(doc, h) == dest for h in img["links"] if not EXTERNAL.match(h)):
@@ -182,24 +201,28 @@ def check(root: pathlib.Path) -> tuple[list[str], int, int]:
                 problems.append(f"{rel}: Markdown image without alt text: {src}")
             dest = resolve(doc, src) if not EXTERNAL.match(src) else None
             if is_shot(dest):
+                check_lang(rel, dest, src)
                 wrapped = body[: m.start()].endswith("[") and re.match(r"\]\(([^)\s]+)\)", body[m.end() :])
                 if not (wrapped and resolve(doc, wrapped.group(1)) == dest):
                     problems.append(f"{rel}: screenshot preview is not linked to its full-size image: {src}")
         for m in PRIVATE.finditer(text):
             problems.append(f"{rel}: private-looking value {m.group(0)!r}")
 
-    shots = sorted(shot_dir.glob("*")) if shot_dir.is_dir() else []
+    shots = sorted(f for f in shot_dir.rglob("*") if f.is_file()) if shot_dir.is_dir() else []
     if not shots:
         problems.append("no screenshots found")
     for f in shots:
+        label = f.relative_to(shot_dir).as_posix()
         if f.suffix != ".png":
-            problems.append(f"{f.name}: non-PNG file in the screenshots directory")
+            problems.append(f"{label}: non-PNG file in the screenshots directory")
             continue
+        if f.parent.name not in ("en", "cs") or f.parent.parent != shot_dir:
+            problems.append(f"{label}: PNG outside docs/assets/screenshots/en or cs")
         bad = validate_png(f)
         if bad:
-            problems.append(f"{f.name}: {bad}")
+            problems.append(f"{label}: {bad}")
         if f.resolve() not in referenced:
-            problems.append(f"{f.name}: not referenced by any document")
+            problems.append(f"{label}: not referenced by any document")
     return problems, len(docs), len([f for f in shots if f.suffix == ".png"])
 
 
@@ -214,7 +237,17 @@ def parity(root: pathlib.Path, structure: bool = True) -> list[str]:
         out.append(f"docs/cs/{n}: missing (exists in docs/en)")
     for n in sorted(names_cs - names_en):
         out.append(f"docs/en/{n}: missing (exists in docs/cs)")
-    shot = re.compile(r"assets/screenshots/([\w.-]+\.png)")
+    shot = re.compile(r"assets/screenshots/(?:en|cs)/([\w.-]+\.png)")
+    shots_dir = root / "docs" / "assets" / "screenshots"
+    in_en = {p.name for p in (shots_dir / "en").glob("*.png")}
+    in_cs = {p.name for p in (shots_dir / "cs").glob("*.png")}
+    for n in sorted(in_en - in_cs):
+        out.append(f"screenshots/cs/{n}: missing (exists in screenshots/en)")
+    for n in sorted(in_cs - in_en):
+        out.append(f"screenshots/en/{n}: missing (exists in screenshots/cs)")
+    for n in sorted(in_en & in_cs):
+        if (shots_dir / "en" / n).read_bytes() == (shots_dir / "cs" / n).read_bytes():
+            out.append(f"screenshots/cs/{n}: byte-identical to the English image (not localized)")
     for n in sorted(names_en & names_cs):
         a, b = (en / n).read_text(encoding="utf-8"), (cs / n).read_text(encoding="utf-8")
         if f"../cs/{n}" not in a:

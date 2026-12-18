@@ -33,5 +33,5 @@ Canonical documentation of **Quido ETH (Spinel TCP)** for Home Assistant. These 
 
 ## Screenshots
 
-The screenshots in the guides are cropped Home Assistant dialogs of the integration, stored once in [../assets/screenshots/](../assets/screenshots/) and shared by both languages. Each is embedded as a small preview that links to the full-size
+The screenshots in the guides are cropped Home Assistant dialogs of the integration, stored in [../assets/screenshots/en/](../assets/screenshots/en/) (English interface; the Czech guides use the same file names from [../assets/screenshots/cs/](../assets/screenshots/cs/), taken in the Czech interface). Each is embedded as a small preview that links to the full-size
 image. They contain no addresses (the one host value is covered by a grey bar), serial numbers or personal data. Two counter dialogs are scrolled captures of one dialog and are labelled *Part 1 of 2* and *Part 2 of 2*. The dialogs are shown with the English interface labels.

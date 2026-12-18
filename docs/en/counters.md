@@ -16,13 +16,13 @@ This is **not a billing meter**: it is a Home Assistant view of a polled hardwar
 
 ## Counter dialog
 
-<p><a href="../assets/screenshots/input-28-pulse-counter-sensors-and-conversion.png"><img src="../assets/screenshots/input-28-pulse-counter-sensors-and-conversion.png" width="340" alt="Input 28 pulse counter dialog, top part: sensors chips, converted quantity Energy kWh, pulses per kWh 1000, maximum edge rate 50, rate calculation window 60 s"></a><br>
+<p><a href="../assets/screenshots/en/input-28-pulse-counter-sensors-and-conversion.png"><img src="../assets/screenshots/en/input-28-pulse-counter-sensors-and-conversion.png" width="340" alt="Input 28 pulse counter dialog, top part: sensors chips, converted quantity Energy kWh, pulses per kWh 1000, maximum edge rate 50, rate calculation window 60 s"></a><br>
 <sub><strong>Part 1 of 2 — top of the dialog.</strong> Sensors, conversion, maximum edge rate and the rate calculation window. The help text under the window field is cut off at the
-bottom edge of this capture; it continues in part 2. <a href="../assets/screenshots/input-28-pulse-counter-sensors-and-conversion.png">Full size</a>.</sub></p>
+bottom edge of this capture; it continues in part 2. <a href="../assets/screenshots/en/input-28-pulse-counter-sensors-and-conversion.png">Full size</a>.</sub></p>
 
-<p><a href="../assets/screenshots/input-28-pulse-counter-edge-mode-scrolled.png"><img src="../assets/screenshots/input-28-pulse-counter-edge-mode-scrolled.png" width="340" alt="Input 28 pulse counter dialog scrolled to the bottom: full rate window help text, confirm change of coefficient or unit switch, counter edge mode Keep the Quido counter mode"></a><br>
+<p><a href="../assets/screenshots/en/input-28-pulse-counter-edge-mode-scrolled.png"><img src="../assets/screenshots/en/input-28-pulse-counter-edge-mode-scrolled.png" width="340" alt="Input 28 pulse counter dialog scrolled to the bottom: full rate window help text, confirm change of coefficient or unit switch, counter edge mode Keep the Quido counter mode"></a><br>
 <sub><strong>Part 2 of 2 — the same dialog scrolled to the bottom</strong> (the dialog was scrolled while capturing; <em>Maximum edge rate</em> and <em>Rate calculation window</em> appear again). It
-shows the complete window help text, the confirmation switch for a coefficient/unit change and the counter edge mode. <a href="../assets/screenshots/input-28-pulse-counter-edge-mode-scrolled.png">Full size</a>.</sub></p>
+shows the complete window help text, the confirmation switch for a coefficient/unit change and the counter edge mode. <a href="../assets/screenshots/en/input-28-pulse-counter-edge-mode-scrolled.png">Full size</a>.</sub></p>
 
 **Sensors** (choose in the dialog; default *Total pulses*): *Raw hardware counter*, *Total pulses*, *Pulses since last read*, *Pulse rate*, and — only with a unit and coefficient —
 *Energy / volume* (kWh or m³) and *Power / flow rate* (W or m³/h).
@@ -71,8 +71,8 @@ Low loads may also alternate between `1/W` and 0; that is quantisation, not a fa
 
 *Configure → Counter: offset / adjustment / reset* (counter-profile inputs only).
 
-<p><a href="../assets/screenshots/input-6-counter-action-initial-offset.png"><img src="../assets/screenshots/input-6-counter-action-initial-offset.png" width="340" alt="Input 6 counter action dialog: action Initial offset once, reading in kWh or m3 field empty, I confirm this change switch off"></a><br>
-<sub>Counter action of input 6 (<em>Initial offset</em>). Nothing is written to the Quido. <a href="../assets/screenshots/input-6-counter-action-initial-offset.png">Full size</a>.</sub></p>
+<p><a href="../assets/screenshots/en/input-6-counter-action-initial-offset.png"><img src="../assets/screenshots/en/input-6-counter-action-initial-offset.png" width="340" alt="Input 6 counter action dialog: action Initial offset once, reading in kWh or m3 field empty, I confirm this change switch off"></a><br>
+<sub>Counter action of input 6 (<em>Initial offset</em>). Nothing is written to the Quido. <a href="../assets/screenshots/en/input-6-counter-action-initial-offset.png">Full size</a>.</sub></p>
 
 | Action | Effect |
 | --- | --- |

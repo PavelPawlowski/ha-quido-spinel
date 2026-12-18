@@ -28,7 +28,7 @@ Jedna konfigurace = jedna TCP relace na fyzické Quido. Podrobnosti: [docs/cs/in
 
 ## Instalace
 
-**Marketplace / HACS (vlastní repozitář):** v Home Assistantu otevřete Marketplace (HACS), *Přidat z odkazu* → `https://github.com/PavelPawlowski/ha-quido-spinel` → kategorie *Integrace* → instalovat → případně restart.
+**Marketplace / HACS (vlastní repozitář):** v Home Assistantu otevřete Marketplace (HACS), přidejte vlastní repozitář z odkazu na GitHub → `https://github.com/PavelPawlowski/ha-quido-spinel` → typ integrace → nainstalovat → případně restart.
 Názvy nabídek se mezi verzemi Home Assistantu a HACS liší.
 
 **Ručně:** zkopírujte `custom_components/quido_spinel` do `config/custom_components/` a restartujte Home Assistant.
@@ -40,7 +40,7 @@ Názvy nabídek se mezi verzemi Home Assistantu a HACS liší.
 
 1. **Příprava Quida:** nastavte síťový režim **TCP server**, poznamenejte si lokální **datový TCP port** (ne port webu ani Modbusu), pro okamžité vstupy a gesta tlačítek zapněte *notifikace změn* a při použití čítačů nastavte v zařízení režim čítače. Zavřete jiné klienty Spinelu (např. Spinel Terminal): některý firmware přijímá jen jednu relaci.
 2. **Přidání zařízení:** *Nastavení → Zařízení a služby → Přidat integraci → Quido ETH (Spinel TCP)* → adresa a datový port. Kontrola připojení přečte výrobní údaje, počty vstupů/výstupů a název/verzi a nic nezapisuje.
-3. **Co který kanál je:** *Konfigurovat → Upravit vstup / Upravit výstup*: binární vstup, gesta tlačítka nebo pulzní čítač; přepínač, světlo, ventilátor, siréna, ventil nebo pulzní tlačítko.
+3. **Co který kanál je:** *Nastavit → Upravit vstup / Upravit výstup*: binární vstup, gesta tlačítka nebo pulzní čítač; přepínač, světlo, ventilátor, siréna, ventil nebo pulzní tlačítko.
 4. **Čítače:** zvolte senzory, jednotku a koeficient a okno výpočtu frekvence ([docs/cs/counters.md](docs/cs/counters.md)).
 5. **Mnoho kanálů:** nastavení kanálů exportujte/importujte jako YAML ([docs/cs/import-export.md](docs/cs/import-export.md)).
 

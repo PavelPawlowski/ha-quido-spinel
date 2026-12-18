@@ -18,8 +18,8 @@ nastane jednou v čase k×T, k ≤ N.
 
 | Hodnota | Význam |
 |---|---|
-| `quido` (výchozí, i když chybí nebo je neznámá) | typy `press`, `release`, `click_1 … click_N`, `hold_1 … hold_N` |
-| `home_assistant` | standardní typy událostí tlačítka Home Assistantu (níže) |
+| `quido`, v UI *Quido (press, release, click_N, hold_N)* (výchozí, i když chybí nebo je neznámá) | typy `press`, `release`, `click_1 … click_N`, `hold_1 … hold_N` |
+| `home_assistant`, v UI *Home Assistant (standardní události tlačítka)* | standardní typy událostí tlačítka Home Assistantu (níže) |
 
 V obou formátech je jedna hlavní event entita na tlačítkový vstup; unique id, entity id, název i zařízení se nemění.
 Entita nabízí jen typy událostí zvoleného formátu. Automatizace mají porovnávat typy uvedené níže nebo používat spouštěče zařízení. Atributy entity
@@ -27,11 +27,15 @@ odpovídají zvolenému formátu a mezeru neobsahují. Změna formátu entitu zn
 se zruší bez syntetické události.
 
 ### Formát Quido
+Volba v UI: *Quido (press, release, click_N, hold_N)*.
+
 `press` a `release` pro každou fyzickou hranu (i uvolnění dlouhého stisku, atributy `duration_ms`, `hold_level`);
 `click_k` právě jednou za dokončenou sérii (atribut `count`); `hold_k` jednou za úroveň (`level`). Na cestě k
 `click_3` se nevysílá `click_1` ani `click_2`.
 
 ### Formát Home Assistant
+Volba v UI: *Home Assistant (standardní události tlačítka)*.
+
 | Událost | Kdy | Atributy |
 |---|---|---|
 | `press_start` | každý fyzický stisk | |
@@ -90,7 +94,7 @@ Proto je formát událostí Home Assistant za běhu hlídán (strukturou i chov�
   zařízení touto kontrolou nepodmiňuje.
 Selže-li kterákoli kontrola, **event entita ve formátu Home Assistant** daného vstupu se okamžitě publikuje jako `unavailable`
 (dříve, než by se zastaralá událost mohla ukázat), nic se nedoručuje ani jí, ani spouštěčům zařízení a Oprava („Formát událostí
-Home Assistant je vypnutý“) říká, co dělat: zvolit u vstupu formát Quido nebo integraci aktualizovat. Nic se nevymýšlí (žádné
+Home Assistant je vypnutý“) říká, co dělat: zvolit u vstupu formát *Quido (press, release, click_N, hold_N)* nebo integraci aktualizovat. Nic se nevymýšlí (žádné
 `long_press_end`/`press_end`), nic se nemění v nastavení, výstupy, čítače ani ostatní vstupy to neovlivní a znovu ověří až nové
 načtení. Formát Quido tyto vnitřnosti pro nativní logiku držení nepotřebuje (standardní typy držení nedeklaruje); nevymazatelný
 zastaralý nedokončený stisk je tam jen kosmetický, proto se tento formát nehlídá (zapíše se varování).

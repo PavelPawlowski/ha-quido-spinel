@@ -8,16 +8,16 @@ Child devices keep their identity, area, name and labels when you change profile
 
 Open the settings with *Settings → Devices & services → Quido → Configure*.
 
-<p><a href="../assets/screenshots/quido-options-menu.png"><img src="../assets/screenshots/quido-options-menu.png" width="340" alt="Quido options menu listing General, Edit an input, Edit an output, Counter offset/adjustment/reset, Export, Import and Replace the Quido device"></a><br>
-<sub>The <em>Quido options</em> menu: <em>Edit an input</em> and <em>Edit an output</em> are the entries used in this guide. <a href="../assets/screenshots/quido-options-menu.png">Full size</a>.</sub></p>
+<p><a href="../assets/screenshots/en/quido-options-menu.png"><img src="../assets/screenshots/en/quido-options-menu.png" width="340" alt="Quido options menu listing General, Edit an input, Edit an output, Counter offset/adjustment/reset, Export, Import and Replace the Quido device"></a><br>
+<sub>The <em>Quido options</em> menu: <em>Edit an input</em> and <em>Edit an output</em> are the entries used in this guide. <a href="../assets/screenshots/en/quido-options-menu.png">Full size</a>.</sub></p>
 
 ## Inputs
 
 Choose the **profile** of an input under *Edit an input*: *Binary input*, *Button gestures* or *Pulse counter*. *Invert* swaps on/off in Home Assistant
 only; it does not change the hardware or what a counter counts.
 
-<p><a href="../assets/screenshots/input-28-profile-binary-input.png"><img src="../assets/screenshots/input-28-profile-binary-input.png" width="340" alt="Input 28 profile dialog with Profile set to Binary input and the Invert switch off"></a><br>
-<sub>Profile selection of input 28 (<em>Binary input</em>). The same first step offers <em>Button gestures</em> and <em>Pulse counter</em>. <a href="../assets/screenshots/input-28-profile-binary-input.png">Full size</a>.</sub></p>
+<p><a href="../assets/screenshots/en/input-28-profile-binary-input.png"><img src="../assets/screenshots/en/input-28-profile-binary-input.png" width="340" alt="Input 28 profile dialog with Profile set to Binary input and the Invert switch off"></a><br>
+<sub>Profile selection of input 28 (<em>Binary input</em>). The same first step offers <em>Button gestures</em> and <em>Pulse counter</em>. <a href="../assets/screenshots/en/input-28-profile-binary-input.png">Full size</a>.</sub></p>
 
 ### Binary input
 
@@ -31,8 +31,8 @@ only; it does not change the hardware or what a counter counts.
 
 Per input: 0 to 10000 ms in steps of 50, default 0 = immediate.
 
-<p><a href="../assets/screenshots/input-28-binary-sensor-publication-delay.png"><img src="../assets/screenshots/input-28-binary-sensor-publication-delay.png" width="340" alt="Input 28 binary sensor dialog: device class None, publication delay 0 ms, delay mode Fixed window"></a><br>
-<sub>Binary sensor options of input 28: device class, publication delay and delay mode. <a href="../assets/screenshots/input-28-binary-sensor-publication-delay.png">Full size</a>.</sub></p>
+<p><a href="../assets/screenshots/en/input-28-binary-sensor-publication-delay.png"><img src="../assets/screenshots/en/input-28-binary-sensor-publication-delay.png" width="340" alt="Input 28 binary sensor dialog: device class None, publication delay 0 ms, delay mode Fixed window"></a><br>
+<sub>Binary sensor options of input 28: device class, publication delay and delay mode. <a href="../assets/screenshots/en/input-28-binary-sensor-publication-delay.png">Full size</a>.</sub></p>
 
 * Mode *Fixed window* (default): the first change starts the wait, later changes do not move its end, and the newest level is shown at the end.
 * Mode *Restart on every change*: every further real change starts the full wait again, so the last level is shown only after the full delay without any change.
@@ -50,8 +50,8 @@ The Quido reports raw edges only; this integration recognises the gestures from 
 entity (the primary entity of the input's child device, named like it) and as device triggers `press`, `release`, `click_1 … click_N`, `hold_1 … hold_N`.
 Gestures therefore need notifications enabled (see [installation.md](installation.md)).
 
-<p><a href="../assets/screenshots/input-28-button-gestures.png"><img src="../assets/screenshots/input-28-button-gestures.png" width="340" alt="Input 28 button gestures dialog: number of levels 4, hold step 250 ms, multiclick gap 200 ms, event format Quido"></a><br>
-<sub>Gesture options of input 28 with the defaults. <a href="../assets/screenshots/input-28-button-gestures.png">Full size</a>.</sub></p>
+<p><a href="../assets/screenshots/en/input-28-button-gestures.png"><img src="../assets/screenshots/en/input-28-button-gestures.png" width="340" alt="Input 28 button gestures dialog: number of levels 4, hold step 250 ms, multiclick gap 200 ms, event format Quido"></a><br>
+<sub>Gesture options of input 28 with the defaults. <a href="../assets/screenshots/en/input-28-button-gestures.png">Full size</a>.</sub></p>
 
 | Option (UI label) | Range | Default |
 | --- | --- | --- |
@@ -75,8 +75,8 @@ Choose the **type** per output under *Edit an output*: **switch**, on/off **ligh
 position) or a hardware-timed **pulse button**. Each output child device has exactly one native entity. A valve is only another presentation of the same relay:
 switching between switch, light, fan, siren and valve keeps your stored state and sends nothing.
 
-<p><a href="../assets/screenshots/output-2-switch-pulse-options.png"><img src="../assets/screenshots/output-2-switch-pulse-options.png" width="340" alt="Output 2 dialog: type Switch, authority Home Assistant (restore after restart), pulse length 0.5 s, pulse mode Wait"></a><br>
-<sub>Output options of output 2: type, authority, pulse length and pulse mode. Pulse length and mode only apply to the pulse button. <a href="../assets/screenshots/output-2-switch-pulse-options.png">Full size</a>.</sub></p>
+<p><a href="../assets/screenshots/en/output-2-switch-pulse-options.png"><img src="../assets/screenshots/en/output-2-switch-pulse-options.png" width="340" alt="Output 2 dialog: type Switch, authority Home Assistant (restore after restart), pulse length 0.5 s, pulse mode Wait"></a><br>
+<sub>Output options of output 2: type, authority, pulse length and pulse mode. Pulse length and mode only apply to the pulse button. <a href="../assets/screenshots/en/output-2-switch-pulse-options.png">Full size</a>.</sub></p>
 
 * Changing the type does not itself switch the relay (a saved Home Assistant-authority target may later be restored after a reconnect or reload).
 * **Authority** — *Home Assistant* (default): your last request is stored and restored after a restart or reconnect once the unit's identity is verified (so a light
