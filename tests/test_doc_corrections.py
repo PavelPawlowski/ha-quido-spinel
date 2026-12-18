@@ -73,14 +73,14 @@ def test_runtime_and_protocol_docstrings_name_the_three_separate_write_permissio
 
 
 def test_readme_separates_counter_value_actions_from_the_0x6a_mode_write():
-    for name in ("README.md", "README.cs.md"):
+    assert "0x6A" in _doc(ROOT / "docs" / "counters.md")
+    for name in ("README.md", "README.cs.md", "docs/counters.md"):
         text = _doc(ROOT / name)
-        assert "0x6A" in text, name
         assert not re.search(r"hardwarový čítač se nikdy nezapisuje|the hardware counter is never written", text), name
 
 
 def test_readme_gesture_names_distinguish_event_types_from_trigger_types():
-    for name in ("README.md", "README.cs.md"):
+    for name in ("docs/inputs-outputs.md", "docs/gesture-formats.md", "docs/gesture-formats.cs.md"):
         text = _doc(ROOT / name)
         for token in ("press_start", "press_end", "single_press", "multi_press", "long_press_start", "long_press_end", "click_1", "hold_1"):
             assert token in text, (name, token)
@@ -104,16 +104,15 @@ def test_traceability_names_no_removed_hold_level_test():
 
 
 def test_readme_counter_edge_attempt_boundary_is_the_bootstrap_not_the_socket():
-    for name, token in (("README.md", "per bootstrap"), ("README.cs.md", "za bootstrap")):
+    assert "per bootstrap" in _doc(ROOT / "docs" / "counters.md")
+    for name in ("README.md", "README.cs.md", "docs/counters.md"):
         text = _doc(ROOT / name)
-        assert token in text, name
         assert "at most once per connection" not in text and "jednou za spojení" not in text, name
     assert "per bootstrap/application" in _doc(ROOT / "docs" / "metering.md")
 
 
 def test_readme_notification_coverage_is_the_union_of_single_and_whole_modes():
-    for name, token in (("README.md", "union of both modes"), ("README.cs.md", "sjednocením obou režimů")):
-        assert token in _doc(ROOT / name), name
+    assert "union of both modes" in _doc(ROOT / "docs" / "configuration.md")
 
 
 def test_traceability_parentheses_are_balanced_in_the_counter_fixture_paragraph():
@@ -125,22 +124,22 @@ def test_traceability_parentheses_are_balanced_in_the_counter_fixture_paragraph(
 def test_readme_describes_the_current_event_vocabulary_without_a_development_story():
     """The user texts state what the entity offers now (attributes follow the chosen format and never include the gap) and
     carry neither a claim that attributes are unchanged nor any story about earlier event names or aliases."""
-    en, cs = _doc(ROOT / "README.md"), _doc(ROOT / "README.cs.md")
+    en, cs = _doc(ROOT / "docs" / "inputs-outputs.md"), _doc(ROOT / "README.cs.md")
     gf_en, gf_cs = _doc(ROOT / "docs" / "gesture-formats.md"), _doc(ROOT / "docs" / "gesture-formats.cs.md")
-    for name, claim in (("README.md", "attributes and your own entity renames"), ("README.cs.md", "atributy i vaše vlastní přejmenování")):
+    for name, claim in (("docs/inputs-outputs.md", "attributes and your own entity renames"), ("README.cs.md", "atributy i vaše vlastní přejmenování")):
         assert claim not in _doc(ROOT / name), name
-    for name, text in (("README.md", en), ("README.cs.md", cs), ("gesture-formats.md", gf_en), ("gesture-formats.cs.md", gf_cs)):
+    for name, text in (("docs/inputs-outputs.md", en), ("README.md", _doc(ROOT / "README.md")), ("README.cs.md", cs), ("gesture-formats.md", gf_en), ("gesture-formats.cs.md", gf_cs)):
         for story in ("alias", "deliberately changed", "záměrně změnily", "multi_press_end", "hold_level_k", "raw-edge names", "názvů surových hran"):
             assert story not in text, (name, story)
     assert "do not include the gap" in en and "do not include the gap" in gf_en
-    assert "mezeru neobsahují" in cs and "mezeru neobsahují" in gf_cs
+    assert "mezeru neobsahují" in gf_cs
 
 
 def test_readme_hold_and_gap_match_the_current_ui_ranges_and_say_nothing_about_stored_50_90():
-    en, cs = _doc(ROOT / "README.md"), _doc(ROOT / "README.cs.md")
-    assert "**hold step T** 100–10000 ms step 10 (default 250)" in en and "**gap** 100–1000 ms step 10 (default 200)" in en
-    assert "**krok držení T** 100–10000 ms po 10 (výchozí 250)" in cs and "**mezera** 100–1000 ms po 10 (výchozí 200)" in cs
-    assert "**gap** 50–1000" not in en and "**mezera** 50–1000" not in cs and "50–10000" not in en + cs
+    en, cs = _doc(ROOT / "docs" / "inputs-outputs.md"), _doc(ROOT / "docs" / "gesture-formats.cs.md")
+    assert "| *Hold step T* | 100–10000 ms in steps of 10 | 250 |" in en and "| *Multiclick gap* | 100–1000 ms in steps of 10 | 200 |" in en
+    assert "100..10000 ms po 10, výchozí 250" in cs
+    assert "50–1000 " not in en and "50..1000" not in cs and "50–10000" not in en + cs
     user_texts = [en, cs]
     for name in ("support.md", "installation.md", "gesture-formats.md", "gesture-formats.cs.md"):
         user_texts.append(_doc(ROOT / "docs" / name))
@@ -178,12 +177,12 @@ def test_gate_docs_state_event_validation_before_dispatch_and_the_limits():
 def test_docs_state_physical_testing_generically_and_readme_has_no_fixed_version():
     """Owner-reported testing on a real Quido ETH is stated without invented detail; the README intro names no version.
 
-    Text check only: this is not hardware evidence. Marketplace installation stays unverified; MIT and the ETH-only scope stay.
+    Text check only: this is not hardware evidence. The Marketplace/HACS custom-repository install is owner-reported and the default catalog is not claimed; MIT and the ETH-only scope stay.
     """
     support = _doc(ROOT / "docs" / "support.md")
     assert "tested on a real Quido ETH" in support and "not separately recorded" in support
-    for name, tokens in (("README.md", ("real Quido ETH", "Marketplace has not been verified")),
-                         ("README.cs.md", ("skutečném modulu Quido ETH", "Marketplace ověřena nebyla"))):
+    for name, tokens in (("README.md", ("real Quido ETH", "Marketplace (HACS)", "https://github.com/PavelPawlowski/ha-quido-spinel")),
+                         ("README.cs.md", ("skutečném modulu Quido ETH", "Marketplace (HACS)", "https://github.com/PavelPawlowski/ha-quido-spinel"))):
         text = _doc(ROOT / name)
         for token in tokens:
             assert token in text, (name, token)
@@ -198,12 +197,13 @@ def test_docs_state_physical_testing_generically_and_readme_has_no_fixed_version
         assert not re.search(r"(?i)no model verified|none yet|no physical device write is recorded|compatibility with real hardware is not verified", text), name
     # nothing invented: no model/firmware number or timing quantification is attached to the hardware testing statement
     assert not re.search(r"(?i)tested on (?:a )?real Quido ETH[^.\n]{0,60}(?:\d+\.\d+|\d+\s*ms|\bv\d)", support)
-    # Marketplace stays unverified
-    assert "Marketplace — not verified" in _doc(ROOT / "docs" / "installation.md")
-    assert re.search(r"Marketplace/HACS install[^\n]*not verified", support)
+    # custom-repository install is owner-reported; the default HACS catalog is never claimed
+    inst = _doc(ROOT / "docs" / "installation.md")
+    assert "Marketplace / HACS as a custom repository" in inst and "inclusion in the default HACS catalog is not claimed" in inst
+    assert re.search(r"Install through the Marketplace/HACS as a custom repository[^\n]*a successful install is reported", support)
     # the contributor rules no longer say "none yet" but still forbid unproven claims
     agents = _doc(ROOT / "docs" / "AGENTS.md")
-    assert "none yet" not in agents and "Marketplace installation is still unverified" in agents
+    assert "none yet" not in agents and "do not claim inclusion in the default HACS catalog" in agents and "still unverified" not in agents
     root_agents = _doc(ROOT / "AGENTS.md")
     assert "Version 0.1.4" not in root_agents
 
@@ -236,7 +236,7 @@ def test_support_table_claims_only_the_general_owner_report_per_feature():
     support = _doc(ROOT / "docs" / "support.md")
     assert "The owner reports that the integration and all its functionality were **tested on a real Quido ETH**" in support
     assert "makes no per-feature pass claim" in support and "does not mean a feature was untested" in support
-    exempt = ("Marketplace", "HACS validator", "`hassfest`", "Home Assistant 2026.12.0 runtime")
+    exempt = ("HACS validator", "`hassfest`", "Home Assistant 2026.12.0 runtime")
     rows = [r for r in support.splitlines() if r.startswith("| ") and not r.startswith(("| Item", "| ---"))]
     assert len(rows) >= 14
     for row in rows:
@@ -246,9 +246,9 @@ def test_support_table_claims_only_the_general_owner_report_per_feature():
         assert last.startswith(("owner's general report", "owner's general report on a real Quido ETH")), (first[:50], last)
         # no invented per-feature pass, model, firmware or timing result
         assert not re.search(r"(?i)\b(passed|works?|confirmed)\b|\bfirmware \d|\d+\s*ms\b", last), (first[:50], last)
-    for row in rows:
-        if row.split("|")[1].strip().startswith(("Marketplace", "HACS validator")):
-            assert row.split("|")[-2].strip() == "not verified", row
+    for row in rows:  # CI checks are recorded as such, never as "not verified"
+        if row.split("|")[1].strip().startswith(("HACS validator", "`hassfest`")):
+            assert "GitHub Actions" in row and "not verified" not in row, row
 
 
 def test_en_and_cs_user_docs_carry_the_same_scoped_evidence_wording():
@@ -257,7 +257,7 @@ def test_en_and_cs_user_docs_carry_the_same_scoped_evidence_wording():
         e, c = _doc(ROOT / en), _doc(ROOT / cs)
         assert re.search(r"(?i)not disputed|no separately recorded|no separate|not separately|real Quido ETH", e), en
         assert re.search(r"(?i)není zpochybněno|zpochybn|samostatn|zaznamenán|skutečném Quidu ETH", c), cs
-    assert "Marketplace has not been verified" in _doc(ROOT / "README.md") and "Marketplace ověřena nebyla" in _doc(ROOT / "README.cs.md")
+    assert "not verified" not in _doc(ROOT / "README.md") and "ověřena nebyla" not in _doc(ROOT / "README.cs.md")
 
 
 def test_metering_energy_dashboard_sentences_do_not_claim_it_was_untested():

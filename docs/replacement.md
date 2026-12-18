@@ -10,6 +10,9 @@ It is **not** the same as *Reconfigure* (the same unit, a new IP address or port
 | Changes | host, port | host, port, the entry's physical identity, counts, model |
 | Old device | must be the one answering | may be switched off or unreachable |
 
+<p><a href="assets/screenshots/replace-quido-device-host-redacted.png"><img src="assets/screenshots/replace-quido-device-host-redacted.png" width="340" alt="Replace the Quido device dialog: explanation text, host field with the value covered by a grey bar, TCP data port 10001"></a><br>
+<sub>The first wizard step, <em>Replace the Quido device</em>. The host or IP address typed into the field is covered by a grey bar in this image; nothing else was changed. <a href="assets/screenshots/replace-quido-device-host-redacted.png">Full size</a>.</sub></p>
+
 ## Identity (what stays and what changes)
 
 * Every new entry gets a random **logical id** (32 hex digits). The parent/child **device identifiers**, the **entity unique ids**, the gesture
@@ -17,7 +20,7 @@ It is **not** the same as *Reconfigure* (the same unit, a new IP address or port
 * The **physical fingerprint** (manufacturing type + unit number) is stored separately, is the duplicate key (`entry.unique_id`) and is verified against the
   device on **every** connection. A different unit answering is refused (*identity mismatch*), nothing is restored or switched.
 * Entries created before 0.1.10 have no logical id. **Entries without a logical id are unsupported for replacement; remove them and add them again.** No migration
-  of such entries is provided or approved (the migration of the owner's disposable private development installation is waived: it is removed and added again).
+  of such entries is provided or approved.
 * One physical Quido can belong to one entry only: the flow refuses it, a second entry for it is refused at setup (*duplicate_device*), and two concurrent
   replacements or additions toward the same unit cannot both succeed (the claim is made synchronously before any await).
 
@@ -92,4 +95,4 @@ switch never persisted (for example a crash), the old entry keeps working and th
 
 * No result for a real Quido with a second TCP client is recorded (the loopback simulator refuses it); the probe handles both a refused and a silent endpoint.
 * The results recorded here come from loopback simulators and an in-process Home Assistant 2026.12.0; no replacement scenario on real hardware or a live Home Assistant installation is separately recorded. This does not dispute the owner's general report of testing on a real Quido ETH.
-* Entries created before 0.1.10 (no logical id) are unsupported for replacement (see Identity); the disposable development installation is removed and added again.
+* Entries created before 0.1.10 (no logical id) are unsupported for replacement (see Identity); remove such an entry and add it again.

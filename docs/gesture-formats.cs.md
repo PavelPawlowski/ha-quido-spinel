@@ -8,7 +8,7 @@ Schváleno vlastníkem (výjimku „rozpoznávání gest v softwaru“ vlastník
 
 Modul Quido hlásí jen surové hrany vstupu. **Tato integrace** z živých ověřených oznámení (nikdy z pollu ani
 snapshotu) rozpoznává stisky, uvolnění, série kliků a úrovně držení, jedním rozpoznávačem na vstup. Nic z toho
-nehlásí hardware a nic nebylo ověřeno na fyzickém modulu. Společné N (1..10, výchozí 4), krok držení T
+nehlásí hardware: rozpoznávání je softwarové. Souhrnné hlášení vlastníka o testování na skutečném Quidu ETH není zpochybněno; výsledek pro jednotlivou funkci ani údaj o časování se nezaznamenává. Společné N (1..10, výchozí 4), krok držení T
 (100..10000 ms po 10, výchozí 250) a mezera mezi kliky mají stejný význam: série se měří **uvolnění → další stisk**;
 N-té krátké uvolnění dokončí sérii okamžitě; stisk ≥ T je dlouhý (uvolnění přesně v T je dlouhé); úroveň držení k
 nastane jednou v čase k×T, k ≤ N.

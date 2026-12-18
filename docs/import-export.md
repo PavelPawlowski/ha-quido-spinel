@@ -21,6 +21,13 @@ running Home Assistant installation or a hardware run of this feature (the owner
 
 An import is always: **validate the whole document → preview → explicit confirmation → apply → one reload**. Nothing is written before the confirmation.
 
+<p><a href="assets/screenshots/export-channel-configuration-yaml.png"><img src="assets/screenshots/export-channel-configuration-yaml.png" width="340" alt="Export channel configuration dialog showing YAML text with format_version 1 and an input named Power Meter"></a>
+<a href="assets/screenshots/import-channel-configuration-yaml.png"><img src="assets/screenshots/import-channel-configuration-yaml.png" width="340" alt="Import channel configuration dialog with an empty YAML text box and a YAML file upload area"></a><br>
+<sub>Left: the <em>Export channel configuration</em> dialog (the YAML text is shown in a box; "Power Meter" is a generic example name). Right: the <em>Import channel configuration</em> dialog with the paste box and the file
+upload area. <a href="assets/screenshots/export-channel-configuration-yaml.png">Export, full size</a> · <a href="assets/screenshots/import-channel-configuration-yaml.png">Import, full size</a>.</sub></p>
+
+Related guides: [configuration.md](configuration.md) · [documentation index](index.md).
+
 ## Format (`format_version: 1`)
 
 ```yaml

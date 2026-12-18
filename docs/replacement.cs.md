@@ -10,6 +10,9 @@
 | Mění | hostitele, port | hostitele, port, fyzickou identitu záznamu, počty, model |
 | Staré zařízení | musí odpovídat | smí být vypnuté nebo nedostupné |
 
+<p><a href="assets/screenshots/replace-quido-device-host-redacted.png"><img src="assets/screenshots/replace-quido-device-host-redacted.png" width="340" alt="Dialog Replace the Quido device (anglické rozhraní): vysvětlující text, pole pro hostitele s hodnotou překrytou šedým pruhem, datový TCP port 10001"></a><br>
+<sub>První krok průvodce, <em>Replace the Quido device</em> (anglické rozhraní). Adresa zapsaná do pole je na obrázku překryta šedým pruhem; jinak nebylo nic upraveno. <a href="assets/screenshots/replace-quido-device-host-redacted.png">V plné velikosti</a>.</sub></p>
+
 ## Identita (co zůstává a co se mění)
 
 * Každý nový záznam dostane náhodné **logické ID** (32 hex číslic). Podle něj se tvoří **identifikátory nadřazeného/podřízených zařízení**,
@@ -17,7 +20,7 @@
 * **Fyzický otisk** (typ výroby + číslo kusu) je uložen zvlášť, je klíčem proti duplicitám (`entry.unique_id`) a ověřuje se vůči zařízení při **každém** připojení.
   Odpovídá-li jiný kus, je odmítnut (*nesouhlasí identita*) a nic se neobnoví ani nepřepne.
 * Záznamy vytvořené před 0.1.10 logické ID nemají. **Záznamy bez logického ID nejsou pro výměnu podporovány; odeberte je a přidejte znovu.** Migrace takových
-  záznamů se neposkytuje ani není schválena (migrace jednorázové soukromé vývojové instalace vlastníka je prominuta: odebere ji a přidá znovu).
+  záznamů se neposkytuje ani není schválena.
 * Jedno fyzické Quido smí patřit jen jednomu záznamu: průvodce přidání to odmítne, druhý záznam se pro něj odmítne při spuštění (*duplicate_device*)
   a dvě souběžné výměny či přidání ke stejnému kusu nemohou uspět obě (nárok se zabírá synchronně před jakýmkoli čekáním).
 
@@ -89,4 +92,4 @@ starý záznam dál funguje a zbylá značka je neškodná. `Store.async_save` v
 
 * Výsledek pro skutečné Quido při druhém TCP klientovi není zaznamenán (simulátor ho odmítne); ověření zvládá odmítnutý i mlčící koncový bod.
 * Zde zaznamenané výsledky vycházejí ze simulátorů na loopbacku a Home Assistantu 2026.12.0 v procesu; žádný scénář výměny na skutečném hardwaru ani v živé instalaci Home Assistantu není zvlášť zaznamenán. Souhrnné hlášení vlastníka o testování na skutečném Quidu ETH tím není zpochybněno.
-* Záznamy z doby před 0.1.10 (bez logického ID) nejsou pro výměnu podporovány (viz Identita); vývojovou instalaci odeberte a přidejte znovu.
+* Záznamy z doby před 0.1.10 (bez logického ID) nejsou pro výměnu podporovány (viz Identita); takový záznam odeberte a přidejte znovu.

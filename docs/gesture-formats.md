@@ -8,7 +8,7 @@ Owner-approved (software recognition of gestures is an accepted exception). Mini
 
 The Quido module reports raw input edges only. **This integration** recognises presses, releases, click series and
 hold levels from live validated notifications (never from polls or snapshots) with one recogniser per input.
-Nothing here is reported by the hardware and nothing was verified on a physical module.
+Nothing here is reported by the hardware: the recognition is software. The owner's general report of testing on a real Quido ETH is not disputed; no per-feature result or timing figure is recorded.
 Shared N (1..10, default 4), hold step T (100..10000 ms, step 10, default 250) and the multi-click gap (below) work as follows: a click series is measured **release → next press**; the N-th short release completes at once; a press
 of at least T is long (release exactly at T is long); hold level k fires once at k×T, k ≤ N.
 

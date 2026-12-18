@@ -107,9 +107,11 @@ DOC_STALE = {
 }
 
 DOC_REQUIRED = {
-    "README.md": ["manufacturing data", "device-wide", "not proof", "does not itself switch"],
-    "README.cs.md": ["výrobní údaje", "pro všechny vstupy", "není důkazem", "Samotná změna typu"],
-    "docs/installation.md": ["manufacturing data", "separately confirmed"],
+    "README.md": ["manufacturing data", "device-wide"],
+    "README.cs.md": ["výrobní údaje", "pro všechny vstupy"],
+    "docs/installation.md": ["manufacturing data", "separately confirmed", "device-wide", "not proof"],
+    "docs/inputs-outputs.md": ["does not itself switch"],
+    "docs/warnings.cs.md": ["není důkazem", "pro všechny vstupy", "Samotná změna typu", "výchozí", "device-wide"],
     "docs/recovery.md": ["Keep Quido settings", "Automatic"],
     "docs/protocol.md": ["0x6A` only", "selector 0"],
     "docs/support.md": ["tested on a real Quido ETH", "not separately recorded"],

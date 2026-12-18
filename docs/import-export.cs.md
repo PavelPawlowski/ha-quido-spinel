@@ -20,6 +20,11 @@ instalaci Home Assistantu ani běh této funkce na hardwaru není zaznamenán sa
 
 Import je vždy: **ověření celého dokumentu → náhled → výslovné potvrzení → provedení → jeden reload**. Před potvrzením se nic nezapíše.
 
+<p><a href="assets/screenshots/export-channel-configuration-yaml.png"><img src="assets/screenshots/export-channel-configuration-yaml.png" width="340" alt="Dialog Export channel configuration (anglické rozhraní) s textem YAML: format_version 1 a vstup Power Meter"></a>
+<a href="assets/screenshots/import-channel-configuration-yaml.png"><img src="assets/screenshots/import-channel-configuration-yaml.png" width="340" alt="Dialog Import channel configuration (anglické rozhraní) s prázdným polem pro YAML a oblastí pro nahrání souboru"></a><br>
+<sub>Vlevo: dialog <em>Export channel configuration</em> (text YAML je v poli; „Power Meter“ je obecný příklad názvu). Vpravo: dialog <em>Import channel configuration</em> s polem pro vložení a oblastí
+pro nahrání souboru. Snímky jsou z anglického rozhraní. <a href="assets/screenshots/export-channel-configuration-yaml.png">Export v plné velikosti</a> · <a href="assets/screenshots/import-channel-configuration-yaml.png">Import v plné velikosti</a>.</sub></p>
+
 ## Formát (`format_version: 1`)
 
 ```yaml

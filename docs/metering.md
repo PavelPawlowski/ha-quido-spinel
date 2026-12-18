@@ -1,5 +1,7 @@
 # Counters and temperature
 
+> Technical reference (ledger rules, estimator details, managed edge). For practical settings such as the rate window, see [counters.md](counters.md); all guides: [index.md](index.md).
+
 ## Counter ledger
 
 The Quido counts pulses in hardware (first 60 inputs, width reported in the response). The integration **reads** the counter (`0x60`, never with the reset bit, never `0x61`) together
@@ -30,7 +32,7 @@ ambiguous — the integration says so instead of guessing.
 **Persistence.** Checkpoint and total are one record, all channels of a poll cycle one save, performed *before* the new total is published. On a save failure the last consistent pair stays and the
 sensor reports `save_pending`; the next read continues from the old checkpoint (nothing lost, nothing counted twice).
 
-**Rate** is an estimate, see *Rate estimator (power / flow)* below. It is unknown after a restart, reconnect, failed read or gap until a fresh baseline and a later detected increase exist, and it becomes exactly `0` only after a full window `W` without a detected increase.
+**Rate** is an estimate, see *Rate estimator (power / flow)* below. After a restart, reconnect, failed read or gap the first valid read is only a new baseline and the rate is unknown; before a full window `W` has passed it stays unknown until a count is detected (then counts divided by the actual elapsed time). After a full clean window `W` the next successful read publishes the covered value, which is exactly `0` when no increase was detected in the window (also if none was ever detected since the baseline). Only the overflow-recovery lock keeps it unknown until a complete clean window.
 
 **Units.** *Energy* total in kWh (`total_increasing`), *Power* in W (`measurement`) = `3 600 000 × rate / coefficient` (rate in counts/s, coefficient in pulses per kWh); *Volume* m³ and *Flow* m³/h = `3 600 × rate / pulses_per_m³`. A coefficient change
 applies from the next increment (history is not recalculated, `metrology_epoch` increases); a change of unit kind starts a new unit total (`unit_epoch`). The options flow requires an explicit confirmation for such changes.

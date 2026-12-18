@@ -22,9 +22,9 @@ Three different levels — never mix them:
 | Gestures: hold step T (new choices 100–10000 ms, default 250), multiclick gap (new choices 100–1000 ms, default 200), N levels (shared N, default 4), concurrent channels | software recognition, not a manual feature | logic on a fake clock; live path on loopback | owner's general report; no separate record, no timing figures claimed |
 | Home Assistant 2026.12.0 runtime (child devices, Event API, native button triggers/condition) | yes (release source) | **yes, full suite on 2026.12.0** (earlier 2026.11.x releases are not supported) | n/a |
 | Energy dashboard behaviour of the counter sensors | — | metadata only | owner's general report; no separate record |
-| Marketplace/HACS install, update, remove, re-add | — | not executable offline | not verified |
-| `hassfest` | — | last run locally against core tags 2026.11.0 and 2026.11.3, before the minimum moved to 2026.12.0; **not re-run against 2026.12.0** | n/a |
-| HACS validator | — | **not run locally** (needs a public GitHub repository); configured in CI | not verified |
+| Install through the Marketplace/HACS as a custom repository (update, remove and re-add have no separate record; the default HACS catalog is not part of the claim) | — | not executable offline | owner's general report; a successful install is reported, no per-step record is kept |
+| `hassfest` | — | GitHub Actions check on `main` (commit `972aa0a`, Home Assistant 2026.12.0): success | n/a |
+| HACS validator | — | GitHub Actions check on `main` (commit `972aa0a`, public repository): success | n/a |
 
 A device whose `0xF3` name/version text is refused, silent or malformed is rejected (no acceptance on manufacturing data and counts alone), which may affect some older firmware; this is not a claim that all old devices fail. Please report such a device with model and firmware version only (no serial numbers, MAC addresses or raw captures). **Research gaps (not invented):** which firmware answers getio with ACK 02, which firmware prints which `t` field (an absent `t` field means 0 thermometers, an advertised `t` is used as given), and whether any physical unit answers the listed strings are all unknown. The model list authorises the fallback; it is not proof that hardware responds likewise. "All Quido modules work" is **not** claimed. Unknown models/counts are rejected as unsupported rather than guessed.
 
