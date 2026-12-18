@@ -1,6 +1,6 @@
 # Counters and temperature
 
-> Technical reference (ledger rules, estimator details, managed edge). For practical settings such as the rate window, see [counters.md](counters.md); all guides: [index.md](index.md).
+> Technical reference (ledger rules, estimator details, managed edge). For practical settings such as the rate window, see [counters.md](../en/counters.md); all guides: [index.md](../en/index.md).
 
 ## Counter ledger
 
@@ -61,7 +61,7 @@ No separate real-hardware acceptance result for the estimator (physical meters, 
 ## Reading cadence
 
 Counters have their own timer: *Hardware counter interval* (`counter_poll_interval`, whole seconds 1..60, default 5), independent of the general poll interval (5..300 s, default 30). Only active counter inputs are read (counting not off, or managed); with none, no periodic counter traffic exists. A shorter interval loads the Quido and Home Assistant more; 30 s / 5 s is a starting proposal, not a certification.
-Unchanged counter values are not rewritten to the Store on every read (any increment, state change or an old durable checkpoint is saved); see design §11. Every counter read is paired with the device uptime and a measured monotonic sample time.
+Unchanged counter values are not rewritten to the Store on every read (any increment, state change or an old durable checkpoint is saved); see architecture §11. Every counter read is paired with the device uptime and a measured monotonic sample time.
 
 ## Temperature
 

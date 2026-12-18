@@ -1,5 +1,7 @@
 # Recovery guide (Repairs and typical situations)
 
+**Language:** English · [Česky](../cs/recovery.md) &nbsp;|&nbsp; Back to the [documentation index](index.md)
+
 | Situation | What it means | What to do |
 | --- | --- | --- |
 | *Quido notifications are not enabled* | no push; polling only; **gestures impossible** | enable change notifications on the Quido yourself (with *Keep Quido settings* the integration writes no notification settings), or opt in to *Automatic* management, which may write them device-wide and can affect other clients |

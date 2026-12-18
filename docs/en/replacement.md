@@ -1,5 +1,7 @@
 # Replacing a Quido (0.1.10)
 
+**Language:** English · [Česky](../cs/replacement.md) &nbsp;|&nbsp; Back to the [documentation index](index.md)
+
 Use the **replacement wizard** when the physical Quido is swapped for another unit (broken, upgraded, same or different model).
 It is **not** the same as *Reconfigure* (the same unit, a new IP address or port).
 
@@ -10,8 +12,8 @@ It is **not** the same as *Reconfigure* (the same unit, a new IP address or port
 | Changes | host, port | host, port, the entry's physical identity, counts, model |
 | Old device | must be the one answering | may be switched off or unreachable |
 
-<p><a href="assets/screenshots/replace-quido-device-host-redacted.png"><img src="assets/screenshots/replace-quido-device-host-redacted.png" width="340" alt="Replace the Quido device dialog: explanation text, host field with the value covered by a grey bar, TCP data port 10001"></a><br>
-<sub>The first wizard step, <em>Replace the Quido device</em>. The host or IP address typed into the field is covered by a grey bar in this image; nothing else was changed. <a href="assets/screenshots/replace-quido-device-host-redacted.png">Full size</a>.</sub></p>
+<p><a href="../assets/screenshots/replace-quido-device-host-redacted.png"><img src="../assets/screenshots/replace-quido-device-host-redacted.png" width="340" alt="Replace the Quido device dialog: explanation text, host field with the value covered by a grey bar, TCP data port 10001"></a><br>
+<sub>The first wizard step, <em>Replace the Quido device</em>. The host or IP address typed into the field is covered by a grey bar in this image; nothing else was changed. <a href="../assets/screenshots/replace-quido-device-host-redacted.png">Full size</a>.</sub></p>
 
 ## Identity (what stays and what changes)
 

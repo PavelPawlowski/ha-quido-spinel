@@ -39,7 +39,7 @@ EVT_RELEASE = "release"
 EVT_CLICK = "click_{count}"
 EVT_HOLD = "hold_{level}"
 
-# Home Assistant-format event types (standard ButtonEventType values of HA 2026.12; see docs/gesture-formats.md)
+# Home Assistant-format event types (standard ButtonEventType values of HA 2026.12; see docs/en/gesture-formats.md)
 HA_PRESS_START = "press_start"
 HA_PRESS_END = "press_end"
 HA_SINGLE = "single_press"

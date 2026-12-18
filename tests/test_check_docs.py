@@ -16,7 +16,7 @@ check_docs = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(check_docs)
 
 SHOT = "docs/assets/screenshots/add-quido-eth-device.png"
-THUMB = '<a href="assets/screenshots/add-quido-eth-device.png"><img src="assets/screenshots/add-quido-eth-device.png" width="420"'
+THUMB = '<a href="../assets/screenshots/add-quido-eth-device.png"><img src="../assets/screenshots/add-quido-eth-device.png" width="420"'
 
 
 @pytest.fixture()
@@ -45,45 +45,45 @@ def test_the_unmutated_copy_is_clean(tree):
 
 
 def test_missing_markdown_image_is_caught(tree):
-    (tree / "docs" / "index.md").open("a", encoding="utf-8").write("\n![Missing picture](assets/screenshots/nope.png)\n")
-    assert any("missing target assets/screenshots/nope.png" in p for p in run(tree))
+    (tree / "docs" / "en" / "index.md").open("a", encoding="utf-8").write("\n![Missing picture](../assets/screenshots/nope.png)\n")
+    assert any("missing target ../assets/screenshots/nope.png" in p for p in run(tree))
 
 
 def test_markdown_image_without_alt_is_caught(tree):
-    (tree / "docs" / "index.md").open("a", encoding="utf-8").write("\n![](assets/quido-banner.png)\n")
+    (tree / "docs" / "en" / "index.md").open("a", encoding="utf-8").write("\n![](../assets/quido-banner.png)\n")
     assert any("Markdown image without alt" in p for p in run(tree))
 
 
 def test_unlinked_html_thumbnail_is_caught(tree):
-    doc = tree / "docs" / "installation.md"
-    edit(doc, lambda t: t.replace('<a href="assets/screenshots/add-quido-eth-device.png"><img src="assets/screenshots/add-quido-eth-device.png" width="420" alt="Add Quido ETH dialog: empty host or IP address field and TCP data port 10001"></a>',
-                                  '<img src="assets/screenshots/add-quido-eth-device.png" width="420" alt="Add Quido ETH dialog">'))
+    doc = tree / "docs" / "en" / "installation.md"
+    edit(doc, lambda t: t.replace('<a href="../assets/screenshots/add-quido-eth-device.png"><img src="../assets/screenshots/add-quido-eth-device.png" width="420" alt="Add Quido ETH dialog: empty host or IP address field and TCP data port 10001"></a>',
+                                  '<img src="../assets/screenshots/add-quido-eth-device.png" width="420" alt="Add Quido ETH dialog">'))
     assert any("not linked to its full-size image" in p for p in run(tree))
 
 
 def test_thumbnail_linked_to_a_different_target_is_caught(tree):
-    doc = tree / "docs" / "installation.md"
-    edit(doc, lambda t: t.replace('<a href="assets/screenshots/add-quido-eth-device.png"><img', '<a href="index.md"><img', 1))
+    doc = tree / "docs" / "en" / "installation.md"
+    edit(doc, lambda t: t.replace('<a href="../assets/screenshots/add-quido-eth-device.png"><img', '<a href="index.md"><img', 1))
     assert any("not linked to its full-size image" in p for p in run(tree))
 
 
 def test_unlinked_markdown_screenshot_is_caught_and_linked_one_is_accepted(tree):
-    idx = tree / "docs" / "index.md"
-    idx.open("a", encoding="utf-8").write("\n![Preview](assets/screenshots/quido-options-menu.png)\n")
+    idx = tree / "docs" / "en" / "index.md"
+    idx.open("a", encoding="utf-8").write("\n![Preview](../assets/screenshots/quido-options-menu.png)\n")
     assert any("not linked to its full-size image" in p and "quido-options-menu" in p for p in run(tree))
-    edit(idx, lambda t: t.replace("![Preview](assets/screenshots/quido-options-menu.png)", "[![Preview](assets/screenshots/quido-options-menu.png)](assets/screenshots/quido-options-menu.png)"))
+    edit(idx, lambda t: t.replace("![Preview](../assets/screenshots/quido-options-menu.png)", "[![Preview](../assets/screenshots/quido-options-menu.png)](../assets/screenshots/quido-options-menu.png)"))
     assert run(tree) == []
 
 
 def test_html_image_without_alt_or_width_is_caught(tree):
-    doc = tree / "docs" / "installation.md"
+    doc = tree / "docs" / "en" / "installation.md"
     edit(doc, lambda t: t.replace('width="420" alt="Add Quido ETH dialog: empty host or IP address field and TCP data port 10001"', ""))
     problems = run(tree)
     assert any("without alt text" in p for p in problems) and any("without numeric width" in p for p in problems)
 
 
 def test_broken_link_and_anchor_are_caught(tree):
-    (tree / "docs" / "index.md").open("a", encoding="utf-8").write("\n[x](nope.md) [y](installation.md#no-such-heading)\n")
+    (tree / "docs" / "en" / "index.md").open("a", encoding="utf-8").write("\n[x](nope.md) [y](installation.md#no-such-heading)\n")
     problems = run(tree)
     assert any("missing target nope.md" in p for p in problems) and any("missing anchor installation.md#no-such-heading" in p for p in problems)
 
@@ -106,14 +106,14 @@ def test_truncated_png_is_caught(tree):
 
 
 def test_private_looking_values_are_caught(tree):
-    (tree / "docs" / "index.md").open("a", encoding="utf-8").write("\nhost " + "192." + "168.1.20" + "\n")
+    (tree / "docs" / "en" / "index.md").open("a", encoding="utf-8").write("\nhost " + "192." + "168.1.20" + "\n")
     assert any("private-looking value" in p for p in run(tree))
 
 
 def test_unlinked_duplicate_of_a_linked_markdown_screenshot_is_caught(tree):
     """QA cycle 2: one valid linked preview must not excuse a second, unlinked occurrence of the same image (per occurrence, not per URL)."""
-    url = "assets/screenshots/quido-options-menu.png"
-    idx = tree / "docs" / "index.md"
+    url = "../assets/screenshots/quido-options-menu.png"
+    idx = tree / "docs" / "en" / "index.md"
     idx.open("a", encoding="utf-8").write(f"\n[![Linked]({url})]({url})\n\n![Unlinked duplicate]({url})\n")
     problems = [p for p in run(tree) if "not linked to its full-size image" in p]
     assert len(problems) == 1 and "index.md" in problems[0]
@@ -125,7 +125,20 @@ def test_unlinked_duplicate_of_a_linked_markdown_screenshot_is_caught(tree):
 
 
 def test_unlinked_duplicate_of_a_linked_html_screenshot_is_caught(tree):
-    url = "assets/screenshots/quido-options-menu.png"
-    idx = tree / "docs" / "index.md"
+    url = "../assets/screenshots/quido-options-menu.png"
+    idx = tree / "docs" / "en" / "index.md"
     idx.open("a", encoding="utf-8").write(f'\n<a href="{url}"><img src="{url}" width="300" alt="linked"></a>\n\n<img src="{url}" width="300" alt="unlinked">\n')
     assert len([p for p in run(tree) if "not linked to its full-size image" in p]) == 1
+
+
+def test_missing_czech_counterpart_is_caught(tree):
+    (tree / "docs" / "cs" / "support.md").unlink()
+    assert any("docs/cs/support.md: missing" in p for p in check_docs.parity(tree))
+
+
+def test_czech_page_with_different_screenshots_or_without_language_switch_is_caught(tree):
+    cs = tree / "docs" / "cs" / "installation.md"
+    edit(cs, lambda t: t.replace("add-quido-eth-device.png", "quido-options-menu.png"))
+    assert any("screenshots differ" in p for p in check_docs.parity(tree))
+    edit(cs, lambda t: t.replace("../en/installation.md", "../en/index.md"))
+    assert any("no language-switch link" in p for p in check_docs.parity(tree))

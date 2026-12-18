@@ -1,5 +1,7 @@
 # Channel configuration: YAML export and import
 
+**Language:** English · [Česky](../cs/import-export.md) &nbsp;|&nbsp; Back to the [documentation index](index.md)
+
 Since 0.1.8 the options of the integration can export and import the **Home Assistant integration settings of all inputs and
 outputs** as one YAML document, so that for example 100 input channels can be prepared in an editor instead of being edited one by one.
 This is **not** the configuration stored inside the Quido and nothing is written to the Quido's own configuration.
@@ -21,10 +23,10 @@ running Home Assistant installation or a hardware run of this feature (the owner
 
 An import is always: **validate the whole document → preview → explicit confirmation → apply → one reload**. Nothing is written before the confirmation.
 
-<p><a href="assets/screenshots/export-channel-configuration-yaml.png"><img src="assets/screenshots/export-channel-configuration-yaml.png" width="340" alt="Export channel configuration dialog showing YAML text with format_version 1 and an input named Power Meter"></a>
-<a href="assets/screenshots/import-channel-configuration-yaml.png"><img src="assets/screenshots/import-channel-configuration-yaml.png" width="340" alt="Import channel configuration dialog with an empty YAML text box and a YAML file upload area"></a><br>
+<p><a href="../assets/screenshots/export-channel-configuration-yaml.png"><img src="../assets/screenshots/export-channel-configuration-yaml.png" width="340" alt="Export channel configuration dialog showing YAML text with format_version 1 and an input named Power Meter"></a>
+<a href="../assets/screenshots/import-channel-configuration-yaml.png"><img src="../assets/screenshots/import-channel-configuration-yaml.png" width="340" alt="Import channel configuration dialog with an empty YAML text box and a YAML file upload area"></a><br>
 <sub>Left: the <em>Export channel configuration</em> dialog (the YAML text is shown in a box; "Power Meter" is a generic example name). Right: the <em>Import channel configuration</em> dialog with the paste box and the file
-upload area. <a href="assets/screenshots/export-channel-configuration-yaml.png">Export, full size</a> · <a href="assets/screenshots/import-channel-configuration-yaml.png">Import, full size</a>.</sub></p>
+upload area. <a href="../assets/screenshots/export-channel-configuration-yaml.png">Export, full size</a> · <a href="../assets/screenshots/import-channel-configuration-yaml.png">Import, full size</a>.</sub></p>
 
 Related guides: [configuration.md](configuration.md) · [documentation index](index.md).
 
@@ -155,4 +157,4 @@ the schema lives, for example `/config/custom_components/quido_spinel/channels.s
 `# yaml-language-server: $schema=<path or URL>` on the first line of the file (see `docs/examples/channels-example.yaml`). The schema was validated with
 python-jsonschema; its rendering/behaviour inside VS Code (including the extension's handling of `if/then`) is **pending** and was not tried here.
 
-Example document: [examples/channels-example.yaml](examples/channels-example.yaml).
+Example document: [examples/channels-example.yaml](../examples/channels-example.yaml).

@@ -1,5 +1,7 @@
 # Výměna Quida (0.1.10)
 
+**Jazyk:** [English](../en/replacement.md) · Česky &nbsp;|&nbsp; Zpět na [rozcestník](index.md)
+
 **Průvodce výměnou** použijte, když je fyzické Quido nahrazeno jiným kusem (porucha, upgrade, stejný nebo jiný model).
 **Není** to totéž co *Překonfigurovat* (stejný kus, nová IP adresa nebo port).
 
@@ -10,8 +12,8 @@
 | Mění | hostitele, port | hostitele, port, fyzickou identitu záznamu, počty, model |
 | Staré zařízení | musí odpovídat | smí být vypnuté nebo nedostupné |
 
-<p><a href="assets/screenshots/replace-quido-device-host-redacted.png"><img src="assets/screenshots/replace-quido-device-host-redacted.png" width="340" alt="Dialog Replace the Quido device (anglické rozhraní): vysvětlující text, pole pro hostitele s hodnotou překrytou šedým pruhem, datový TCP port 10001"></a><br>
-<sub>První krok průvodce, <em>Replace the Quido device</em> (anglické rozhraní). Adresa zapsaná do pole je na obrázku překryta šedým pruhem; jinak nebylo nic upraveno. <a href="assets/screenshots/replace-quido-device-host-redacted.png">V plné velikosti</a>.</sub></p>
+<p><a href="../assets/screenshots/replace-quido-device-host-redacted.png"><img src="../assets/screenshots/replace-quido-device-host-redacted.png" width="340" alt="Dialog Replace the Quido device (anglické rozhraní): vysvětlující text, pole pro hostitele s hodnotou překrytou šedým pruhem, datový TCP port 10001"></a><br>
+<sub>První krok průvodce, <em>Replace the Quido device</em> (anglické rozhraní). Adresa zapsaná do pole je na obrázku překryta šedým pruhem; jinak nebylo nic upraveno. <a href="../assets/screenshots/replace-quido-device-host-redacted.png">V plné velikosti</a>.</sub></p>
 
 ## Identita (co zůstává a co se mění)
 

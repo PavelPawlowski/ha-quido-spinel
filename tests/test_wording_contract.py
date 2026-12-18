@@ -1,6 +1,6 @@
 """Wording contract: user-facing EN/CS text must match the approved scoped write permissions.
 
-Source-backed scope (see docs/design.md and the two approved 0.1.1 deltas): the pre-confirmation connection check
+Source-backed scope (see docs/technical/architecture.md and the two approved 0.1.1 deltas): the pre-confirmation connection check
 only reads; the running entry may write notification settings only under per-device ``automatic``, one counter
 edge only under per-input confirmed ``managed``, and outputs by explicit command or HA-authority restore. These tests
 reject blanket "never writes / only reads" claims and require the qualified statements. They are text checks, not
@@ -99,22 +99,22 @@ DOC_STALE = {
     "README.cs.md": [r"přečte identitu, ukáže schopnosti a stav notifikací", r"nikdy nezapisuje; částečná",
                      r"nikdy relé, čítače", r"hardware ještě nebyl dodán", r"Změna typu nikdy nesepne",
                      r"nikdy nenuluje\.", r"Opravy nikdy neposílají povel do relé"],
-    "docs/installation.md": [r"The integration only reads these\.", r"Read-only probe → confirmation of model, counts and notification note",
+    "docs/en/installation.md": [r"The integration only reads these\.", r"Read-only probe → confirmation of model, counts and notification note",
                              r"it never touches relays, counters"],
-    "docs/recovery.md": [r"the integration never writes it"],
-    "docs/protocol.md": [r"`0x6A 0x61 0xE0 0xE4…`"],
-    "docs/support.md": [r"has \*\*not\*\* been received", r"no real device write ever executed"],
+    "docs/en/recovery.md": [r"the integration never writes it"],
+    "docs/technical/protocol.md": [r"`0x6A 0x61 0xE0 0xE4…`"],
+    "docs/en/support.md": [r"has \*\*not\*\* been received", r"no real device write ever executed"],
 }
 
 DOC_REQUIRED = {
     "README.md": ["manufacturing data", "device-wide"],
     "README.cs.md": ["výrobní údaje", "pro všechny vstupy"],
-    "docs/installation.md": ["manufacturing data", "separately confirmed", "device-wide", "not proof"],
-    "docs/inputs-outputs.md": ["does not itself switch"],
-    "docs/warnings.cs.md": ["není důkazem", "pro všechny vstupy", "Samotná změna typu", "výchozí", "device-wide"],
-    "docs/recovery.md": ["Keep Quido settings", "Automatic"],
-    "docs/protocol.md": ["0x6A` only", "selector 0"],
-    "docs/support.md": ["tested on a real Quido ETH", "not separately recorded"],
+    "docs/en/installation.md": ["manufacturing data", "separately confirmed", "device-wide", "not proof"],
+    "docs/en/inputs-outputs.md": ["does not itself switch"],
+    "docs/cs/warnings.md": ["není důkazem", "pro všechny vstupy", "Samotná změna typu", "výchozí", "device-wide"],
+    "docs/en/recovery.md": ["Keep Quido settings", "Automatic"],
+    "docs/technical/protocol.md": ["0x6A` only", "selector 0"],
+    "docs/en/support.md": ["tested on a real Quido ETH", "not separately recorded"],
 }
 
 

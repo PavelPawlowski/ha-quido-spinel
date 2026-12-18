@@ -2,7 +2,7 @@
 
 Probes F1-F3 follow the independent reproductions; the profile probe (F4) is adapted: the evidence of a profile
 change is the per-input persisted *generation* in the options (config entry), not the meter store whose write
-may have failed, so the runner passes that generation explicitly (semantic reason: see docs/metering.md).
+may have failed, so the runner passes that generation explicitly (semantic reason: see docs/technical/metering.md).
 """
 
 import asyncio

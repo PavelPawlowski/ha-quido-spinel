@@ -1,5 +1,7 @@
 # Support matrix and acceptance status
 
+**Language:** English · [Česky](../cs/support.md) &nbsp;|&nbsp; Back to the [documentation index](index.md)
+
 Three different levels — never mix them:
 
 * **Documented** = described by the public manufacturer manual (page-cited).

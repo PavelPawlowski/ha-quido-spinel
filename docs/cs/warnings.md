@@ -1,6 +1,7 @@
-# Praktická upozornění a omezení (česky)
+# Praktická upozornění a omezení
 
-> Zpět na [README.cs.md](../README.cs.md). Podrobné příručky jsou anglicky: [installation.md](installation.md), [counters.md](counters.md), [inputs-outputs.md](inputs-outputs.md), [configuration.md](configuration.md), [troubleshooting.md](troubleshooting.md), [recovery.md](recovery.md).
+**Jazyk:** [English](../en/warnings.md) · Česky &nbsp;|&nbsp; Zpět na [rozcestník](index.md). Podrobnosti: [installation.md](installation.md), [counters.md](counters.md), [inputs-outputs.md](inputs-outputs.md), [configuration.md](configuration.md), [troubleshooting.md](troubleshooting.md), [recovery.md](recovery.md).
+
 
 Integrace ve výchozím stavu nastavení zařízení jen čte. Zápisy do hardware jsou omezené a oddělené; tato stránka shrnuje, co je potřeba vědět dřív, než je zapnete.
 

@@ -26,7 +26,7 @@ SCHEMA_VERSION = 1
 DEFAULT_MAX_RATE_HZ = 50.0  # two edges per pulse at the default 20 ms input filter
 UNIT_KINDS = ("energy", "volume")
 DEFAULT_RATE_WINDOW_S = 60.0  # per-input estimator window / timeout (seconds)
-RATE_WINDOW_RANGE = (10, 3600)  # whole seconds accepted by the options flow; see docs/metering.md
+RATE_WINDOW_RANGE = (10, 3600)  # whole seconds accepted by the options flow; see docs/technical/metering.md
 
 
 def _is_int(v: Any) -> bool:

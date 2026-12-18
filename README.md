@@ -7,7 +7,7 @@ over a TCP connection (the Quido runs as **TCP server**, Home Assistant connects
 (Copyright (c) 2026 Pavel Pawlowski). Czech guide: [README.cs.md](README.cs.md).
 
 > **Status.** Tested by its owner on a real Quido ETH module with Home Assistant, and additionally by automated tests against the public manufacturer manual and a loopback simulator.
-> No specific model or firmware is named and compatibility with every Quido ETH is not claimed; see [docs/support.md](docs/support.md).
+> No specific model or firmware is named and compatibility with every Quido ETH is not claimed; see [docs/en/support.md](docs/en/support.md).
 
 ## What you get
 
@@ -18,13 +18,13 @@ over a TCP connection (the Quido runs as **TCP server**, Home Assistant connects
 | every output | a child device with one native entity: **switch**, on/off **light**, **fan**, **siren**, simple **valve** or a hardware-timed **pulse button** |
 | every thermometer slot | a child device `Temperature N` with a temperature sensor |
 
-One config entry = one TCP session per physical Quido. Details: [docs/inputs-outputs.md](docs/inputs-outputs.md).
+One config entry = one TCP session per physical Quido. Details: [docs/en/inputs-outputs.md](docs/en/inputs-outputs.md).
 
 ## Requirements
 
 * Home Assistant **2026.12.0 or newer** (tested on 2026.12.0 with the real core; no maximum version is enforced).
 * A **Quido ETH** with Spinel format 97 in **TCP server** mode (UDP and Quido-as-TCP-client are not supported). Its `0xF3` name/version text must report the family `Quido ETH`; anything else is rejected with an "only Quido ETH is supported" error.
-* Input/output/thermometer counts are read from the device (or, only after an explicit "invalid instruction" answer, inferred from an exact listed model string). Details and limits: [docs/installation.md](docs/installation.md#1-supported-hardware-and-requirements).
+* Input/output/thermometer counts are read from the device (or, only after an explicit "invalid instruction" answer, inferred from an exact listed model string). Details and limits: [docs/en/installation.md](docs/en/installation.md#1-supported-hardware-and-requirements).
 
 ## Install
 
@@ -34,37 +34,37 @@ Menu names differ between Home Assistant and HACS versions.
 **Manual:** copy `custom_components/quido_spinel` into your `config/custom_components/` and restart Home Assistant.
 
 **Update:** through the Marketplace or by replacing the folder, then restart; stored targets and counter totals are kept. Rollback, removal and the difference between removing the entry and uninstalling the code:
-[docs/installation.md](docs/installation.md#5-update-rollback-removal).
+[docs/en/installation.md](docs/en/installation.md#5-update-rollback-removal).
 
 ## Quick start
 
 1. **Prepare the Quido:** set the network mode to **TCP server**, note the local **data TCP port** (not the web or Modbus port), enable *change notifications* if you want instant inputs and button gestures, and set the counter mode on the device if you use counters. Close other Spinel clients (for example Spinel Terminal): some firmware accepts a single session only.
 2. **Add the device:** *Settings → Devices & services → Add integration → Quido ETH (Spinel TCP)* → host and data port. The connection check reads the manufacturing data, the input/output counts and the name/version, and writes nothing.
 3. **Choose what each channel is:** *Configure → Edit an input / Edit an output*: binary input, button gestures or pulse counter; switch, light, fan, siren, valve or pulse button.
-4. **Counters:** pick the sensors, the unit and coefficient, and a rate window ([docs/counters.md](docs/counters.md)).
-5. **Many channels:** export/import the channel settings as YAML ([docs/import-export.md](docs/import-export.md)).
+4. **Counters:** pick the sensors, the unit and coefficient, and a rate window ([docs/en/counters.md](docs/en/counters.md)).
+5. **Many channels:** export/import the channel settings as YAML ([docs/en/import-export.md](docs/en/import-export.md)).
 
 ## Documentation
 
 | I want to … | Read |
 | --- | --- |
-| install, update or remove | [docs/installation.md](docs/installation.md) |
-| change intervals and notifications | [docs/configuration.md](docs/configuration.md) |
-| set up inputs, gestures, outputs | [docs/inputs-outputs.md](docs/inputs-outputs.md) |
-| use pulse counters, energy, power, flow | [docs/counters.md](docs/counters.md) |
-| export or import channel settings | [docs/import-export.md](docs/import-export.md) |
-| replace a Quido or change its address | [docs/replacement.md](docs/replacement.md) |
-| fix a problem | [docs/troubleshooting.md](docs/troubleshooting.md) · [docs/recovery.md](docs/recovery.md) |
+| install, update or remove | [docs/en/installation.md](docs/en/installation.md) |
+| change intervals and notifications | [docs/en/configuration.md](docs/en/configuration.md) |
+| set up inputs, gestures, outputs | [docs/en/inputs-outputs.md](docs/en/inputs-outputs.md) |
+| use pulse counters, energy, power, flow | [docs/en/counters.md](docs/en/counters.md) |
+| export or import channel settings | [docs/en/import-export.md](docs/en/import-export.md) |
+| replace a Quido or change its address | [docs/en/replacement.md](docs/en/replacement.md) |
+| fix a problem | [docs/en/troubleshooting.md](docs/en/troubleshooting.md) · [docs/en/recovery.md](docs/en/recovery.md) |
 | see the full list, including developer documents | [docs/index.md](docs/index.md) |
 
 ## Safe defaults and warnings
 
 By default the integration only reads device settings. Hardware writes are limited and separate; details in the guides.
 
-* **Notifications:** *Keep Quido settings* is the default. *Manage notifications automatically* is an opt-in that writes device-wide for all inputs and can affect other clients of the same Quido ([installation](docs/installation.md#2-prepare-the-quido)).
-* **Counters:** the hardware counter is only read. *Manage the counter edge* is a separately confirmed opt-in that may reset the hardware count ([counters](docs/counters.md#managing-the-counter-edge-optional-may-reset-the-hardware-count)).
-* **Outputs:** with Home Assistant authority the last request is restored after a restart or reconnect; a pulse is never retried or replayed and its state is kept in memory only ([inputs and outputs](docs/inputs-outputs.md#outputs)).
-* **Limits:** Quido ETH only; rate/power/flow are estimates and the counter is not a billing meter; storage write errors that Home Assistant only logs cannot be detected ([known limitations](docs/troubleshooting.md#known-limitations-concrete)).
+* **Notifications:** *Keep Quido settings* is the default. *Manage notifications automatically* is an opt-in that writes device-wide for all inputs and can affect other clients of the same Quido ([installation](docs/en/installation.md#2-prepare-the-quido)).
+* **Counters:** the hardware counter is only read. *Manage the counter edge* is a separately confirmed opt-in that may reset the hardware count ([counters](docs/en/counters.md#managing-the-counter-edge-optional-may-reset-the-hardware-count)).
+* **Outputs:** with Home Assistant authority the last request is restored after a restart or reconnect; a pulse is never retried or replayed and its state is kept in memory only ([inputs and outputs](docs/en/inputs-outputs.md#outputs)).
+* **Limits:** Quido ETH only; rate/power/flow are estimates and the counter is not a billing meter; storage write errors that Home Assistant only logs cannot be detected ([known limitations](docs/en/troubleshooting.md#known-limitations-concrete)).
 
 ## Diagnostics and support
 
@@ -75,5 +75,5 @@ By default the integration only reads device settings. Hardware writes are limit
 ```
 python -m pytest tests -q        # needs a venv with homeassistant==2026.12.0
 ```
-Developer entry points: [docs/design.md](docs/design.md) (binding design contract) · [docs/protocol.md](docs/protocol.md) · [docs/traceability.md](docs/traceability.md) ·
-[docs/requirements-freeze.md](docs/requirements-freeze.md) · [docs/contributing.md](docs/contributing.md) · [docs/index.md](docs/index.md).
+Developer entry points: [docs/technical/architecture.md](docs/technical/architecture.md) (binding design contract) · [docs/technical/protocol.md](docs/technical/protocol.md) · [docs/technical/traceability.md](docs/technical/traceability.md) ·
+[docs/technical/architecture.md](docs/technical/architecture.md) · [docs/technical/contributing.md](docs/technical/contributing.md) · [docs/index.md](docs/index.md).

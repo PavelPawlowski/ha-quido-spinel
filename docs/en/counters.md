@@ -1,6 +1,7 @@
 # Pulse counters, energy, power and flow
 
-> Back to the [documentation index](index.md). Technical ledger rules (wrap, reset, gaps, persistence): [metering.md](metering.md).
+**Language:** English · [Česky](../cs/counters.md) &nbsp;|&nbsp; Back to the [documentation index](index.md). Technical ledger rules (wrap, reset, gaps, persistence): [metering.md](../technical/metering.md).
+
 
 The first 60 inputs of a Quido have a hardware pulse counter. Set the input's profile to **Pulse counter** (*Edit an input*) to get counter sensors for it.
 This is **not a billing meter**: it is a Home Assistant view of a polled hardware counter.
@@ -15,13 +16,13 @@ This is **not a billing meter**: it is a Home Assistant view of a polled hardwar
 
 ## Counter dialog
 
-<p><a href="assets/screenshots/input-28-pulse-counter-sensors-and-conversion.png"><img src="assets/screenshots/input-28-pulse-counter-sensors-and-conversion.png" width="340" alt="Input 28 pulse counter dialog, top part: sensors chips, converted quantity Energy kWh, pulses per kWh 1000, maximum edge rate 50, rate calculation window 60 s"></a><br>
+<p><a href="../assets/screenshots/input-28-pulse-counter-sensors-and-conversion.png"><img src="../assets/screenshots/input-28-pulse-counter-sensors-and-conversion.png" width="340" alt="Input 28 pulse counter dialog, top part: sensors chips, converted quantity Energy kWh, pulses per kWh 1000, maximum edge rate 50, rate calculation window 60 s"></a><br>
 <sub><strong>Part 1 of 2 — top of the dialog.</strong> Sensors, conversion, maximum edge rate and the rate calculation window. The help text under the window field is cut off at the
-bottom edge of this capture; it continues in part 2. <a href="assets/screenshots/input-28-pulse-counter-sensors-and-conversion.png">Full size</a>.</sub></p>
+bottom edge of this capture; it continues in part 2. <a href="../assets/screenshots/input-28-pulse-counter-sensors-and-conversion.png">Full size</a>.</sub></p>
 
-<p><a href="assets/screenshots/input-28-pulse-counter-edge-mode-scrolled.png"><img src="assets/screenshots/input-28-pulse-counter-edge-mode-scrolled.png" width="340" alt="Input 28 pulse counter dialog scrolled to the bottom: full rate window help text, confirm change of coefficient or unit switch, counter edge mode Keep the Quido counter mode"></a><br>
+<p><a href="../assets/screenshots/input-28-pulse-counter-edge-mode-scrolled.png"><img src="../assets/screenshots/input-28-pulse-counter-edge-mode-scrolled.png" width="340" alt="Input 28 pulse counter dialog scrolled to the bottom: full rate window help text, confirm change of coefficient or unit switch, counter edge mode Keep the Quido counter mode"></a><br>
 <sub><strong>Part 2 of 2 — the same dialog scrolled to the bottom</strong> (the dialog was scrolled while capturing; <em>Maximum edge rate</em> and <em>Rate calculation window</em> appear again). It
-shows the complete window help text, the confirmation switch for a coefficient/unit change and the counter edge mode. <a href="assets/screenshots/input-28-pulse-counter-edge-mode-scrolled.png">Full size</a>.</sub></p>
+shows the complete window help text, the confirmation switch for a coefficient/unit change and the counter edge mode. <a href="../assets/screenshots/input-28-pulse-counter-edge-mode-scrolled.png">Full size</a>.</sub></p>
 
 **Sensors** (choose in the dialog; default *Total pulses*): *Raw hardware counter*, *Total pulses*, *Pulses since last read*, *Pulse rate*, and — only with a unit and coefficient —
 *Energy / volume* (kWh or m³) and *Power / flow rate* (W or m³/h).
@@ -70,8 +71,8 @@ Low loads may also alternate between `1/W` and 0; that is quantisation, not a fa
 
 *Configure → Counter: offset / adjustment / reset* (counter-profile inputs only).
 
-<p><a href="assets/screenshots/input-6-counter-action-initial-offset.png"><img src="assets/screenshots/input-6-counter-action-initial-offset.png" width="340" alt="Input 6 counter action dialog: action Initial offset once, reading in kWh or m3 field empty, I confirm this change switch off"></a><br>
-<sub>Counter action of input 6 (<em>Initial offset</em>). Nothing is written to the Quido. <a href="assets/screenshots/input-6-counter-action-initial-offset.png">Full size</a>.</sub></p>
+<p><a href="../assets/screenshots/input-6-counter-action-initial-offset.png"><img src="../assets/screenshots/input-6-counter-action-initial-offset.png" width="340" alt="Input 6 counter action dialog: action Initial offset once, reading in kWh or m3 field empty, I confirm this change switch off"></a><br>
+<sub>Counter action of input 6 (<em>Initial offset</em>). Nothing is written to the Quido. <a href="../assets/screenshots/input-6-counter-action-initial-offset.png">Full size</a>.</sub></p>
 
 | Action | Effect |
 | --- | --- |
@@ -93,4 +94,4 @@ other channels or selector 0.
   and rates stay unknown until continuous samples exist. A lost reply does not mean nothing happened; the result is verified by readback.
 * Leaving *Manage* keeps the device as it is; there is no automatic undo. The behaviour of your firmware (reset on mode write) is not verified here.
 
-Pointer to rules and recovery: [metering.md](metering.md), [recovery.md](recovery.md).
+Pointer to rules and recovery: [metering.md](../technical/metering.md), [recovery.md](recovery.md).

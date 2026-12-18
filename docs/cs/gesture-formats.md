@@ -1,6 +1,7 @@
 # Formáty gest tlačítka
 
-> English version: [gesture-formats.md](gesture-formats.md)
+**Jazyk:** [English](../en/gesture-formats.md) · Česky &nbsp;|&nbsp; Zpět na [rozcestník](index.md)
+
 
 Schváleno vlastníkem (výjimku „rozpoznávání gest v softwaru“ vlastník akceptoval). Minimální Home Assistant **2026.12.0**.
 
@@ -65,8 +66,8 @@ kliků i držení; po obnovení se rozpoznávač znovu aktivuje jen z čerstvě 
 nepřehrává. Dostupnost gest nezávisí na ověření konfigurace oznámení.
 Dokud je skupina vstupů nedostupná, žádné živé oznámení rozpoznávač nekrmí; po obnovení se znovu aktivuje jen z čerstvě
 přečteného uvolněného stavu (nebo živého uvolnění), nikdy z hrany zaznamenané během výpadku.
-Při ztrátě kontinuity (výpadek, odpojení, reload, restart) event entita nerozdělaný stisk či držení, které ukazovala,
-**zapomene** (stav `unknown`, bez `event_type`, jako nová entita), místo aby vysílala syntetickou událost; nativní podmínka
+Při ztrátě kontinuity (výpadek, odpojení, reload, restart) event entita **zapomene** rozdělaný (nedokončený) stisk či držení, které ukazovala
+(stav `unknown`, bez `event_type`, jako nová entita), místo aby vysílala syntetickou událost; nativní podmínka
 `button.is_being_held` tak neplatí pro tlačítko, které rozpoznávač už nesleduje. Dokončené události (uvolnění, výsledky kliků)
 zůstávají jako historie; obnovený typ události, který entita aktuálně nenabízí (např. po snížení N nebo změně formátu), se zahodí. HA nenabízí podporované API pro smazání
 poslední události, proto integrace nuluje name-mangled sloty poslední události v `EventEntity` (test hlasitě selže, pokud je

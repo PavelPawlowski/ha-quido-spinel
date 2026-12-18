@@ -1,6 +1,7 @@
 # Troubleshooting and diagnostics
 
-> Back to the [documentation index](index.md). The full table of *Repairs* items and what each fix does: [recovery.md](recovery.md).
+**Language:** English · [Česky](../cs/troubleshooting.md) &nbsp;|&nbsp; Back to the [documentation index](index.md). The full table of *Repairs* items and what each fix does: [recovery.md](recovery.md).
+
 
 ## Quick checks
 
@@ -15,7 +16,7 @@
 | Output "keeps switching back" | something else (a local automation, the Quido web page) changes the output; after three attempts a *Repairs* item appears. Fix the other controller, then submit the Repairs fix, which may re-send the saved target and therefore operate the relay. |
 | Pulse button refuses | in pulse mode *Wait* a new press is refused while a pulse runs or its end is unverified, or the device is unavailable. See [inputs-outputs.md](inputs-outputs.md#pulse-button) and [recovery.md](recovery.md). |
 | Power / flow shows 0 or jumps | that is the rate window behaving as designed: see [counters.md](counters.md#why-a-low-load-shows-zeros). |
-| Counter total did not grow after an outage | ambiguous periods become *data gaps* and are not guessed; see [metering.md](metering.md). |
+| Counter total did not grow after an outage | ambiguous periods become *data gaps* and are not guessed; see [metering.md](../technical/metering.md). |
 | A restart forgot my pulse state | the pulse state is kept in memory only by design ([inputs-outputs.md](inputs-outputs.md#pulse-button)). |
 | After updating the options the integration reloaded | saving options reloads the integration; this cancels running debounce waits and pending gestures. |
 

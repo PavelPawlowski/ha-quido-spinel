@@ -1,6 +1,7 @@
 # Button gesture formats
 
-> Česká verze: [gesture-formats.cs.md](gesture-formats.cs.md)
+**Language:** English · [Česky](../cs/gesture-formats.md) &nbsp;|&nbsp; Back to the [documentation index](index.md)
+
 
 Owner-approved (software recognition of gestures is an accepted exception). Minimum Home Assistant **2026.12.0**.
 

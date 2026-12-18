@@ -49,7 +49,7 @@ def test_notifications_full_and_single():
     # Manual p.18 prose says "IN6" for data 0x10, but the same manual's 0x31 examples
     # (0xC2 -> inputs 8,7,2; 0x02C2 -> 10,8,7,2) and the 0x1C03 mask example (inputs
     # 1,2,11,12,13) all map bit n to input n+1, so 0x10 is input 5.  The prose is the
-    # outlier; physical confirmation is tracked as A13 (docs/protocol.md).
+    # outlier; physical confirmation is tracked as A13 (docs/technical/protocol.md).
     assert isinstance(n, m.FullInputsNotification) and active(n.states) == [5]
     n = m.parse_notification(decode_frame(mv.NOTIF_ONE_0C), 8)
     assert n == m.SingleInputNotification(index=5, value=True)

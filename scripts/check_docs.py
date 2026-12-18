@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Offline checks for the public documentation (links, anchors, images, screenshot previews).
+"""Offline checks for the public documentation (links, anchors, images, screenshot previews, EN/CS parity).
 
 Usage: python scripts/check_docs.py [repository-root]      (default: the repository containing this script)
 
-What it checks (README*.md and docs/*.md, text inside fenced code blocks is ignored):
+What it checks (README*.md and docs/**/*.md, text inside fenced code blocks is ignored):
   * every relative target of a Markdown link ``[t](x)``, a Markdown image ``![alt](x)`` and an HTML ``href``/``src`` exists;
   * every ``#fragment`` pointing into a Markdown file matches a heading under an approximation of GitHub's slug rules;
   * every image (Markdown or HTML) has non-empty alt text; every HTML ``<img>`` of a screenshot has a ``width``;
@@ -13,6 +13,9 @@ What it checks (README*.md and docs/*.md, text inside fenced code blocks is igno
   * every PNG in docs/assets/screenshots passes these narrow structural checks only: PNG signature, chunk CRCs, IHDR/IEND present,
     8-bit RGBA non-interlaced, zlib stream decompresses to height * (1 + 4 * width) bytes; it is also referenced by at least one document.
     This is NOT a full PNG decoder (for example scanline filter bytes are not validated);
+  * EN/CS parity of the user guides: docs/en and docs/cs contain the same file names; every page has a language-switch link to its
+    counterpart and the counterpart links back; the same screenshots (by file name, with multiplicity) appear on both pages; the
+    number of headings of each level is equal (`--no-structure` skips only that last comparison);
   * no RFC 1918 address, absolute home/mount path or NAS-share name appears in the documents.
 
 What it does NOT check: how GitHub renders anything (anchor slugs are an approximation), image content or privacy,
@@ -129,7 +132,7 @@ class _Refs(HTMLParser):
 def check(root: pathlib.Path) -> tuple[list[str], int, int]:
     """Return (problems, number of documents, number of screenshots)."""
     root = root.resolve()
-    docs = sorted([*root.glob("README*.md"), *(root / "docs").glob("*.md")])
+    docs = sorted([*root.glob("README*.md"), *(root / "docs").rglob("*.md")])
     shot_dir = (root / SHOT_DIR).resolve()
     problems: list[str] = []
     referenced: set[pathlib.Path] = set()
@@ -200,9 +203,42 @@ def check(root: pathlib.Path) -> tuple[list[str], int, int]:
     return problems, len(docs), len([f for f in shots if f.suffix == ".png"])
 
 
+def parity(root: pathlib.Path, structure: bool = True) -> list[str]:
+    """EN/CS parity problems of docs/en and docs/cs (file names, language switch, screenshots, heading counts)."""
+    root = root.resolve()
+    en, cs = root / "docs" / "en", root / "docs" / "cs"
+    out: list[str] = []
+    names_en = {p.name for p in en.glob("*.md")} if en.is_dir() else set()
+    names_cs = {p.name for p in cs.glob("*.md")} if cs.is_dir() else set()
+    for n in sorted(names_en - names_cs):
+        out.append(f"docs/cs/{n}: missing (exists in docs/en)")
+    for n in sorted(names_cs - names_en):
+        out.append(f"docs/en/{n}: missing (exists in docs/cs)")
+    shot = re.compile(r"assets/screenshots/([\w.-]+\.png)")
+    for n in sorted(names_en & names_cs):
+        a, b = (en / n).read_text(encoding="utf-8"), (cs / n).read_text(encoding="utf-8")
+        if f"../cs/{n}" not in a:
+            out.append(f"docs/en/{n}: no language-switch link to ../cs/{n}")
+        if f"../en/{n}" not in b:
+            out.append(f"docs/cs/{n}: no language-switch link to ../en/{n}")
+        ia, ib = (re.sub(r"```.*?```", "", t, flags=re.S) for t in (a, b))
+        sa, sb = sorted(shot.findall(ia)), sorted(shot.findall(ib))
+        if sa != sb:
+            out.append(f"{n}: screenshots differ between languages: en={sorted(set(sa))} cs={sorted(set(sb))} (counts {len(sa)}/{len(sb)})")
+        if structure:
+            for level in (2, 3):
+                ca = len(re.findall(rf"^{'#' * level} ", ia, flags=re.M))
+                cb = len(re.findall(rf"^{'#' * level} ", ib, flags=re.M))
+                if ca != cb:
+                    out.append(f"{n}: number of level-{level} headings differs (en {ca}, cs {cb})")
+    return out
+
+
 def main(argv: list[str]) -> int:
-    root = pathlib.Path(argv[1]) if len(argv) > 1 else DEFAULT_ROOT
+    args = [a for a in argv[1:] if not a.startswith("--")]
+    root = pathlib.Path(args[0]) if args else DEFAULT_ROOT
     problems, n_docs, n_shots = check(root)
+    problems += parity(root, structure="--no-structure" not in argv)
     for line in problems:
         print(line)
     print(f"checked {n_docs} documents, {n_shots} screenshots, {len(problems)} problem(s)")

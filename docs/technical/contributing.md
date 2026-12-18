@@ -6,7 +6,7 @@
 * `python -m pytest tests -q` in a venv with `homeassistant==2026.12.0` (the minimum; add newer releases to the CI matrix once they are published). `python -m pytest tests/protocol -q` needs no Home Assistant.
 * Validation tools: `hassfest` from the Home Assistant core tag matching the installed version. The HACS validator needs a public GitHub repository and runs in CI (`.github/workflows/validate.yaml`); it is not run locally. A skipped private-repository HACS job is not a test pass, and a local pass is not a pass of the remote workflow.
 * Branches `agents/*`, no pushes to `main`, no secrets, no private paths in files or history.
-* Documentation: [design.md](design.md) is the canonical current contract; keep [traceability.md](traceability.md) in step with real test names.
+* Documentation: [architecture.md](architecture.md) is the canonical current contract; keep [traceability.md](traceability.md) in step with real test names.
 
 ## Deterministic time in counter tests
 
