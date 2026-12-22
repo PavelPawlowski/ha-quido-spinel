@@ -97,7 +97,7 @@ def test_release_version_is_consistent_and_orders_after_its_beta_and_predecessor
 
     manifest = json.loads((ROOT / "custom_components/quido_spinel/manifest.json").read_text(encoding="utf-8"))
     pyproject = re.search(r'^version = "([^"]+)"', (ROOT / "pyproject.toml").read_text(), re.M).group(1)
-    assert manifest["version"] == pyproject == "0.1.11"
+    assert manifest["version"] == pyproject == "0.1.12"
     final = AwesomeVersion(manifest["version"])
-    assert final > AwesomeVersion("0.1.11-beta.1") > AwesomeVersion("0.1.10")
-    assert final < AwesomeVersion("0.1.12")
+    assert final > AwesomeVersion("0.1.11") > AwesomeVersion("0.1.11-beta.1") > AwesomeVersion("0.1.10")
+    assert final < AwesomeVersion("0.1.13")
