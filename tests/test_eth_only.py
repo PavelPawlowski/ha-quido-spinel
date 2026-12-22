@@ -146,7 +146,7 @@ def test_the_generic_parser_still_parses_the_manual_usb_vector():
 
 # ---- docs / metadata wording: no USB/RS support claims
 ROOT = Path(__file__).resolve().parents[1]
-CLAIM_FILES = ["README.md", "README.cs.md", "docs/support.md", "docs/design.md", "hacs.json", "custom_components/quido_spinel/manifest.json"] + [
+CLAIM_FILES = ["README.md", "README.cs.md", "docs/en/support.md", "docs/technical/architecture.md", "hacs.json", "custom_components/quido_spinel/manifest.json"] + [
     f"custom_components/quido_spinel/translations/{x}.json" for x in ("en", "cs")
 ]
 

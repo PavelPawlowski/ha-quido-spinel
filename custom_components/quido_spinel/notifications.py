@@ -1,4 +1,4 @@
-"""Controlled input-notification management (docs/architecture-v5-approved-delta-0.1.1.md §3–§5).
+"""Controlled input-notification management (docs/technical/architecture.md §14 and §20.1).
 
 Pure device-protocol logic over an injected ``request`` callable; no Home Assistant imports.
 

@@ -541,7 +541,7 @@ class QuidoOptionsFlow(OptionsFlow):
             },
         )
 
-    # ---- YAML export / import of the channel configuration (see docs/import-export.md)
+    # ---- YAML export / import of the channel configuration (see docs/en/import-export.md)
     async def _texts(self) -> dict[str, str]:
         """The translated wording for Home Assistant's configured language (flows have no per-user language)."""
         return await async_load_texts(self.hass, self.hass.config.language)
@@ -668,7 +668,7 @@ class QuidoOptionsFlow(OptionsFlow):
         }[result.status]
         return self.async_abort(reason=reason, description_placeholders=info)
 
-    # ---- device replacement wizard (separate from the address reconfiguration; see docs/replacement.md)
+    # ---- device replacement wizard (separate from the address reconfiguration; see docs/en/replacement.md)
     async def async_step_replace_device(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         """Step 1: where is the replacement device? Read-only probe only; nothing is changed or written."""
         entry = self.config_entry
