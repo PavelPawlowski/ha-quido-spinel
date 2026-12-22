@@ -798,7 +798,7 @@ async def test_unusable_storage_text_does_not_claim_that_nothing_was_written(has
         text = tr["options"]["abort"]["replace_storage_unusable"]
         assert not blanket[lang].search(text), (lang, text)
         assert "notif" in text.lower()  # names the one write that may have happened
-    for doc, pat in (("replacement.md", blanket["en"]), ("replacement.cs.md", blanket["cs"]), ("recovery.md", blanket["en"])):
+    for doc, pat in (("en/replacement.md", blanket["en"]), ("cs/replacement.md", blanket["cs"]), ("en/recovery.md", blanket["en"])):
         body = (root / "docs" / doc).read_text(encoding="utf-8")
         for para in re.split(r"\n\s*\n", body):
             if "storage unusable" in para.lower() or "úložiště nepoužitelné" in para.lower():
