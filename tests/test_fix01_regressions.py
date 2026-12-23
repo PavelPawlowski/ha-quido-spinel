@@ -1,7 +1,7 @@
 """Fix cycle 01: defects found by independent QA of candidate 6f6208c (written against that candidate first).
 
 Items 1-3 reproduce the QA probes through the *existing* public API so they fail on the candidate for
-behavioural reasons.  Characterization of fixes added later is labelled in docs/traceability.md.
+behavioural reasons.  Characterization of fixes added later is labelled in docs/technical/traceability.md.
 """
 
 import asyncio

@@ -9,4 +9,4 @@
 - Work test-first: one behaviour per slice, observe a behavioural failure, then the minimal implementation. Keep failed attempts in the evidence logs.
 - Never soften an oracle or the simulator to get green. Never add a test target other than `127.0.0.1`.
 - Run: `python -m pytest tests -q` (tests/ha needs the pinned Home Assistant release installed).
-- Traceability of A01–A23 to concrete tests is in `docs/traceability.md`; keep it in step with test names.
+- Traceability of A01–A23 to concrete tests is in `docs/technical/traceability.md`; keep it in step with test names.

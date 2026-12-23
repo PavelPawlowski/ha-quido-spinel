@@ -74,7 +74,7 @@ def test_agent_docs_have_no_dead_relative_links_and_no_wrong_filename():
         for link in re.findall(r"\]\(([^)#]+)\)", t):
             if not link.startswith("http"):
                 assert (d / link).exists(), (d, link)
-    for md in list((ROOT / "docs").glob("*.md")) + [ROOT / "README.md", ROOT / "README.cs.md"]:
+    for md in list((ROOT / "docs").rglob("*.md")) + [ROOT / "README.md", ROOT / "README.cs.md"]:
         for link in re.findall(r"\]\(([^)#\s]+)\)", text_of(md)):
             if not link.startswith(("http", "mailto:")):
                 assert (md.parent / link).exists(), (md.name, link)
@@ -97,7 +97,7 @@ def test_release_version_is_consistent_and_orders_after_its_beta_and_predecessor
 
     manifest = json.loads((ROOT / "custom_components/quido_spinel/manifest.json").read_text(encoding="utf-8"))
     pyproject = re.search(r'^version = "([^"]+)"', (ROOT / "pyproject.toml").read_text(), re.M).group(1)
-    assert manifest["version"] == pyproject == "0.1.11"
+    assert manifest["version"] == pyproject == "0.1.12"
     final = AwesomeVersion(manifest["version"])
-    assert final > AwesomeVersion("0.1.11-beta.1") > AwesomeVersion("0.1.10")
-    assert final < AwesomeVersion("0.1.12")
+    assert final > AwesomeVersion("0.1.11") > AwesomeVersion("0.1.11-beta.1") > AwesomeVersion("0.1.10")
+    assert final < AwesomeVersion("0.1.13")
