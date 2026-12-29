@@ -14,6 +14,7 @@ import voluptuous as vol
 from homeassistant.components.binary_sensor import BinarySensorDeviceClass
 from homeassistant.config_entries import ConfigFlow, ConfigFlowResult, OptionsFlow
 from homeassistant.core import callback
+from homeassistant.helpers import area_registry as ar
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import selector
 
@@ -307,6 +308,7 @@ class QuidoOptionsFlow(OptionsFlow):
         Order: the user's name of the device, then the device name HA holds (imported hardware name or the translated
         fallback), then the runtime's imported name; offline (no runtime) the registry alone is enough."""
         name = None
+        area_name = None
         fingerprint = logical_id_of(self.config_entry.data) if self.config_entry.data.get(CONF_FINGERPRINT) else None
         if fingerprint:
             dev = dr.async_get(self.hass).async_get_child_device_by_identifier(
@@ -314,10 +316,15 @@ class QuidoOptionsFlow(OptionsFlow):
             )
             if dev is not None:
                 name = dev.name_by_user or dev.name
+                # the exact child device's own area only; a missing/deleted area leaves the label unchanged
+                area = ar.async_get(self.hass).async_get_area(dev.area_id) if dev.area_id else None
+                area_name = area.name if area is not None else None
         if not name:
             data = getattr(self.config_entry, "runtime_data", None)
             name = data.runtime.state.names.get((kind, idx)) if data else None
-        return f"{idx} — {name}" if name else str(idx)
+        if not name:
+            return str(idx)
+        return f"{idx} — {name} ({area_name})" if area_name else f"{idx} — {name}"
 
     async def async_step_input_pick(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         if user_input is not None:
