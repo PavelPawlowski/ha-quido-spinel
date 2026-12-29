@@ -22,6 +22,8 @@ async def async_get_config_entry_diagnostics(hass: HomeAssistant, entry) -> dict
             "outputs": data.counts[1],
             "thermometers": data.counts[2],
         },
+        # where the channel counts come from (newest successful identity read: getio | identification_text | unknown; not a statement about the hardware)
+        "channel_counts_source": rt.counts_source or "unknown",
         "poll_interval": rt.cfg.poll_interval,
         "counter_poll_interval": rt.cfg.counter_poll_interval,
         "notifications": {

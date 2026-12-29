@@ -32,8 +32,9 @@ async def make_hass(config_dir: str) -> HomeAssistant:
     return hass
 
 
-def make_entry(fingerprint: str, host: str, port: int, counts: tuple[int, int, int], options: dict[str, Any] | None = None, address: int = 0x31, model: str | None = "Quido ETH", logical_id: str | None = None):
+def make_entry(fingerprint: str, host: str, port: int, counts: tuple[int, int, int], options: dict[str, Any] | None = None, address: int = 0x31, model: str | None = "Quido ETH", logical_id: str | None = None, extra_data: dict[str, Any] | None = None):
     extra = {"logical_id": logical_id} if logical_id else {}
+    extra.update(extra_data or {})
     return config_entries.ConfigEntry(
         data={
             **extra,

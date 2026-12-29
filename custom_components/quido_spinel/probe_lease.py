@@ -16,6 +16,7 @@ import logging
 from homeassistant.config_entries import ConfigEntry, ConfigEntryState
 from homeassistant.core import HomeAssistant
 
+from .config import parse_text_counts
 from .runtime import CannotConnect, DeviceRuntime, IdentificationFailed, Identity, probe_device
 
 _BUSY = (CannotConnect, IdentificationFailed)  # what an endpoint that is serving another client looks like
@@ -42,9 +43,13 @@ class ProbeLease:
         data = getattr(self._entry, "runtime_data", None)
         return data.runtime if data is not None else None
 
-    async def probe(self, host: str, port: int, *, pause_when_connected: bool = True) -> Identity:
+    async def probe(
+        self, host: str, port: int, *, pause_when_connected: bool = True, text_counts: bool | None = None
+    ) -> Identity:
+        # default: the entry's stored choice (replacement wizard); the reconfigure step passes the submitted one
+        tc = parse_text_counts(self._entry.data) if text_counts is None else text_counts
         try:
-            return await probe_device(host, port)
+            return await probe_device(host, port, text_counts=tc)
         except _BUSY:
             runtime = self._own_runtime()
             if runtime is None or self._paused is not None and self._paused is not runtime:
@@ -60,7 +65,7 @@ class ProbeLease:
             if delay:
                 await asyncio.sleep(delay)
             try:
-                return await probe_device(host, port)
+                return await probe_device(host, port, text_counts=tc)
             except _BUSY as err:
                 last = err
         assert last is not None

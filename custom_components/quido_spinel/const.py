@@ -14,6 +14,9 @@ CONF_COUNTS = "counts"  # [inputs, outputs, thermometers]
 CONF_MODEL = "model"
 CONF_SW = "sw_version"
 CONF_HW = "hw_version"
+# per-entry legacy compatibility: channel counts from the F3 identification text (getio never sent). Stored in entry.data;
+# only the real boolean True selects it, a missing/other value is the strict default.
+CONF_TEXT_COUNTS = "text_channel_counts"
 
 OPT_POLL = "poll_interval"
 OPT_NOTIF = "notification_management"

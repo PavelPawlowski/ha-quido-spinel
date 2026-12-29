@@ -6,7 +6,11 @@
         "description": "Podporováno je pouze Quido ETH (Spinel přes TCP). Quido ETH musí být nastaveno jako TCP server. Zadejte jeho adresu a lokální datový TCP port (ne port webu ani Modbusu). Odesláním se pouze připojíte k této adrese, přečtou se výrobní údaje, počty vstupů/výstupů a název/verze a spojení se zavře; nic se nezapisuje. Volby z dalších kroků se uplatní až po vytvoření záznamu, když běží.",
         "data": {
           "host": "Hostitel nebo IP adresa",
-          "port": "Datový TCP port"
+          "port": "Datový TCP port",
+          "text_channel_counts": "Kompatibilita se starším firmwarem — počet kanálů z textové identifikace"
+        },
+        "data_description": {
+          "text_channel_counts": "Jen pro starší firmware, který nikdy neodpovídá na strojově čitelný dotaz na počty kanálů (0xF3 01). Po zaškrtnutí se tento dotaz nikdy neposílá; počty vstupů, výstupů a teploměrů se převezmou z textové identifikace zařízení, která musí být stále platným textem Quido ETH se známou kombinací kanálů, a výrobní údaje se musí shodovat. Nezaškrtávejte, pokud zařízení lze přidat i bez toho. Volba se uloží k této položce a použije se při každém připojení; Čtení identifikace i tato volba do zařízení nic nezapisují; po načtení položky platí beze změny zásady pro notifikace, čítače a výstupy, které jste již výslovně nastavili."
         }
       },
       "confirm": {
@@ -24,7 +28,11 @@
         "description": "Změňte adresu nebo port tohoto Quida. Musí jít o stejný fyzický kus.",
         "data": {
           "host": "Hostitel nebo IP adresa",
-          "port": "Datový TCP port"
+          "port": "Datový TCP port",
+          "text_channel_counts": "Kompatibilita se starším firmwarem — počet kanálů z textové identifikace"
+        },
+        "data_description": {
+          "text_channel_counts": "Jen pro starší firmware, který nikdy neodpovídá na strojově čitelný dotaz na počty kanálů (0xF3 01). Po zaškrtnutí se tento dotaz nikdy neposílá; počty vstupů, výstupů a teploměrů se převezmou z textové identifikace zařízení, která musí být stále platným textem Quido ETH se známou kombinací kanálů, a výrobní údaje se musí shodovat. Nezaškrtávejte, pokud zařízení lze přidat i bez toho. Volba se uloží k této položce a použije se při každém připojení; Čtení identifikace i tato volba do zařízení nic nezapisují; po načtení položky platí beze změny zásady pro notifikace, čítače a výstupy, které jste již výslovně nastavili."
         }
       }
     },

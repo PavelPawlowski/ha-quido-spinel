@@ -17,7 +17,7 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.storage import Store
 
 from .channel_import import consume_suppression
-from .config import parse_counter_poll, parse_notification_policy, parse_options
+from .config import parse_counter_poll, parse_notification_policy, parse_options, parse_text_counts
 from .const import (
     CONF_ADDRESS,
     CONF_COUNTS,
@@ -156,6 +156,7 @@ async def _async_setup_entry(hass: HomeAssistant, entry: QuidoConfigEntry) -> bo
         poll_interval=poll,
         counter_poll_interval=parse_counter_poll(entry.options),
         notification_management=parse_notification_policy(entry.options),
+        text_counts=parse_text_counts(d),
     )
     dev_reg = dr.async_get(hass)
 
