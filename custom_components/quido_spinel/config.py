@@ -6,7 +6,7 @@ import math
 from collections.abc import Mapping
 from typing import Any
 
-from .const import COUNTER_POLL_RANGE, COUNTER_SENSORS, DEFAULT_COUNTER_POLL, DEFAULT_POLL, OPT_COUNTER_POLL, OPT_INPUTS, OPT_OUTPUTS, OPT_POLL, POLL_RANGE, PROFILES
+from .const import CONF_TEXT_COUNTS, COUNTER_POLL_RANGE, COUNTER_SENSORS, DEFAULT_COUNTER_POLL, DEFAULT_POLL, OPT_COUNTER_POLL, OPT_INPUTS, OPT_OUTPUTS, OPT_POLL, POLL_RANGE, PROFILES
 from .binary_filter import DEFAULT_MODE, DELAY_MODES, validate_delay_ms
 from .controller import OutputConfig
 from .gestures import DEFAULT_GAP_MS, GestureConfig, validate_gesture_config
@@ -75,6 +75,11 @@ def validate_rate_window(value: Any) -> int:
 def parse_notification_policy(options: Mapping[str, Any]) -> str:
     """Missing, legacy or unknown values mean ``preserve`` (never a hardware write)."""
     return "automatic" if options.get("notification_management") == "automatic" else "preserve"
+
+
+def parse_text_counts(data: Mapping[str, Any]) -> bool:
+    """Only the real boolean ``True`` selects the text-counts compatibility; missing/any other value is strict."""
+    return data.get(CONF_TEXT_COUNTS) is True
 
 
 def parse_input(raw: Mapping[str, Any] | None) -> InputConfig:

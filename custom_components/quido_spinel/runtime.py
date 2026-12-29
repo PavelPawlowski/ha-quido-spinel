@@ -139,6 +139,9 @@ class Identity:
     model: str | None = None
     hw_version: int | None = None
     sw_version: int | None = None
+    # where the counts of THIS successful read came from: "getio" | "identification_text" (text-count opt-in, or the
+    # approved strict ACK 02 fallback); None = not recorded. A statement about the identification path only.
+    source: str | None = None
 
     @property
     def fingerprint(self) -> str:
@@ -185,6 +188,7 @@ class RuntimeConfig:
     jitter: float = 0.2
     quarantine: float = 10.0
     notification_management: str = "preserve"  # preserve | automatic (explicit per-device opt-in)
+    text_counts: bool = False  # opt-in legacy compatibility: channel counts from the F3 text, getio (0xF3 0x01) never sent
 
 
 @dataclass(frozen=True)
@@ -272,8 +276,10 @@ class LoopClock:
 # ------------------------------------------------------------------- probe
 
 
-async def probe_device(host: str, port: int, timeout: float = 5.0) -> Identity:
-    """Read-only identity probe on the single endpoint the user typed (universal address)."""
+async def probe_device(host: str, port: int, timeout: float = 5.0, *, text_counts: bool = False) -> Identity:
+    """Read-only identity probe on the single endpoint the user typed (universal address).
+
+    ``text_counts`` is the stored per-entry legacy-compatibility choice (see ``_read_identity``)."""
     conn = QuidoConnection(host, port, None, request_timeout=timeout, connect_timeout=timeout)
     try:
         try:
@@ -281,7 +287,7 @@ async def probe_device(host: str, port: int, timeout: float = 5.0) -> Identity:
         except ConnectionLost as err:
             raise CannotConnect(str(err)) from err
         try:
-            ident = await _read_identity(conn)
+            ident = await _read_identity(conn, text_counts=text_counts)
         except _WrongFamily as err:
             raise UnsupportedDevice(WRONG_MODEL) from err
         except (_TextTimeout, _TextUnavailable) as err:
@@ -296,19 +302,27 @@ async def probe_device(host: str, port: int, timeout: float = 5.0) -> Identity:
 
 
 async def _read_identity(
-    conn: QuidoConnection, priority: int = 5, man: msg.Manufacturing | None = None
+    conn: QuidoConnection, priority: int = 5, man: msg.Manufacturing | None = None, *, text_counts: bool = False
 ) -> Identity:
+    """FA (mandatory) + counts + F3 text.
+
+    ``text_counts`` (explicit per-entry opt-in "legacy firmware compatibility") skips getio ENTIRELY (no request, no
+    timeout) and takes the counts from the F3 text, which must still be a valid ``Quido ETH`` text whose exact first
+    field is an approved model literal. The default (False) is the strict behaviour: getio is asked, a mismatch is
+    rejected and a timeout never falls back to the text. This is a statement about where the counts come from, not
+    about the physical device."""
     if man is None:
         man = await conn.request(msg.read_manufacturing(), retries=READ_RETRIES, priority=priority)
     counts: msg.IoCounts | None = None
-    try:
-        counts = await conn.request(msg.read_io_counts(), retries=READ_RETRIES, priority=priority)
-    except DeviceError as err:
-        # only a clean ACK 0x02 (invalid instruction) proves that this firmware has no getio form;
-        # any other error is not evidence of that and fails closed
-        if err.ack != 2:
-            raise _Fatal("unsupported_device") from err
-        counts = None
+    if not text_counts:
+        try:
+            counts = await conn.request(msg.read_io_counts(), retries=READ_RETRIES, priority=priority)
+        except DeviceError as err:
+            # only a clean ACK 0x02 (invalid instruction) proves that this firmware has no getio form;
+            # any other error is not evidence of that and fails closed
+            if err.ack != 2:
+                raise _Fatal("unsupported_device") from err
+            counts = None
     try:
         string = await conn.request(msg.read_name_version(), retries=READ_RETRIES, priority=priority)
     except RequestTimeout as err:
@@ -326,6 +340,7 @@ async def _read_identity(
     # a PRESENT text t-field is an advertised thermometer count and must agree with getio (absent t is permitted)
     if counts is not None and string.thermometers is not None and string.thermometers != counts.thermometers:
         raise _Fatal("unsupported_device")
+    source = "getio" if counts is not None else "identification_text"
     if counts is None:
         # exact literal of the first F3 field (not the parsed/normalised numbers: "03/0" is not "3/0")
         if string.text.partition(";")[0] not in LEGACY_WHITELIST:
@@ -343,6 +358,7 @@ async def _read_identity(
         model=string.model,
         hw_version=string.hw_version,
         sw_version=string.sw_version,
+        source=source,
     )
 
 
@@ -439,6 +455,7 @@ class DeviceRuntime:
         self._ready = False
         self._fatal: str | None = None
         self._ident: Identity | None = None
+        self._counts_source: str | None = None  # source of the newest successful identity read; None = none verified
         self._inputs_raw: list[bool] | None = None
         self._early_inputs: dict[int, bool] | None = None  # live levels that arrive while the bootstrap snapshot is read
         self._outputs: tuple[bool, ...] | None = None
@@ -897,12 +914,18 @@ class DeviceRuntime:
 
     # ----------------------------------------------------------- bootstrap
 
+    @property
+    def counts_source(self) -> str | None:
+        """Actual source of the channel counts of the newest successful identity read (None = unknown)."""
+        return self._counts_source
+
     async def _read(self, req: msg.Request, priority: int = 7) -> Any:
         return await self._conn.request(req, retries=READ_RETRIES, priority=priority)
 
     async def _bootstrap(self) -> None:
         self.stats.bootstraps += 1
-        ident = await _read_identity(self._conn)
+        self._counts_source = None  # a new identification starts unknown until it succeeds
+        ident = await _read_identity(self._conn, text_counts=self.cfg.text_counts)
         if self.cfg.fingerprint is not None and ident.fingerprint != self.cfg.fingerprint:
             raise _Fatal("identity_mismatch")
         if self.cfg.expected_counts is not None and (
@@ -912,6 +935,7 @@ class DeviceRuntime:
         ) != tuple(self.cfg.expected_counts):
             raise _Fatal("capabilities_changed")
         self._ident = ident
+        self._counts_source = ident.source
         self._conn.n_inputs = ident.inputs
         for ch in list(self.cfg.outputs):
             if not 1 <= ch <= ident.outputs:
@@ -1410,13 +1434,14 @@ class DeviceRuntime:
                     self._ident and fp != self._ident.fingerprint
                 ):
                     raise _Fatal("identity_mismatch")
-                cur = await _read_identity(self._conn, priority=7, man=man)
+                cur = await _read_identity(self._conn, priority=7, man=man, text_counts=self.cfg.text_counts)
                 if self._ident and (cur.inputs, cur.outputs, cur.thermometers) != (
                     self._ident.inputs,
                     self._ident.outputs,
                     self._ident.thermometers,
                 ):
                     raise _Fatal("capabilities_changed")
+                self._counts_source = cur.source  # the newest successful re-verification
                 runtime = (await self._read(msg.read_runtime())).seconds
                 if self._last_runtime is not None and runtime < self._last_runtime:
                     self._last_runtime = runtime
@@ -1441,6 +1466,7 @@ class DeviceRuntime:
 
     async def _quarantine(self, code: str) -> None:
         self._fatal = code
+        self._counts_source = None
         self._ready = False
         self.link.identity_ok = False
         for eng in self._engines.values():
@@ -1523,6 +1549,7 @@ class DeviceRuntime:
 
     def _on_disconnect(self, epoch: int, reason: str) -> None:
         self._ready = False
+        self._counts_source = None  # nothing verified on a lost connection
         self.link.identity_ok = False
         for eng in self._engines.values():
             eng.cancel()

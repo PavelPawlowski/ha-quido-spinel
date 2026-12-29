@@ -35,6 +35,7 @@ from .const import (
     CONF_MODEL,
     CONF_PORT,
     CONF_SW,
+    CONF_TEXT_COUNTS,
     COUNTER_POLL_RANGE,
     COUNTER_SENSORS,
     DEFAULT_COUNTER_POLL,
@@ -94,8 +95,9 @@ def binary_device_class_options() -> list[str]:
     return [DEVICE_CLASS_NONE] + [c.value for c in BinarySensorDeviceClass]
 
 
-def _entry_data(ident: Identity, host: str, port: int) -> dict[str, Any]:
+def _entry_data(ident: Identity, host: str, port: int, text_counts: bool = False) -> dict[str, Any]:
     return {
+        CONF_TEXT_COUNTS: text_counts,
         CONF_HOST: host,
         CONF_PORT: port,
         CONF_ADDRESS: ident.address,
@@ -123,6 +125,7 @@ class QuidoConfigFlow(ConfigFlow, domain=DOMAIN):
         self._ident: Identity | None = None
         self._host = ""
         self._port = 0
+        self._text_counts = False
 
     async def async_step_user(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         errors: dict[str, str] = {}
@@ -130,13 +133,14 @@ class QuidoConfigFlow(ConfigFlow, domain=DOMAIN):
             try:
                 port = _valid_port(user_input[CONF_PORT])
                 host = str(user_input[CONF_HOST]).strip()
+                text_counts = user_input.get(CONF_TEXT_COUNTS) is True
                 if not host:
                     raise ValueError("host")
             except ValueError:
                 errors["base"] = "invalid_input"
             else:
                 try:
-                    ident = await probe_device(host, port)
+                    ident = await probe_device(host, port, text_counts=text_counts)
                 except CannotConnect:
                     errors["base"] = "cannot_connect"
                 except ProbeError as err:
@@ -144,12 +148,13 @@ class QuidoConfigFlow(ConfigFlow, domain=DOMAIN):
                 else:
                     await self.async_set_unique_id(ident.fingerprint)
                     self._abort_if_unique_id_configured(updates={CONF_HOST: host, CONF_PORT: port})
-                    self._ident, self._host, self._port = ident, host, port
+                    self._ident, self._host, self._port, self._text_counts = ident, host, port, text_counts
                     return await self.async_step_confirm()
         schema = vol.Schema(
             {
                 vol.Required(CONF_HOST, default=(user_input or {}).get(CONF_HOST, "")): selector.TextSelector(),
                 vol.Required(CONF_PORT, default=(user_input or {}).get(CONF_PORT, 10001)): _number(1, 65535, 1),
+                vol.Required(CONF_TEXT_COUNTS, default=(user_input or {}).get(CONF_TEXT_COUNTS) is True): selector.BooleanSelector(),
             }
         )
         return self.async_show_form(step_id="user", data_schema=schema, errors=errors)
@@ -161,7 +166,7 @@ class QuidoConfigFlow(ConfigFlow, domain=DOMAIN):
             policy = user_input.get(OPT_NOTIF, "preserve")
             return self.async_create_entry(
                 title=ident.model or "Quido",
-                data={**_entry_data(ident, self._host, self._port), CONF_LOGICAL_ID: uuid.uuid4().hex},
+                data={**_entry_data(ident, self._host, self._port, self._text_counts), CONF_LOGICAL_ID: uuid.uuid4().hex},
                 options={OPT_NOTIF: policy},  # applied by the running entry after verified identity; the probe never writes
             )
         return self.async_show_form(
@@ -186,6 +191,7 @@ class QuidoConfigFlow(ConfigFlow, domain=DOMAIN):
             try:
                 port = _valid_port(user_input[CONF_PORT])
                 host = str(user_input[CONF_HOST]).strip()
+                text_counts = user_input.get(CONF_TEXT_COUNTS) is True
                 if not host:
                     raise ValueError("host")
             except ValueError:
@@ -194,7 +200,7 @@ class QuidoConfigFlow(ConfigFlow, domain=DOMAIN):
                 lease = ProbeLease(self.hass, entry)
                 succeeded = False
                 try:
-                    ident = await lease.probe(host, port)
+                    ident = await lease.probe(host, port, text_counts=text_counts)
                 except CannotConnect:
                     errors["base"] = "cannot_connect"
                 except ProbeError as err:
@@ -206,7 +212,7 @@ class QuidoConfigFlow(ConfigFlow, domain=DOMAIN):
                         succeeded = True
                         lease.discard()
                         return self.async_update_reload_and_abort(
-                            entry, data_updates={CONF_HOST: host, CONF_PORT: port, CONF_ADDRESS: ident.address}
+                            entry, data_updates={CONF_HOST: host, CONF_PORT: port, CONF_ADDRESS: ident.address, CONF_TEXT_COUNTS: text_counts}
                         )
                 finally:
                     if not succeeded:  # error, wrong device or cancellation: the live session comes back
@@ -215,6 +221,7 @@ class QuidoConfigFlow(ConfigFlow, domain=DOMAIN):
             {
                 vol.Required(CONF_HOST, default=entry.data[CONF_HOST]): selector.TextSelector(),
                 vol.Required(CONF_PORT, default=entry.data[CONF_PORT]): _number(1, 65535, 1),
+                vol.Required(CONF_TEXT_COUNTS, default=cfgmod.parse_text_counts(entry.data)): selector.BooleanSelector(),
             }
         )
         return self.async_show_form(step_id="reconfigure", data_schema=schema, errors=errors)

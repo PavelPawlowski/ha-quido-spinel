@@ -6,7 +6,11 @@
         "description": "Only Quido ETH (Spinel over TCP) is supported. The Quido ETH must be set to TCP server mode. Enter its address and the local data TCP port (not the web or Modbus port). Submitting only connects to this address, reads the manufacturing data, the input/output counts and the name/version, and closes; it writes nothing. Options you choose in later steps apply after the entry is created and running.",
         "data": {
           "host": "Host or IP address",
-          "port": "TCP data port"
+          "port": "TCP data port",
+          "text_channel_counts": "Legacy firmware compatibility — channel counts from identification text"
+        },
+        "data_description": {
+          "text_channel_counts": "Only for older firmware that never answers the machine-readable channel-count request (0xF3 01). When ticked, that request is never sent; the numbers of inputs, outputs and thermometers are taken from the device's identification text, which must still be a valid Quido ETH text with a known channel combination, and the manufacturing data must still match. Leave unticked unless the device cannot be added otherwise. The choice is stored for this entry and used on every connection; Reading the identification and choosing this option write nothing to the device; once the entry is loaded, any notification, counter or output policy you have already set explicitly applies as before."
         }
       },
       "confirm": {
@@ -24,7 +28,11 @@
         "description": "Change the address or port of this Quido. It must be the same physical unit.",
         "data": {
           "host": "Host or IP address",
-          "port": "TCP data port"
+          "port": "TCP data port",
+          "text_channel_counts": "Legacy firmware compatibility — channel counts from identification text"
+        },
+        "data_description": {
+          "text_channel_counts": "Only for older firmware that never answers the machine-readable channel-count request (0xF3 01). When ticked, that request is never sent; the numbers of inputs, outputs and thermometers are taken from the device's identification text, which must still be a valid Quido ETH text with a known channel combination, and the manufacturing data must still match. Leave unticked unless the device cannot be added otherwise. The choice is stored for this entry and used on every connection; Reading the identification and choosing this option write nothing to the device; once the entry is loaded, any notification, counter or output policy you have already set explicitly applies as before."
         }
       }
     },
